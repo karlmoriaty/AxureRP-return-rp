@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 仓库更名为 `AxureRP-return-rp`，修正此前 `AxurePR` 的拼写（少一个 R），与产品名 `return_rp` 和 `Axure RP` 保持一致；旧地址由 GitHub 自动重定向，`package.json`、`server.json`、贡献指南与文档中的 42 处引用同步更新。
+- README 语言优先级对调：`README.md` 改为英文，作为 GitHub 默认首页；中文正文移至 `README.zh-CN.md`；`README.en.md` 保留为跳转页，避免既有外链失效。
+- 首页新增「界面实拍」一节与顶部横幅：Studio 画布实拍、编译产物在 Axure RP 9 中打开的样子、浏览器预览与交互流程图，四张均为本机真实运行截图，素材来源与授权说明见 `assets/readme/README.md`。
+
 ## 1.4.4 — 2026-11-16
 
 - Windows 全功能回归：`npm test` 20/20、parity 23/23、studio-ai 153 项（147 通过、6 项平台跳过）、15 个 Studio 套件及其余非 GUI 门禁全部通过；`node build.mjs` 重建 248 个文件后工作区差异保持不变。

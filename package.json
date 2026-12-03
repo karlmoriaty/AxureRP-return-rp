@@ -866,7 +866,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/karlmoriaty/AxurePR-return-rp.git"
+    "url": "https://github.com/karlmoriaty/AxureRP-return-rp.git"
   },
   "author": {
     "name": "karlmoriaty",
@@ -874,10 +874,10 @@
     "email": "3070687583@qq.com"
   },
   "bugs": {
-    "url": "https://github.com/karlmoriaty/AxurePR-return-rp/issues",
+    "url": "https://github.com/karlmoriaty/AxureRP-return-rp/issues",
     "email": "3070687583@qq.com"
   },
-  "homepage": "https://github.com/karlmoriaty/AxurePR-return-rp",
+  "homepage": "https://github.com/karlmoriaty/AxureRP-return-rp",
   "devDependencies": {
     "@types/node": "^18.19.130",
     "typescript": "^5.9.3"

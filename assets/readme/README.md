@@ -13,3 +13,11 @@
 - 白鹭：Bengt Nyman，[Egretta garzetta EM1B0094](https://commons.wikimedia.org/wiki/File:Egretta_garzetta_EM1B0094_(47336068462).jpg)，[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)。
 
 照片来自各自原始拍摄地点，不代表在原型显示的福州地点拍摄。原创界面不暗示摄影者对项目的支持。
+
+## 2026-12 新增：真实界面截图
+
+首页「界面实拍」一节使用的四张图，均为本机实际运行截图，不含 AI 生成内容或第三方素材：
+
+- `studio-canvas-real.png`：Studio 画布实拍。左侧为项目资源与图层树，中间为 iPhone 17 Pro 画板，右侧为文档与画板属性面板。
+- `axure-rp9-editor.png`：编译产物在 Axure RP 9（Team Edition）中打开的实拍，可见页面树、画布与样式面板，用于说明产物是原生工程而非截图。
+- `claude-auth-home.png`、`claude-auth-flow.png`：一个「Claude 注册 / 登录」课程作业原型的浏览器预览与交互流程图，界面风格参考 claude.com，仅作流程演示。该原型与本项目无隶属关系，「Claude」及相关标识归 Anthropic 所有；此处仅用于展示本工具生成的原型可运行、可验证。

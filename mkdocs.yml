@@ -1,0 +1,73 @@
+site_name: return_rp
+site_description: Turn a screenshot, a brief or RP/1 source into a native Axure RP 9 / RP 11 prototype.
+site_url: https://karlmoriaty.github.io/AxureRP-return-rp/
+repo_url: https://github.com/karlmoriaty/AxureRP-return-rp
+repo_name: karlmoriaty/AxureRP-return-rp
+edit_uri: edit/main/site-docs/
+copyright: MIT
+
+docs_dir: site-docs
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Start:
+      - Installation: installation.md
+      - Workflow: workflow.md
+      - Studio: studio.md
+  - Reference:
+      - RP/1 language: rp1-reference.md
+      - MCP tools: mcp-tools.md
+      - Verification: verification.md
+      - Version parity: version-parity.md
+      - Troubleshooting: troubleshooting.md
+  - Project:
+      - Changelog: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md
+      - Contributing: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md
+      - Releases: https://github.com/karlmoriaty/AxureRP-return-rp/releases
+      - npm: https://www.npmjs.com/package/return_rp
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/karlmoriaty/AxureRP-return-rp
+    - icon: fontawesome/brands/npm
+      link: https://www.npmjs.com/package/return_rp

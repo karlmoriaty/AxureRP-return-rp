@@ -12,7 +12,7 @@ Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editi
 
 [![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![npm](https://img.shields.io/npm/v/return_rp?style=flat-square&label=npm&labelColor=202825&color=637E51)](https://www.npmjs.com/package/return_rp) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![Axure RP 9 | 11](https://img.shields.io/badge/Axure_RP-9_%7C_11-637E51?style=flat-square&labelColor=202825)](docs/version-parity.md) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE) [![karlmoriaty/AxureRP-return-rp MCP server](https://glama.ai/mcp/servers/karlmoriaty/AxureRP-return-rp/badges/score.svg)](https://glama.ai/mcp/servers/karlmoriaty/AxureRP-return-rp)
 
-[Get started](#quickstart)　·　[Workflow](#workflow)　·　[Screens](#screens)　·　[Studio](#studio)　·　[RP/1](#rp1)　·　[Version parity](#parity)　·　[FAQ](#faq)　·　[简体中文](README.zh-CN.md)
+[Docs](https://karlmoriaty.github.io/AxureRP-return-rp/)　·　[Get started](#quickstart)　·　[Workflow](#workflow)　·　[Screens](#screens)　·　[Studio](#studio)　·　[RP/1](#rp1)　·　[Version parity](#parity)　·　[FAQ](#faq)　·　[简体中文](README.zh-CN.md)
 
 </div>
 

@@ -1,6 +1,8 @@
 # README 视觉素材
 
-`hero-canvas.jpg` 与 `studio-canvas.jpg` 是 2026-11 为首页新生成的 AI 示意插画：前者用悬浮画板、选框与光标表现「AI 起稿、人来定稿」，后者用图层、画板、选择框与属性面板表现 Studio 画布。两图均不含产品截图、界面文字或第三方照片，仅作概念示意，按 MIT 使用；生成后已裁去水印边。
+`studio-canvas.jpg` 是 2026-11 生成的 AI 示意插画：用图层、画板、选择框与属性面板表现 Studio 画布。图不含产品截图、界面文字或第三方照片，仅作概念示意，按 MIT 使用。
+
+首页横幅自 2026-12 起改用原创 SVG：`readme-editorial-light.svg` 与 `readme-editorial-dark.svg` 为同一版式，分别对应浅色与深色配色，按 MIT 使用。此前的 `hero-canvas.jpg` 已删除。
 
 既有 `hero.svg` 为旧版原创编译工作台插画，保留其引用兼容，MIT。
 

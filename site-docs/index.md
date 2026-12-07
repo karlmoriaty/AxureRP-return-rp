@@ -5,7 +5,10 @@
 Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another
 prototype screenshot.
 
-![return_rp — an AI-native canvas that compiles to a native Axure project](https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/hero-canvas.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-dark.svg">
+  <img src="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-light.svg" alt="return_rp — AI drafts. Axure finishes. Turn a screenshot, brief, or RP/1 source into a native, editable Axure .rp." width="100%">
+</picture>
 
 [![npm](https://img.shields.io/npm/v/return_rp.svg)](https://www.npmjs.com/package/return_rp)
 [![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp.svg)](https://github.com/karlmoriaty/AxureRP-return-rp/releases)

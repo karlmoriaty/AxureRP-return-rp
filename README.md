@@ -332,6 +332,8 @@ Node sources are TypeScript (`*.mts` / `studio/web/*.ts`); `npm run build` emits
 
 If this project saves you prototype time, a Star, a share with your team, or a real-world Issue is welcome.
 
-<sub>Independently built by karlmoriaty · Unaffiliated with Axure</sub>
+<img src="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
+
+<sub>Independently built by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · Unaffiliated with Axure</sub>
 
 </div>

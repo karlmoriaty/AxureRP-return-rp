@@ -113,4 +113,7 @@ Deeper references live in the repository:
 
 ---
 
-MIT licensed. Independently built by karlmoriaty. Unaffiliated with Axure.
+<p align="center">
+  <img src="assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="64" height="64"><br>
+  <sub>MIT licensed · Built and maintained by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · 3070687583@qq.com · Unaffiliated with Axure</sub>
+</p>

@@ -332,6 +332,8 @@ Node 源码以 TypeScript（`*.mts` / `studio/web/*.ts`）编写，`npm run buil
 
 如果这个项目帮你省下了画原型的时间，欢迎 Star、分享给同事，或带着真实案例来提 Issue。
 
-<sub>由 karlmoriaty 独立开发 · 与 Axure 无隶属关系</sub>
+<img src="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
+
+<sub>由 <a href="https://github.com/karlmoriaty">karlmoriaty</a> 独立开发 · 与 Axure 无隶属关系</sub>
 
 </div>

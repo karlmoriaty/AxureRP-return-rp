@@ -1,12 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/readme-editorial-dark.svg">
+  <img src="assets/readme/readme-editorial-light.svg" alt="return_rp — AI drafts. Axure finishes. Turn a screenshot, brief, or RP/1 source into a native, editable Axure .rp." width="100%">
+</picture>
+
 <div align="center">
 
 <br>
-
-# return_rp
-
-### Give AI a canvas. Bring the design back to Axure.
-
-Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editing, not another prototype screenshot.
 
 **Axure RP 9 / RP 11　·　AI-native canvas　·　CLI and MCP**
 
@@ -15,12 +14,6 @@ Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editi
 [Docs](https://karlmoriaty.github.io/AxureRP-return-rp/)　·　[Get started](#quickstart)　·　[Workflow](#workflow)　·　[Screens](#screens)　·　[Studio](#studio)　·　[RP/1](#rp1)　·　[Version parity](#parity)　·　[FAQ](#faq)　·　[简体中文](README.zh-CN.md)
 
 </div>
-
-<br>
-
-<p align="center">
-  <img src="assets/readme/hero-canvas.jpg" alt="return_rp — an AI-native canvas that compiles to a native Axure project" width="100%">
-</p>
 
 <br>
 

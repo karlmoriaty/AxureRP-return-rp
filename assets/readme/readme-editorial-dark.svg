@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="330" viewBox="0 0 920 330" role="img" aria-label="return_rp — AI drafts. Axure finishes.">
+  <rect width="920" height="330" fill="#0c110d"/>
+  <g font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="46" font-size="13" letter-spacing="4" font-weight="700" fill="#d5ff70">RETURN_RP /</text>
+    <text x="880" y="46" font-size="11" letter-spacing="3" text-anchor="end" fill="#8d998a">AXURE RP 9 / 11 · OPEN SOURCE</text>
+  </g>
+  <line x1="40" y1="66" x2="880" y2="66" stroke="#232c22" stroke-width="1"/>
+  <g font-family="Georgia,'Times New Roman',serif" fill="#eef3e7">
+    <text x="40" y="170" font-size="84" letter-spacing="-1">AI drafts.</text>
+    <text x="40" y="262" font-size="84" letter-spacing="-1">Axure <tspan font-style="italic" fill="#d5ff70">finishes</tspan>.</text>
+  </g>
+  <circle cx="790" cy="176" r="76" fill="#161f14"/>
+  <g fill="none" stroke="#d5ff70" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M818 158 V182 Q818 204 796 204 H762"/>
+    <path d="M762 204 L778 188 M762 204 L778 220"/>
+  </g>
+  <line x1="560" y1="300" x2="700" y2="300" stroke="#232c22" stroke-width="1"/>
+  <g font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="304" font-size="11" letter-spacing="2.5" fill="#9aa795">SCREENSHOT · BRIEF · RP/1 → NATIVE .RP</text>
+    <text x="880" y="304" font-size="11" letter-spacing="2.5" text-anchor="end" fill="#d5ff70">DRAFT · REFINE · SHIP</text>
+  </g>
+</svg>

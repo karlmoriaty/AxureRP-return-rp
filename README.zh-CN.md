@@ -1,12 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/readme-editorial-dark.svg">
+  <img src="assets/readme/readme-editorial-light.svg" alt="return_rp —— AI 起草，Axure 收尾。把截图、需求或 RP/1 源码变成可继续编辑的原生 .rp。" width="100%">
+</picture>
+
 <div align="center">
 
 <br>
-
-# return_rp
-
-### 给 AI 一张画布，把设计带回 Axure。
-
-把截图、需求或 RP/1 源码，变成可以在 Axure 里继续编辑的原生 `.rp`，而不是一张原型截图。
 
 **Axure RP 9 / RP 11　·　AI 原生画布　·　CLI 与 MCP**
 
@@ -15,12 +14,6 @@
 [开始使用](#quickstart)　·　[工作流](#workflow)　·　[界面实拍](#screens)　·　[Studio](#studio)　·　[RP/1](#rp1)　·　[版本对齐](#parity)　·　[常见问题](#faq)　·　[English](README.md)
 
 </div>
-
-<br>
-
-<p align="center">
-  <img src="assets/readme/hero-canvas.jpg" alt="return_rp —— 一块能编译成原生 Axure 工程的 AI 画布" width="100%">
-</p>
 
 <br>
 

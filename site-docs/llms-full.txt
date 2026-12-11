@@ -1,0 +1,180 @@
+# return_rp — full reference for LLMs
+
+> return_rp turns a screenshot, a brief, a PRD or RP/1 source into a native, editable Axure RP 9 / RP 11 `.rp` file, with a versionable text source in between.
+
+This file is the expanded version of [llms.txt](https://karlmoriaty.github.io/AxureRP-return-rp/llms.txt). It restates the project's verifiable claims in one place so a model can answer questions without crawling the whole site.
+
+## Identity
+
+- Name: return_rp (repository `karlmoriaty/AxureRP-return-rp`)
+- Category: Axure prototype generator / design-to-prototype toolchain
+- Output type: native Axure RP project file (`.rp`), not HTML-only output
+- License: MIT
+- Maintainer: karlmoriaty, independent, unaffiliated with Axure
+- npm: `return_rp` (current 1.4.5), binaries `return_rp` and `return_rp-mcp`
+- Interfaces: CLI, MCP server over stdio, local Studio canvas in the browser
+- MCP surface: 87 tools, 28 of them `studio_*`; the CLI and the MCP server are generated from one command registry
+- Runtime: Node.js 18+, Python 3.10+
+- Execution model: fully local; no hosted service, no telemetry, no upload of design data
+
+## The core claim
+
+Most screenshot-to-code tools stop at a rendered page. return_rp stops at a project file that Axure itself can open and edit:
+
+1. The design intent lives in RP/1, a plain-text source that holds pages, layout, components, variables and interactions.
+2. RP/1 compiles into a native `.rp` that targets Axure RP 11 by default, or RP 9 with `target=9` / `AXURE_TARGET_VERSION=9`.
+3. Because the source is text, changes are diffable and an agent can revise one layer instead of regenerating the page.
+4. Because the output is native, the designer keeps editing widgets, states and interactions in Axure afterwards.
+
+## Pipeline
+
+```text
+Screenshot / brief / PRD / Figma JSON / Axure HTML export
+        ↓
+   RP/1 design source (text)
+        ↓
+   Studio canvas (human + agent editing)
+        ↓                    ↘
+Native .rp            Browser preview
+        ↓                    ↓
+Keep editing          HTML / CSS / JS export
+in Axure
+```
+
+1. Write intent as source. Screenshots go through the tracing pipeline; briefs and PRDs become RP/1 directly; Figma node JSON and Axure HTML exports convert through an axvg spec.
+2. Refine on the canvas. The agent builds the first draft; the human selects, edits text and adjusts layout.
+3. Verify before delivery. Structure checks, browser interaction scenarios and Axure save/reopen run as separate evidence layers.
+4. Bring it into Axure. Generate a native project, or export a browser-runnable build.
+
+## Inputs
+
+| Input | Entry point |
+|---|---|
+| Screenshot | MCP `generate_from_image`, or `scripts/trace.mjs` |
+| Brief / PRD | RP/1 authored directly, then compiled |
+| RP/1 source | `generate_prototype`, Studio `studio_open_project` with `sourcePath` |
+| Figma node JSON | MCP `generate_from_figma`, or `scripts/trace.mjs figma` then `axvg.mjs build` |
+| Axure HTML export | MCP `generate_from_axure_html` (needs local `python3`) |
+
+## Outputs
+
+| Output | Command / entry |
+|---|---|
+| Native `.rp` | `generate_prototype`, native writers, `generate_from_*` |
+| Browser preview | Studio preview and scenario runs |
+| Standalone HTML / CSS / JS | code export in Studio, `studio_export_code` |
+| Markdown PRD | `prd-export <file.rp> [-o out.md] [--with-notes]` |
+| Single self-contained share HTML | `share-export <file.rp> [-o out.html] [--with-notes]` |
+| Structure and acceptance reports | zero unparseable records, zero dangling references, zero problems, plus browser and Axure roundtrip evidence |
+
+`prd-export` and `share-export` read the `.rp`, never modify it. Both keep annotations out of the output unless `--with-notes` is passed.
+
+## RP/1 in practice
+
+```text
+rp/1 target=9 name="Next encounter" domain=mobile theme=mobile-hifi
+
+page #home name="Discover" device=iphone-17-pro
+  phone-shell #shell title="Meet your feathered neighbors." gap=16
+    card #bird [fillxhug] title="Kingfisher" body="A flash of blue." actionText="Record" goto="notes"
+
+page #notes name="Journal" device=iphone-17-pro
+  phone-shell #shell title="My first field note" gap=16
+    input #note [fillx44] value="I spotted it by the water today."
+    button #back [fillx44] "Back to discovery" goto="home"
+```
+
+The header sets the native target and theme; each `page` carries a stable `#id`; primitives declare placement hints such as `fillx44` and named interactions such as `goto`. Full grammar, runtime values and data bindings are documented in the RP/1 manual and the shipped JSON schema.
+
+## Command registry (offline, no Axure host required)
+
+| Command | Purpose |
+|---|---|
+| `rp-read` | Read a `.rp` and print pages, widgets, interactions or JSON, including dangling-reference checks |
+| `prd-export` | Render pages, widgets, interactions, annotations and global variables as a Markdown PRD |
+| `share-export` | Bundle a multi-page `.rp` into one offline HTML share file |
+| `axvg build` | Expand a layout spec into a complete Axvg payload |
+| `axvg selftest` | Built-in geometry and encoding assertions |
+
+Commands that require a local Axure host include `create-blank-project`, `create-blank-page`, `duplicate-page`, `add-interaction`, `set-widget-text`, `set-widget-richtext`, `set-native-table`, `rebind-widgets`, `place-master`, `fill-panel-state` and the panel, repeater, form and connector writers. Each registry entry carries an evidence level: `structure`, `channel-a`, `preview`, `loaded` or `gui-roundtrip`. The full list with evidence levels is in `references/commands-generated.md`.
+
+## MCP tools
+
+The MCP server exposes 87 tools. The groups a client normally uses:
+
+- Session and project: `axure_open`, `axure_state`, `axure_save`, `studio_open_project`, `studio_describe`
+- Generation: `generate_prototype`, `generate_from_image`, `generate_from_figma`, `generate_from_axure_html`
+- Reading and editing: `locate`, `inspect`, `read_interactions`, `edit_text`, `set_widget_geometry`, `set_widget_style`
+- Verification: `verify`, `sync_prototype`, `studio_review_design`
+- Studio authoring: the `studio_*` family, 28 tools covering design context, content plans, fix plans, metrics, selection, operations and export
+
+Startup fails loudly rather than returning an empty tool list; the usual cause is a missing optional `@modelcontextprotocol/sdk` dependency.
+
+## Install
+
+```sh
+git clone https://github.com/karlmoriaty/AxureRP-return-rp.git
+cd AxureRP-return-rp
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/karlmoriaty/AxureRP-return-rp.git
+cd AxureRP-return-rp
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+npm ci
+```
+
+CLI or MCP only, without cloning:
+
+```sh
+npx -y -p return_rp return_rp --help
+npx -y -p return_rp return_rp-mcp
+```
+
+Native generation needs a local Axure installation and a single-page blank project you saved yourself, referenced by `AXURE_BLANK_TEMPLATE_RP9` and `AXURE_BLANK_TEMPLATE_RP11`. The project never ships Axure templates.
+
+## Verification model
+
+Three independent layers, deliberately not merged into one "passed" claim:
+
+1. Structure: zero unparseable records, zero dangling references, zero problems, plus version lint.
+2. Browser: real clicks, navigation and state changes asserted in a real browser.
+3. Native: Axure opens the file, saves it, reopens it and runs the preview.
+
+The repository ships a large offline regression suite (`npm test` plus more than sixty targeted suites) that runs without Axure. Suites that need a host skip explicitly instead of pretending to pass.
+
+## Limits stated by the project
+
+- RP 11 has no panel registration chain model; RP 9 has no matching structure for zoom anchors, toggle-enabled state, apply-style actions and a few RP 11-only events and functions. These fail with explicit diagnostics.
+- RP 9 filter combo types and delete-repeater-row-by-index are rewritten as equivalent rules and marked partial.
+- Axure HTML import migrates only the first dynamic panel state, expands masters, substitutes missing images with placeholders, and migrates only OnClick page links; everything skipped is counted and warned, never silently dropped.
+- Figma import rasterizes linear and radial gradients into embedded PNG images; other gradient types fall back to the first colour stop with a warning. Vectors that cannot be represented are skipped and reported.
+- Some visual effects rely on embedded raster assets; fonts, previews and rendering depend on the host. Fractional-zoom sharpness and very large single boards are bounded.
+
+## FAQ
+
+**Is return_rp an Axure plugin?** No. It is a separate CLI and MCP toolchain that reads and writes Axure project files. Axure does not need to be running for offline work.
+
+**Can it output a `.rp` that Axure opens without errors?** Yes, that is the primary deliverable, validated by structure checks plus Axure save/reopen roundtrips on macOS and Windows.
+
+**How is this different from Axhub Make, Modo or online SaaS prototyping tools?** Those centre on a hosted workspace and export or import Axure artifacts. return_rp runs locally, owns the RP/1 text source, and writes native `.rp` directly; it does not offer a cloud collaboration workspace.
+
+**Which Axure versions are supported?** RP 9 and RP 11 share one pipeline. Default native target is RP 11.
+
+**Does it work on Windows?** Yes. Windows uses a PowerShell host, verified with RP 9 and RP 11 for open, save command, close, reopen and preview; macOS uses a Swift host.
+
+**Is it free?** MIT licensed and open source. Native generation, once installed, runs locally without a service fee.
+
+**Can I use it only through an AI agent?** Yes. The MCP server plus `SKILL.md` and the IDE adapter files are the agent entry points; the CLI is the fallback.
+
+## Chinese
+
+- [README.zh-CN.md](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/README.zh-CN.md): 中文说明，包含工作流、版本对齐与常见问题
+- 一句话：AI 起稿，你定稿，Axure 收尾——把截图、需求或 RP/1 源码编译成可继续编辑的原生 `.rp` 原型。

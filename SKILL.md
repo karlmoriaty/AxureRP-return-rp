@@ -139,6 +139,8 @@ page #detail name="打卡录入" device=iphone-17
 - **安全与证据原则**：切勿覆盖用户原始 `.rp`（可用 `AXURE_PROTECTED_PATHS` / `AXURE_WRITE_ROOT` 限制）；汇报时区分结构校验、Axure 打开、离线预览、GUI 编辑与保存重开。
 - **按需扩展文档（仅在对应特殊任务时读取）**：
   - 截图 1:1 转可编辑 `.rp`：`generate_from_image({image, output, scale, replace})` → [screenshot-workflow.md](references/screenshot-workflow.md)
+  - Figma 节点 JSON 转可编辑 `.rp`：MCP `generate_from_figma({figma, output, frame, scale, version})`，或 CLI `node scripts/trace.mjs figma <figma.json> -o <spec.json>` 后 `axvg.mjs build` → [figma-workflow.md](references/figma-workflow.md)
+  - Axure HTML 导出转可编辑 `.rp`：MCP `generate_from_axure_html({source, output, page, allPages, scale, version})`（需本机 `python3`），转换摘要、降级项与迁移计数的 `axureHtml` 摘要见返回（`warnings` / `interactions` / `interactions_skipped`）；交互仅迁移 OnClick 页面跳转（`linkWindow` → goto），其余事件/动作跳过并计入计数，绝不静默丢弃 → [mcp-prototype.md](references/mcp-prototype.md)
   - 已有 `.rp` 检查/会话改名改字/三方同步：`verify` / `locate` / `inspect` / `edit_text` / `rename_widget` / `sync_prototype` → [mcp-prototype.md](references/mcp-prototype.md)
   - 浏览器真实预览点击校验与深度诊断：`diagnose_prototype` / `explain_binding` / `runtime_info` → [authoring-workflow.md](references/authoring-workflow.md)
   - 手机壳几何细节与最小示例 → [mobile-layout.md](references/mobile-layout.md)、[mobile-layout.rp1](examples/rp-language/mobile-layout.rp1)

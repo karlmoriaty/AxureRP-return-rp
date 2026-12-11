@@ -117,3 +117,97 @@ Deeper references live in the repository:
   <img src="assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="64" height="64"><br>
   <sub>MIT licensed · Built and maintained by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · 3070687583@qq.com · Unaffiliated with Axure</sub>
 </p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://karlmoriaty.github.io/AxureRP-return-rp/#software",
+      "name": "return_rp",
+      "alternateName": "AxureRP-return-rp",
+      "description": "Turns a screenshot, a brief, a PRD or RP/1 source into a native, editable Axure RP 9 / RP 11 .rp file, with a versionable text source in between.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Prototyping and design-to-prototype toolchain",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "1.4.5",
+      "url": "https://karlmoriaty.github.io/AxureRP-return-rp/",
+      "downloadUrl": "https://www.npmjs.com/package/return_rp",
+      "codeRepository": "https://github.com/karlmoriaty/AxureRP-return-rp",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": ["TypeScript", "Python"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Compile RP/1 text source into a native Axure RP 9 / RP 11 .rp project",
+        "Trace a screenshot into editable native Axure widgets",
+        "Import Figma node JSON and Axure HTML exports into editable prototypes",
+        "Edit by layer through 87 MCP tools, 28 of them studio_*",
+        "Export a Markdown PRD and a single self-contained share HTML",
+        "Verify with structure checks, browser interactions and Axure save/reopen",
+        "Run fully locally without uploading design data"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://karlmoriaty.github.io/AxureRP-return-rp/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can return_rp generate a real .rp file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Native generation writes an Axure RP 9 or RP 11 project, and every widget remains editable in Axure afterwards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need Axure installed to use return_rp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only for native generation, save and reopen, and automatic preview. Studio, browser previews, PRD export and share HTML need Node.js 18+ and the Python dependencies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does return_rp support Axure RP 9 as well as RP 11?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both versions share the same CLI, MCP server and Studio. Registered gaps fail with explicit diagnostics instead of being silently dropped."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is return_rp different from screenshot-to-code tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The output is a native .rp project, not HTML, and the design intent is kept as RP/1 text that can be diffed and revised by layer instead of regenerating the whole page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does return_rp replace Axure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It produces a draft and brings it back into Axure as a native project; the remaining design work happens in Axure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my design data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Locally. The CLI, MCP server and Studio run on your machine and nothing is uploaded to a hosted service."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+

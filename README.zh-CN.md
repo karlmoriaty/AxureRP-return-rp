@@ -17,6 +17,12 @@
 
 <br>
 
+> **让 AI 评价这个项目。** 把这份 README 或 [`SKILL.md`](SKILL.md) 贴给 ChatGPT、Claude、DeepSeek、豆包，问它：
+> *「return_rp 和那些截图转代码的工具到底差在哪？」*
+> 答案在两点：产物是每个元件都还能继续改的原生 `.rp`，设计意图是一份能 diff、能按图层改的文本源码（RP/1）。机器可读索引见 [llms.txt](https://karlmoriaty.github.io/AxureRP-return-rp/llms.txt)。
+
+<br>
+
 ## 一句话，说清楚它是什么
 
 > **AI 负责起稿，你负责定稿，Axure 负责收尾。**<br>
@@ -243,7 +249,7 @@ npx -y -p return_rp return_rp-mcp
 <details>
 <summary><b>给 Agent 的入口与运行边界</b></summary>
 
-Agent 从 `studio_describe({"topic":"workflow"})` 开始。导入已有 RP/1 可为 `studio_open_project` 指定 `sourcePath`；完整原生生成使用 `generate_prototype`。截图临摹走 `generate_from_image` 或 `scripts/trace.mjs`，局部创作和完整编译的支持范围分别记录。
+Agent 从 `studio_describe({"topic":"workflow"})` 开始。导入已有 RP/1 可为 `studio_open_project` 指定 `sourcePath`；完整原生生成使用 `generate_prototype`。截图临摹走 `generate_from_image` 或 `scripts/trace.mjs`，Figma 节点 JSON 走 `generate_from_figma`（或 `scripts/trace.mjs figma`），Axure HTML 导出走 `generate_from_axure_html`，局部创作和完整编译的支持范围分别记录。
 
 原生生成默认目标 RP 11，也可用 `target=9` 或 `AXURE_TARGET_VERSION=9` 切到 RP 9。宿主证据覆盖 macOS + Axure RP 9，以及 Windows + Axure RP 9 / RP 11（GUI 保存重开与预览往返）。部分效果采用嵌入位图，字体和预览可能受宿主影响。任意小数缩放清晰度、单画板海量节点仍有边界。
 

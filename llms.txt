@@ -1,0 +1,55 @@
+# return_rp
+
+> return_rp turns a screenshot, a brief, a PRD or RP/1 source into a native, editable Axure RP 9 / RP 11 `.rp` file, with a versionable text source in between.
+
+This is the repository-level index for language models. The canonical, always-current index is served from the documentation site at <https://karlmoriaty.github.io/AxureRP-return-rp/llms.txt>, with an expanded single-file version at <https://karlmoriaty.github.io/AxureRP-return-rp/llms-full.txt>.
+
+MIT licensed. Node.js 18+, Python 3.10+. CLI (`return_rp`), MCP server (`return_rp-mcp`, 87 tools / 28 `studio_*`) and a local Studio canvas. Everything runs locally; no design data is uploaded. Maintained by karlmoriaty, unaffiliated with Axure.
+
+## Start here
+
+- [README.md](./README.md): features, screenshots, install, FAQ
+- [README.zh-CN.md](./README.zh-CN.md): 中文说明
+- [SKILL.md](./SKILL.md): the agent usage entry point (three-step loop, RP/1 syntax, reference index)
+- [CHANGELOG.md](./CHANGELOG.md): released and unreleased changes
+- [CONTRIBUTING.md](./CONTRIBUTING.md): development setup and verification commands
+
+## Core concepts
+
+- [references/rp-language.md](./references/rp-language.md): full RP/1 language manual — header, pages, primitives, variables, interactions, data
+- [references/rp-language.schema.json](./references/rp-language.schema.json): machine-readable RP/1 schema
+- [docs/version-parity.md](./docs/version-parity.md): RP 9 / RP 11 capability matrix and registered gaps
+- [references/capabilities.md](./references/capabilities.md): verified capabilities, evidence levels and stated limits
+- [references/commands-generated.md](./references/commands-generated.md): every CLI command with its evidence level
+
+## Workflows
+
+- [references/mcp-prototype.md](./references/mcp-prototype.md): MCP generation, image tracing, Figma import, Axure HTML import
+- [references/figma-workflow.md](./references/figma-workflow.md): Figma node JSON to native `.rp`
+- [references/screenshot-workflow.md](./references/screenshot-workflow.md): screenshot to editable native widgets
+- [references/rp-workflow.md](./references/rp-workflow.md): RP/1 authoring to native project
+- [docs/studio-design-workflow.md](./docs/studio-design-workflow.md): Studio canvas workflow for people and agents
+- [references/troubleshooting.md](./references/troubleshooting.md): paste, save, preview and MCP symptoms
+
+## What it produces
+
+- Native `.rp` for Axure RP 9 / RP 11, every widget still editable
+- Browser preview with real clicks and state changes
+- Standalone HTML / CSS / JS export
+- Markdown PRD via `prd-export`, annotations optional with `--with-notes`
+- Single self-contained offline share HTML via `share-export`
+- Structure and acceptance reports: zero unparseable records, zero dangling references, zero problems
+
+## Entry points
+
+```sh
+npx -y -p return_rp return_rp --help
+npx -y -p return_rp return_rp-mcp
+```
+
+## Differences worth stating
+
+- Output is a native Axure project, not HTML or an image mockup.
+- The design source is RP/1 text, so changes are diffable and revisable by layer.
+- Axure RP 9 and RP 11 share one pipeline; registered gaps fail loudly.
+- Verification separates structure, browser behavior and Axure save/reopen instead of one blended claim.

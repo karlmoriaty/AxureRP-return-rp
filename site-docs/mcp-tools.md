@@ -95,6 +95,55 @@ layering), extracts cards, dividers, icons and media slices into `<output>.asset
 native `.rp` offline plus a `visualDiff` summary. Pass `baseRp` to detect native drift
 (`E_NATIVE_DRIFT_PROTECTED`).
 
+## Figma node JSON to native
+
+```json
+{
+  "figma": "/abs/nodes.json",
+  "output": "/abs/from-figma.rp",
+  "frame": "ProfileCard",
+  "scale": 2,
+  "version": 11
+}
+```
+
+`generate_from_figma` accepts a Figma REST `nodes` / file response or a raw node array, converts it
+to an axvg spec (`figma.py`), and writes a native editable `.rp` offline. `frame` picks one frame by
+id or name (default: first); `allFrames: true` exports every frame at original coordinates; `scale`
+is the design multiplier (pass `0.5` for 2x files). Image fills need a sidecar
+(`{"imageRef": "<base64>"}`) — without it those regions become `#E5E5E5` placeholders. Linear and
+radial gradient fills are rasterized to PNG bitmaps (corner radius and border baked in) and emitted
+as image widgets, counted in `gradients`; other gradient types fall back to their first stop with a
+warning. Hidden / vector nodes are skipped; every degradation is listed in the response `note`.
+Figma prototype links and variants are not converted.
+
+## Axure HTML export to native
+
+```json
+{
+  "source": "/abs/axure-export/",
+  "output": "/abs/from-html.rp",
+  "page": "home.html",
+  "scale": 2,
+  "version": 9
+}
+```
+
+`generate_from_axure_html` reads an Axure RP "Publish → Generate HTML files" export directory (or a
+single page HTML), rebuilds widgets from `sitemap` / `data.js` / `files/`, converts it to an axvg spec
+(`axure_html.py`), and writes a native editable `.rp` offline — no Axure or browser needed. `page`
+picks one page by URL or name; `allPages: true` exports every page stacked as separate frames
+(mutually exclusive with `page`, `E_AXURE_HTML_PAGE_CONFLICT`). `pageName` overrides the output page
+name; `scale` multiplies geometry. The export is a static snapshot: dynamic panels keep only their
+first state, masters are expanded, missing images become `#E5E5E5` placeholders, pages without
+`objectPaths` fall back to absolute coordinates, and gradient fills are rasterized to PNG bitmaps
+(counted in `gradients`, with the gradient angle not migrated — vertical rasterization is used) —
+every degradation is listed in `axureHtml.warnings` and `note`. It requires local `python3` (stdlib only; `E_AXURE_HTML_PYTHON`
+otherwise). Only OnClick page jumps (`linkWindow` → goto) are migrated into native page
+interactions; every other event, action, external link or unresolved target is skipped, counted in
+`axureHtml.interactions_skipped` and reported in `warnings` — nothing is silently dropped. Migrated
+links are counted in `axureHtml.interactions`.
+
 ## Inspect without generating
 
 `verify`, `locate`, `inspect` and `read_interactions` accept either an active session or

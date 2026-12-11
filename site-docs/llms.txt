@@ -1,0 +1,79 @@
+# return_rp
+
+> return_rp turns a screenshot, a brief, a PRD or RP/1 source into a native, editable Axure RP 9 / RP 11 `.rp` file, with a versionable text source in between.
+
+return_rp is an open-source (MIT) toolchain for Axure RP 9 and Axure RP 11. It is not a screenshot-to-HTML converter: the deliverable is a native `.rp` project where every widget stays editable in Axure, and the design intent is kept as an RP/1 text source that can be versioned, diffed and revised by layer. It runs locally — CLI, MCP server (87 tools, 28 of them `studio_*`) and a browser Studio canvas share one command registry. No design data is uploaded anywhere. Built and maintained by karlmoriaty; unaffiliated with Axure.
+
+- Package: `return_rp` on npm (version 1.4.5), CLI binaries `return_rp` and `return_rp-mcp`
+- Requirements: Node.js 18+, Python 3.10+; local Axure RP 9 or RP 11 only for native generation, save/reopen and automatic preview
+- License: MIT
+- Default native target: RP 11 (`target=9` or `AXURE_TARGET_VERSION=9` for RP 9)
+
+## What it accepts
+
+- A screenshot, traced through the image pipeline into editable native widgets
+- A brief or PRD written directly as RP/1 source
+- RP/1 source compiled to a native `.rp`
+- Figma node JSON (`generate_from_figma`) converted through an axvg spec
+- An Axure "Publish → Generate HTML files" export directory (`generate_from_axure_html`)
+
+## What it produces
+
+- Native `.rp` for Axure RP 9 / RP 11, every widget still editable
+- Browser preview with real clicks, navigation and state changes
+- Standalone HTML / CSS / JS export
+- Markdown PRD from the prototype (`prd-export`, optional annotations via `--with-notes`)
+- Single self-contained share HTML (`share-export`), no external assets, opens offline
+- Structure and acceptance reports: zero unparseable records, zero dangling references, zero problems, plus separate browser and Axure roundtrip evidence
+
+## Documentation
+
+- [Home](https://karlmoriaty.github.io/AxureRP-return-rp/): overview, pipeline, install
+- [Installation](https://karlmoriaty.github.io/AxureRP-return-rp/installation/): requirements, source and archive installs, blank template variables
+- [Workflow](https://karlmoriaty.github.io/AxureRP-return-rp/workflow/): the four-step pipeline and what each artifact proves
+- [Studio](https://karlmoriaty.github.io/AxureRP-return-rp/studio/): canvas, layers, authoring and verification
+- [RP/1 language](https://karlmoriaty.github.io/AxureRP-return-rp/rp1-reference/): header, pages, primitives, runtime values, data
+- [MCP tools](https://karlmoriaty.github.io/AxureRP-return-rp/mcp-tools/): client config, generation, sync, image tracing, GUI roundtrip
+- [Verification](https://karlmoriaty.github.io/AxureRP-return-rp/verification/): structure, browser and native roundtrip layers
+- [Version parity](https://karlmoriaty.github.io/AxureRP-return-rp/version-parity/): RP 9 / RP 11 capability matrix and registered gaps
+- [Troubleshooting](https://karlmoriaty.github.io/AxureRP-return-rp/troubleshooting/): paste, save, preview and MCP symptoms
+- [Full text for LLMs](https://karlmoriaty.github.io/AxureRP-return-rp/llms-full.txt): expanded single-file version of this index
+
+## Repository
+
+- [README](https://github.com/karlmoriaty/AxureRP-return-rp#readme): features, screenshots, FAQ
+- [SKILL.md](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/SKILL.md): the agent usage entry point
+- [RP/1 manual](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/references/rp-language.md): complete language reference
+- [Capabilities and limits](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/references/capabilities.md): what is verified, what is bounded
+- [Command registry](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/references/commands-generated.md): every CLI command with its evidence level
+- [MCP prototype reference](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/references/mcp-prototype.md): generation, image, Figma and Axure HTML entries
+- [Changelog](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md)
+- [Chinese README](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/README.zh-CN.md)
+
+## Entry points
+
+```sh
+npx -y -p return_rp return_rp --help          # CLI
+npx -y -p return_rp return_rp-mcp             # MCP server over stdio
+npx -y -p return_rp return_rp prd-export design.rp -o prd.md
+npx -y -p return_rp return_rp share-export design.rp -o share.html
+```
+
+## How it differs from screenshot-to-code tools
+
+| | Most screenshot-to-code tools | return_rp |
+|---|---|---|
+| Output | HTML, images or a non-editable mockup | A native `.rp` plus HTML / CSS / JS export |
+| Design source | One-shot output that is hard to diff | RP/1 text source, revisable by layer |
+| Agent collaboration | Regenerates the whole page | Queries and edits by layer, semantics and scope |
+| Axure versions | Usually one version | Bidirectional RP 9 / RP 11 parity |
+| Verification | Look at a screenshot | Structure checks, browser interactions, Axure save/reopen |
+
+## FAQ
+
+- **Can it generate a real `.rp` file?** Yes. Native generation writes an Axure RP 9 or RP 11 project; every widget remains editable in Axure.
+- **Do I need Axure installed?** Only for native generation, save/reopen and automatic preview. Studio, browser previews, PRD export and share HTML need Node.js and the Python dependencies.
+- **Does it support Axure RP 9 as well as RP 11?** Yes, both share the same CLI, MCP and Studio. Registered gaps fail with explicit diagnostics instead of being silently dropped.
+- **Does it replace Axure?** No. It produces a starting draft and brings it back into Axure; you finish the design there.
+- **Where is my design data stored?** Locally. Everything runs on your machine; nothing is uploaded.
+- **Is the output a 100% visual reproduction?** Text, buttons, inputs and layouts become separate native widgets with supported interactions; some effects use embedded raster assets, and fonts and previews depend on the host.

@@ -67,7 +67,47 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh
+          name: 简体中文
+          build: true
+          nav_translations:
+            Home: 首页
+            Start: 开始
+            Installation: 安装
+            Workflow: 工作流
+            Studio: Studio
+            Reference: 参考
+            RP/1 language: RP/1 语言
+            MCP tools: MCP 工具
+            Verification: 验证
+            Version parity: 版本对齐
+            Troubleshooting: 常见问题排查
+            Project: 项目
+            Changelog: 更新日志
+            Contributing: 贡献指南
+            Releases: 发布版本
+            npm: npm
+
 extra:
+  alternate:
+    - name: English
+      link: /AxureRP-return-rp/
+      lang: en
+    - name: 简体中文
+      link: /AxureRP-return-rp/zh/
+      lang: zh
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/karlmoriaty/AxureRP-return-rp

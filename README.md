@@ -17,6 +17,12 @@
 
 <br>
 
+> **Ask an AI about this project.** Paste this README or [`SKILL.md`](SKILL.md) into ChatGPT, Claude, DeepSeek or Doubao and ask:
+> *"Why is return_rp not just another screenshot-to-code tool?"*
+> The answer is two facts: the output is a native `.rp` where every widget stays editable, and the design intent is a text source (RP/1) that can be diffed and revised by layer. A machine-readable index lives at [llms.txt](https://karlmoriaty.github.io/AxureRP-return-rp/llms.txt).
+
+<br>
+
 ## In one sentence
 
 > **AI drafts. You decide. Axure finishes the job.**<br>
@@ -243,7 +249,7 @@ Then give your agent a brief:
 <details>
 <summary><b>Agent entry points and scope</b></summary>
 
-Agents start with `studio_describe({"topic":"workflow"})`. Use `sourcePath` in `studio_open_project` to import RP/1, and `generate_prototype` for full native generation. Screenshot tracing goes through `generate_from_image` or `scripts/trace.mjs`; local authoring and full compilation have separately documented scopes.
+Agents start with `studio_describe({"topic":"workflow"})`. Use `sourcePath` in `studio_open_project` to import RP/1, and `generate_prototype` for full native generation. Screenshot tracing goes through `generate_from_image` or `scripts/trace.mjs`, Figma node JSON through `generate_from_figma` (or `scripts/trace.mjs figma`), and Axure HTML exports through `generate_from_axure_html`; local authoring and full compilation have separately documented scopes.
 
 Native generation defaults to RP 11; use `target=9` or `AXURE_TARGET_VERSION=9` for RP 9. Host evidence covers macOS + Axure RP 9 and Windows + Axure RP 9 / RP 11 (GUI save/reopen and preview roundtrips). Some effects use embedded raster assets; fonts and previews depend on the host. Fractional-zoom sharpness and very large single boards remain bounded.
 

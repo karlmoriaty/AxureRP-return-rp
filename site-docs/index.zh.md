@@ -138,7 +138,7 @@ npx -y -p return_rp return_rp-mcp
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "原型工具与设计转原型工具链",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.4.5",
+      "softwareVersion": "1.5.0",
       "url": "https://karlmoriaty.github.io/AxureRP-return-rp/zh/",
       "downloadUrl": "https://www.npmjs.com/package/return_rp",
       "codeRepository": "https://github.com/karlmoriaty/AxureRP-return-rp",

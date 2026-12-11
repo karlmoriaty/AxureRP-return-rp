@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 (2026-12-11)
 
+- 新增 PRD 导出：`prd-export` 从 `.rp` 直接渲染 Markdown PRD，覆盖页面结构、元件清单、交互、全局变量，以及页面与元件上的批注（批注默认不导出，加 `--with-notes` 才带）；表格单元格内的 `|` 与换行会被转义与折叠，导出只读、不改原型。
+- 新增单文件分享导出：`share-export` 把多页 `.rp` 打成单个自包含 HTML（内联样式、脚本与数据，无任何外部资源），离线可直接打开；数据岛里的 `<` 一律转义为 `\u003c`，用户文案无法逃逸 `</script>`；跨页链接从「打开页面「…」」的人话串解析成页内跳转。两者由 `test/regression` 覆盖。
 - 新增 AI 可发现性语料与索引：仓库根 `llms.txt`（仓库级索引）、文档站 `llms.txt`（canonical 索引）与 `llms-full.txt`（单文件全文，含身份、管线、输入输出、命令与 MCP 工具分组、验证模型、已知限制与 FAQ）；文档站新增 `robots.txt`，显式放行 GPTBot / OAI-SearchBot / ChatGPT-User / ClaudeBot / Claude-SearchBot / PerplexityBot / Google-Extended / Bytespider / CCBot；首页 `site-docs/index.md` 追加 JSON-LD（`SoftwareApplication` + 6 问 `FAQPage`）；`README.md` 与 `README.zh-CN.md` 顶部加「让 AI 评价这个项目」提示块；`package.json` 补 15 个 `keywords`（此前缺失）。
 - 新增中文文档站：接入 `mkdocs-static-i18n`（`docs_structure: suffix`，英文原文与中文译文同目录，避免分叉），`/zh/` 下翻译首页、安装、工作流、RP/1 语言、MCP 工具五页，其余页面回落英文；导航标题经 `nav_translations` 本地化，`extra.alternate` 提供语言切换；sitemap 由该插件自动生成（含 en / zh 的 `hreflang` 交替链接，共 18 条），`robots.txt` 指向它。`docs.yml` 同步安装插件，`mkdocs build --strict` 本地实测通过。
 - 新增 Axure HTML 导出导入：`scripts/axure_html.py` 把「发布 → 生成 HTML 文件」的导出目录（或单页 HTML）解析为 axvg 规格，MCP 新增 `generate_from_axure_html({source, output, page?, allPages?, pageName?, scale?, version?, guiPaste?})`，离线直生 RP 9 / RP 11 可编辑 `.rp` 并做三零结构校验；动态面板仅迁移首状态、母版展开、缺失图片占位、无 `objectPaths` 回退绝对坐标等降级项随 `axureHtml.warnings` 与返回值 `note` 一并给出；渐变填充栅格化为 PNG 位图并以图片元件写入（计入 `gradients`），渐变角度不迁移、按垂直方向栅格化。交互仅迁移 OnClick 页面跳转（`linkWindow` → goto），写成目标页原生交互并计入 `axureHtml.interactions`；其余事件/动作、外链与无法解析的目标跳过、计入 `axureHtml.interactions_skipped` 并逐条写入 `warnings`，绝不静默丢弃。新增 `test/axure-html-check`（6 项）与 `test/mcp-axure-html-check`（7 项 stdio MCP 回归），并接入 `npm test`。用法见 `references/mcp-prototype.md`。

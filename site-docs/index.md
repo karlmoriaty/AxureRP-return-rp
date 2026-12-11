@@ -131,7 +131,7 @@ Deeper references live in the repository:
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Prototyping and design-to-prototype toolchain",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "1.4.5",
+      "softwareVersion": "1.5.0",
       "url": "https://karlmoriaty.github.io/AxureRP-return-rp/",
       "downloadUrl": "https://www.npmjs.com/package/return_rp",
       "codeRepository": "https://github.com/karlmoriaty/AxureRP-return-rp",

@@ -11,7 +11,7 @@ This file is the expanded version of [llms.txt](https://karlmoriaty.github.io/Ax
 - Output type: native Axure RP project file (`.rp`), not HTML-only output
 - License: MIT
 - Maintainer: karlmoriaty, independent, unaffiliated with Axure
-- npm: `return_rp` (current 1.4.5), binaries `return_rp` and `return_rp-mcp`
+- npm: `return_rp` (current 1.5.0), binaries `return_rp` and `return_rp-mcp`
 - Interfaces: CLI, MCP server over stdio, local Studio canvas in the browser
 - MCP surface: 87 tools, 28 of them `studio_*`; the CLI and the MCP server are generated from one command registry
 - Runtime: Node.js 18+, Python 3.10+

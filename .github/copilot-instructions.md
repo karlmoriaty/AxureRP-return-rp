@@ -11,8 +11,8 @@ GitHub Copilot 在本仓库的定制指令；完整用法以正文指向的 `SKI
 
 ### 启动方式
 
-- MCP（stdio）：`npx -y -p return_rp@1.4.5 return_rp-mcp`
-- CLI：`npx -y -p return_rp@1.4.5 return_rp --help`
+- MCP（stdio）：`npx -y -p return_rp@1.5.0 return_rp-mcp`
+- CLI：`npx -y -p return_rp@1.5.0 return_rp --help`
 - 完整命令清单：见 `references/commands-generated.md`（由注册表生成，含证据层级）
 
 ### 使用约定

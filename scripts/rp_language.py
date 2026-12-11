@@ -252,7 +252,11 @@ DOMAIN_SCALARS = {
     "ref": "text",
 }
 THEMES = {"enterprise-light", "modern-dark", "cobalt-pro", "mobile-lowfi", "mobile-hifi",
-          "aurora-glass", "editorial-warm", "cyber-neon"}
+          "aurora-glass", "editorial-warm", "cyber-neon",
+          "gov-blue", "finance-deep", "healthcare-mint", "edu-orange", "ecommerce-red",
+          "data-screen-dark", "slate-minimal", "forest-green", "midnight-indigo",
+          "terminal-mono", "paper-ink", "nordic-cool", "rose-quartz", "sand-beige",
+          "mobile-sunrise", "mobile-forest", "mobile-midnight", "mobile-sakura"}
 SPACING_TOKENS = [0, 1, 2, 3, 4] + list(range(6, 162, 2))
 RADIUS_TOKENS = [0, 1, 2, 3, 4] + list(range(6, 122, 2)) + [999]
 FONT_SIZE_TOKENS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 40, 44, 48, 56, 64, 72, 80, 96, 120]

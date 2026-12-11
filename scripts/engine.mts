@@ -127,6 +127,16 @@ function locateOutput(command, args) {
     const spec = args[0] === 'build' ? args[1] : args[0]; // 透传形态 args 以子命令词 'build' 开头
     return typeof spec === 'string' ? spec.replace(/\.spec\.json$/, '') + '.axvg.json' : null;
   }
+  // prd-export 省略 -o 时脚本写源文件同目录的 <源文件名>.prd.md（prd-export.mts:199），须一并纳管。
+  if (command.command === 'prd-export' && flag === '-o') {
+    const file = args.find(a => typeof a === 'string' && !a.startsWith('-'));
+    return typeof file === 'string' ? file.replace(/\.rp$/i, '') + '.prd.md' : null;
+  }
+  // share-export 省略 -o 时脚本写源文件同目录的 <源文件名>.html（share-export.mts:main），须一并纳管。
+  if (command.command === 'share-export' && flag === '-o') {
+    const file = args.find(a => typeof a === 'string' && !a.startsWith('-'));
+    return typeof file === 'string' ? file.replace(/\.rp$/i, '') + '.html' : null;
+  }
   return null;
 }
 

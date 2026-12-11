@@ -14,7 +14,7 @@ import { parsePayload, encodePayload, field, walkNodes } from './parse-payload.m
 import { setRecordWidgetText } from './set-widget-text.mjs';
 import { setWidgetRichText } from './set-widget-richtext.mjs';
 import { setWidgetNames } from './name-widget.mjs';
-import { EVENTS } from './ix-actions.mjs';
+import { EVENTS, addInteractions } from './ix-actions.mjs';
 import { compilePrototype, buildInteractiveRp, reportPrototypeProgress } from './proto.mjs';
 import { expandSpec, pasteAxvg } from './axvg.mjs';
 import { createBlankProject } from './create-blank-project.mjs';
@@ -27,6 +27,8 @@ import { studioTools } from '../studio/mcp-adapter.mjs';
 const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TRACE_PY = join(SCRIPTS_DIR, 'trace.py');
 const PROTO_PY = join(SCRIPTS_DIR, 'proto.py');
+const FIGMA_PY = join(SCRIPTS_DIR, 'figma.py');
+const AXURE_HTML_PY = join(SCRIPTS_DIR, 'axure_html.py');
 const RP_LANG_CLI = join(SCRIPTS_DIR, 'rp_language_cli.py');
 
 const dump = spawnSync(process.execPath, [fileURLToPath(new URL('./registry.mjs', import.meta.url)), 'dump'], { encoding: 'utf8' });
@@ -51,7 +53,7 @@ export function listMcpTools() {
     name: toolName(c.command),
     description: `${c.summary}。${commandIO(c) ? '具名调用省略宿主源/输出即使用会话链；原始 args 用 session:true 并省略这两个参数（多源工具保留导入源）。显式路径不推进链。' : ''} 登记证据 ${c.evidence}，只适用 capabilities.md 的已验样本。CLI: ${c.usage}${c.command.startsWith('axvg ') ? '；args 省略子命令词，服务自动加入。' : ''}`,
     inputSchema: commandSchema(c.command),
-    annotations: { readOnlyHint: ['rp-read', 'axvg selftest', 'list-custom-styles'].includes(c.command), destructiveHint: false, openWorldHint: c.command === 'axvg paste' },
+    annotations: { readOnlyHint: ['rp-read', 'prd-export', 'share-export', 'axvg selftest', 'list-custom-styles'].includes(c.command), destructiveHint: false, openWorldHint: c.command === 'axvg paste' },
   })), ...sessionTools.map(({ name, description, inputSchema, readOnly }) => ({
     name, description, inputSchema,
     annotations: { readOnlyHint: readOnly ?? ['axure_state', 'locate', 'inspect', 'read_interactions', 'verify'].includes(name), destructiveHint: false, openWorldHint: false },
@@ -198,6 +200,12 @@ export function callCommandTool(name, input) {
     }, true);
     if (name === 'generate_from_image' || name === 'sync_prototype') return toolResult({ status: 'failed', stage: 'validation', message: error.message,
       diagnostics: [{ code: name === 'generate_from_image' ? 'E_IMAGE_ARGUMENT' : 'E_SYNC_ARGUMENT', pointer: '/arguments', message: error.message }],
+    }, true);
+    if (name === 'generate_from_figma') return toolResult({ status: 'failed', stage: 'validation', message: error.message,
+      diagnostics: [{ code: 'E_FIGMA_ARGUMENT', pointer: '/arguments', message: error.message }],
+    }, true);
+    if (name === 'generate_from_axure_html') return toolResult({ status: 'failed', stage: 'validation', message: error.message,
+      diagnostics: [{ code: 'E_AXURE_HTML_ARGUMENT', pointer: '/arguments', message: error.message }],
     }, true);
     return toolResult({ status: 'error', code: error.code ?? 'E_TOOL_INPUT', message: error.message,
       diagnostics: [{ code: error.code ?? 'E_TOOL_INPUT', pointer: '/arguments', message: error.message,
@@ -2199,6 +2207,338 @@ function procStdoutJson(stdout) {
   return start >= 0 && end >= start ? text.slice(start, end + 1) : '';
 }
 
+const FIGMA_SIDE_EFFECT_WARNINGS = '标题与文字按 frame 内节点重建；渐变只取首个色标、隐藏节点与 VECTOR 类矢量可能被跳过（见 figma 摘要 warnings）。';
+
+function generateFromFigma({
+  figma: figmaArg,
+  frame,
+  allFrames = false,
+  scale = 1,
+  images,
+  output: requestedOutput,
+  version = 9,
+  page,
+  guiPaste = false,
+}) {
+  let stage = 'validation', artifactDir, output;
+  try {
+    if (!isAbsolute(requestedOutput) || extname(requestedOutput).toLowerCase() !== '.rp') {
+      throw Object.assign(new Error('output 必须是新的 .rp 绝对路径。'), { code: 'E_OUTPUT_PATH' });
+    }
+    assertNotProtected(requestedOutput);
+    assertWritable(requestedOutput);
+    if (pathExists(requestedOutput)) {
+      throw Object.assign(new Error(`输出 .rp 已存在，请使用新文件名：${requestedOutput}`), { code: 'E_OUTPUT_EXISTS' });
+    }
+    if (!figmaArg || (typeof figmaArg !== 'string' && typeof figmaArg !== 'object')) {
+      throw Object.assign(new Error('figma 必须是 Figma 节点 JSON 的本地路径或内联对象（REST nodes / document / 裸节点数组）。'), { code: 'E_FIGMA_INPUT_REQUIRED' });
+    }
+    if (version !== 9 && version !== 11) {
+      throw Object.assign(new Error(`不支持的目标 Axure 版本：${version}（仅支持 9 或 11）。`), { code: 'E_UNSUPPORTED_VERSION' });
+    }
+    if (typeof scale !== 'number' || !(scale > 0)) {
+      throw Object.assign(new Error('scale 必须是正数（Figma 坐标缩放倍数，默认 1）。'), { code: 'E_FIGMA_SCALE' });
+    }
+    let figmaPath = null;
+    if (typeof figmaArg === 'string') {
+      figmaPath = resolve(figmaArg);
+      if (!pathExists(figmaPath)) throw Object.assign(new Error(`Figma 节点 JSON 不存在：${figmaPath}`), { code: 'E_FIGMA_NOT_FOUND' });
+    }
+    let sidecarPath = null;
+    if (images !== undefined && images !== null) {
+      if (typeof images === 'string') {
+        sidecarPath = resolve(images);
+        if (!pathExists(sidecarPath)) throw Object.assign(new Error(`图片 sidecar 不存在：${sidecarPath}`), { code: 'E_FIGMA_IMAGES_NOT_FOUND' });
+      } else if (typeof images !== 'object') {
+        throw Object.assign(new Error('images 必须是 {imageRef: base64} 对象或 sidecar JSON 路径。'), { code: 'E_FIGMA_IMAGES_INVALID' });
+      }
+    }
+    const python = pythonEnvironment();
+    if (python.missingImageDependencies?.includes('python3-runtime')) {
+      const message = '未检测到可用的 python3 运行时；Figma 转换器（纯标准库）需要 python3。';
+      throw Object.assign(new Error(message), { code: 'E_FIGMA_PYTHON', diagnostics: [{ code: 'E_FIGMA_PYTHON',
+        pointer: '/environment/python', message, actual: python,
+        nextAction: '安装或修复 python3 后重启 MCP；figma.py 不依赖 PIL/numpy/scipy。' }] });
+    }
+
+    mkdirSync(dirname(requestedOutput), { recursive: true });
+    output = writablePath(requestedOutput);
+    artifactDir = mkdtempSync(join(dirname(output), '.' + basename(output, extname(output)) + '.figma-build-'));
+    const specPath = join(artifactDir, 'figma.spec.json');
+    const axvgPath = join(artifactDir, 'figma.axvg.json');
+
+    if (!figmaPath) {
+      figmaPath = join(artifactDir, 'figma.json');
+      writeFileSync(figmaPath, JSON.stringify(figmaArg, null, 2) + '\n');
+    }
+    if (sidecarPath === null && images && typeof images === 'object') {
+      sidecarPath = join(artifactDir, 'figma.images.json');
+      writeFileSync(sidecarPath, JSON.stringify(images, null, 2) + '\n');
+    }
+
+    stage = 'convert';
+    const convertArgs = [FIGMA_PY, figmaPath, '-o', specPath];
+    if (frame) convertArgs.push('--frame', String(frame));
+    if (allFrames) convertArgs.push('--all-frames');
+    convertArgs.push('--scale', String(scale));
+    if (sidecarPath) convertArgs.push('--images', sidecarPath);
+    const convertProc = spawnSync('python3', convertArgs, { encoding: 'utf8' });
+    if (convertProc.status !== 0 || !pathExists(specPath)) {
+      throw Object.assign(new Error(`Figma 节点转换失败：${(convertProc.stderr || convertProc.stdout || '').trim()}`), { code: 'E_FIGMA_CONVERT' });
+    }
+    const figmaSummary = JSON.parse(procStdoutJson(convertProc.stdout) || '{}');
+
+    stage = 'axvg';
+    const figmaSpec = JSON.parse(readFileSync(specPath, 'utf8'));
+    if (!Array.isArray(figmaSpec.frames) || figmaSpec.frames.length === 0) {
+      throw Object.assign(new Error('转换结果不含任何 frame。'), { code: 'E_FIGMA_NO_FRAMES' });
+    }
+    const pageName = page || figmaSpec.frames[0].name || 'Figma 导入页';
+    if (page && figmaSpec.frames[0]) figmaSpec.frames[0].name = page;
+    writeFileSync(specPath, JSON.stringify(figmaSpec, null, 2) + '\n');
+    const axvgPayload = expandSpec(figmaSpec);
+    writeFileSync(axvgPath, JSON.stringify(axvgPayload, null, 2) + '\n');
+
+    if (version === 11 && guiPaste) {
+      stage = 'rp11_paste';
+      const pasteResult = pasteAxvg(axvgPayload, { version: 11 });
+      return {
+        status: 'completed',
+        backend: 'rp11-figma-gui-paste',
+        version: 11,
+        page: { name: pageName },
+        figma: { ...figmaSummary, source: figmaPath, sidecar: sidecarPath },
+        pasteResult,
+        note: FIGMA_SIDE_EFFECT_WARNINGS,
+        artifacts: { directory: artifactDir, figma: figmaPath, images: sidecarPath, spec: specPath, axvg: axvgPath },
+        verification: { recognized: true, structure: false, axureOpened: true, guiEdited: false, saveReopened: false, preview: false },
+      };
+    }
+
+    stage = 'native_write';
+    const stagedBlank = join(artifactDir, 'blank.rp');
+    const stagedRp = join(artifactDir, 'output.rp');
+    createBlankProject(stagedBlank, { version });
+    const sceneBytes = writeNativeScene(readFileSync(stagedBlank), axvgPayload);
+    const writtenBytes = mergePages([{ buf: sceneBytes, name: pageName }]);
+    writeFileSync(stagedRp, writtenBytes);
+
+    stage = 'structure';
+    const rp = readRp(readFileSync(stagedRp), { path: output });
+    const structure = zerosOf(rp);
+    if (Object.values(structure).some(Boolean)) {
+      throw Object.assign(new Error(`生成的二进制 .rp 结构检查未通过：${JSON.stringify(structure)}`), { code: 'E_STRUCTURE_FAILED' });
+    }
+
+    stage = 'output';
+    copyFileSync(stagedRp, output, constants.COPYFILE_EXCL);
+    const outSha256 = sha256Of(output);
+    unlinkSync(stagedBlank);
+    unlinkSync(stagedRp);
+
+    return {
+      status: 'completed',
+      backend: `rp${version}-figma-native`,
+      version,
+      output,
+      sha256: outSha256,
+      page: { name: rp.pages[0]?.name ?? pageName, record: rp.pages[0]?.record ?? 2, widgets: rp.counts.widgets },
+      counts: rp.counts,
+      structure,
+      figma: { ...figmaSummary, source: figmaPath, sidecar: sidecarPath },
+      note: FIGMA_SIDE_EFFECT_WARNINGS,
+      artifacts: { directory: artifactDir, figma: figmaPath, images: sidecarPath, spec: specPath, axvg: axvgPath },
+      verification: { recognized: true, structure: true, axureOpened: false, guiEdited: false, saveReopened: false, preview: false },
+    };
+  } catch (error) {
+    const failure = {
+      status: 'failed',
+      stage,
+      code: error.code ?? `E_FIGMA_${stage.toUpperCase()}`,
+      message: error.message,
+      ...(error.diagnostics ? { diagnostics: error.diagnostics } : {}),
+      ...(artifactDir ? {
+        artifacts: {
+          directory: artifactDir,
+          spec: pathExists(join(artifactDir, 'figma.spec.json')) ? join(artifactDir, 'figma.spec.json') : null,
+          axvg: pathExists(join(artifactDir, 'figma.axvg.json')) ? join(artifactDir, 'figma.axvg.json') : null,
+        },
+      } : {}),
+    };
+    if (artifactDir && pathExists(artifactDir)) {
+      writeFileSync(join(artifactDir, 'failure.json'), JSON.stringify(failure, null, 2) + '\n');
+    }
+    return failure;
+  }
+}
+
+const AXURE_HTML_SIDE_EFFECT_WARNINGS = 'HTML 导出按轴位与样式静态还原：动态面板仅迁移首个状态、母版自动展开、缺失图片以 #E5E5E5 占位、无 objectPaths 的页面按绝对坐标输出；交互仅迁移 OnClick 的页面跳转（linkWindow），其余动作与事件跳过并计入 warnings（详见返回 axureHtml.warnings）。';
+
+function generateFromAxureHtml({
+  source: sourceArg,
+  output: requestedOutput,
+  page,
+  allPages = false,
+  pageName: pageNameOverride,
+  scale = 1,
+  version = 9,
+  guiPaste = false,
+}) {
+  let stage = 'validation', artifactDir, output;
+  try {
+    if (!isAbsolute(requestedOutput) || extname(requestedOutput).toLowerCase() !== '.rp') {
+      throw Object.assign(new Error('output 必须是新的 .rp 绝对路径。'), { code: 'E_OUTPUT_PATH' });
+    }
+    assertNotProtected(requestedOutput);
+    assertWritable(requestedOutput);
+    if (pathExists(requestedOutput)) {
+      throw Object.assign(new Error(`输出 .rp 已存在，请使用新文件名：${requestedOutput}`), { code: 'E_OUTPUT_EXISTS' });
+    }
+    if (!sourceArg || typeof sourceArg !== 'string') {
+      throw Object.assign(new Error('source 必须是 Axure「发布 > 生成 HTML 文件」导出目录或导出 zip 的本地路径。'), { code: 'E_AXURE_HTML_INPUT_REQUIRED' });
+    }
+    if (version !== 9 && version !== 11) {
+      throw Object.assign(new Error(`不支持的目标 Axure 版本：${version}（仅支持 9 或 11）。`), { code: 'E_UNSUPPORTED_VERSION' });
+    }
+    if (typeof scale !== 'number' || !(scale > 0)) {
+      throw Object.assign(new Error('scale 必须是正数（HTML 坐标缩放倍数，默认 1）。'), { code: 'E_AXURE_HTML_SCALE' });
+    }
+    if (page !== undefined && allPages) {
+      throw Object.assign(new Error('page 与 allPages 不能同时使用：allPages 已导出全部页面。'), { code: 'E_AXURE_HTML_PAGE_CONFLICT' });
+    }
+    const sourcePath = resolve(sourceArg);
+    if (!pathExists(sourcePath)) throw Object.assign(new Error(`Axure HTML 导出不存在：${sourcePath}`), { code: 'E_AXURE_HTML_NOT_FOUND' });
+    const python = pythonEnvironment();
+    if (python.missingImageDependencies?.includes('python3-runtime')) {
+      const message = '未检测到可用的 python3 运行时；Axure HTML 转换器（纯标准库）需要 python3。';
+      throw Object.assign(new Error(message), { code: 'E_AXURE_HTML_PYTHON', diagnostics: [{ code: 'E_AXURE_HTML_PYTHON',
+        pointer: '/environment/python', message, actual: python,
+        nextAction: '安装或修复 python3 后重启 MCP；axure_html.py 不依赖 PIL/numpy/scipy，可直接读取导出目录或 zip。' }] });
+    }
+
+    mkdirSync(dirname(requestedOutput), { recursive: true });
+    output = writablePath(requestedOutput);
+    artifactDir = mkdtempSync(join(dirname(output), '.' + basename(output, extname(output)) + '.axure-html-build-'));
+    const specPath = join(artifactDir, 'axure-html.spec.json');
+    const axvgPath = join(artifactDir, 'axure-html.axvg.json');
+
+    stage = 'convert';
+    const convertArgs = [AXURE_HTML_PY, sourcePath, '-o', specPath];
+    if (page) convertArgs.push('--page', String(page));
+    if (allPages) convertArgs.push('--all-pages');
+    convertArgs.push('--scale', String(scale));
+    const convertProc = spawnSync('python3', convertArgs, {
+      encoding: 'utf8',
+      env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' },
+    });
+    if (convertProc.status !== 0 || !pathExists(specPath)) {
+      throw Object.assign(new Error(`Axure HTML 转换失败：${(convertProc.stderr || convertProc.stdout || '').trim()}`), { code: 'E_AXURE_HTML_CONVERT' });
+    }
+    const htmlSummary = JSON.parse(procStdoutJson(convertProc.stdout) || '{}');
+
+    stage = 'axvg';
+    const htmlSpec = JSON.parse(readFileSync(specPath, 'utf8'));
+    if (!Array.isArray(htmlSpec.frames) || htmlSpec.frames.length === 0) {
+      throw Object.assign(new Error('转换结果不含任何 frame。'), { code: 'E_AXURE_HTML_NO_FRAMES' });
+    }
+    const pageName = pageNameOverride || htmlSpec.frames[0].name || 'HTML 导入页';
+    if (pageNameOverride && htmlSpec.frames[0]) htmlSpec.frames[0].name = pageNameOverride;
+    writeFileSync(specPath, JSON.stringify(htmlSpec, null, 2) + '\n');
+    const axvgPayload = expandSpec(htmlSpec);
+    writeFileSync(axvgPath, JSON.stringify(axvgPayload, null, 2) + '\n');
+
+    if (version === 11 && guiPaste) {
+      stage = 'rp11_paste';
+      const pasteResult = pasteAxvg(axvgPayload, { version: 11 });
+      return {
+        status: 'completed',
+        backend: 'rp11-axure-html-gui-paste',
+        version: 11,
+        page: { name: pageName },
+        axureHtml: { ...htmlSummary, source: sourcePath },
+        pasteResult,
+        note: AXURE_HTML_SIDE_EFFECT_WARNINGS,
+        artifacts: { directory: artifactDir, source: sourcePath, spec: specPath, axvg: axvgPath },
+        verification: { recognized: true, structure: false, axureOpened: true, guiEdited: false, saveReopened: false, preview: false },
+      };
+    }
+
+    stage = 'native_write';
+    const stagedBlank = join(artifactDir, 'blank.rp');
+    const stagedRp = join(artifactDir, 'output.rp');
+    createBlankProject(stagedBlank, { version });
+    const interactions = Array.isArray(htmlSpec.interactions) ? htmlSpec.interactions : [];
+    let writtenBytes;
+    if (interactions.length) {
+      // 有跨页交互时一帧一页：addInteractions 需要目标页已存在。
+      const pageBufs = htmlSpec.frames.map(frame => ({
+        buf: writeNativeScene(readFileSync(stagedBlank), expandSpec({ ...htmlSpec, frames: [frame] })),
+        name: frame.name,
+      }));
+      writtenBytes = mergePages(pageBufs);
+      for (const ix of interactions) {
+        try {
+          writtenBytes = addInteractions(writtenBytes, { page: ix.page, widget: ix.widget },
+            [{ event: ix.event || 'OnClick', actions: [{ action: 'link', page: ix.target, window: ix.window || 'current' }] }],
+            { replaceEvent: true, version }).file;
+        } catch (error) {
+          throw Object.assign(new Error(`交互迁移失败（${ix.page} / ${ix.widget} → ${ix.target}）：${error.message}`), { code: 'E_AXURE_HTML_INTERACTION' });
+        }
+      }
+    } else {
+      writtenBytes = mergePages([{ buf: writeNativeScene(readFileSync(stagedBlank), axvgPayload), name: pageName }]);
+    }
+    writeFileSync(stagedRp, writtenBytes);
+
+    stage = 'structure';
+    const rp = readRp(readFileSync(stagedRp), { path: output });
+    const structure = zerosOf(rp);
+    if (Object.values(structure).some(Boolean)) {
+      throw Object.assign(new Error(`生成的二进制 .rp 结构检查未通过：${JSON.stringify(structure)}`), { code: 'E_STRUCTURE_FAILED' });
+    }
+
+    stage = 'output';
+    copyFileSync(stagedRp, output, constants.COPYFILE_EXCL);
+    const outSha256 = sha256Of(output);
+    unlinkSync(stagedBlank);
+    unlinkSync(stagedRp);
+
+    return {
+      status: 'completed',
+      backend: `rp${version}-axure-html-native`,
+      version,
+      output,
+      sha256: outSha256,
+      page: { name: rp.pages[0]?.name ?? pageName, record: rp.pages[0]?.record ?? 2, widgets: rp.counts.widgets },
+      counts: rp.counts,
+      structure,
+      axureHtml: { ...htmlSummary, source: sourcePath },
+      note: AXURE_HTML_SIDE_EFFECT_WARNINGS,
+      artifacts: { directory: artifactDir, source: sourcePath, spec: specPath, axvg: axvgPath },
+      verification: { recognized: true, structure: true, axureOpened: false, guiEdited: false, saveReopened: false, preview: false },
+    };
+  } catch (error) {
+    const failure = {
+      status: 'failed',
+      stage,
+      code: error.code ?? `E_AXURE_HTML_${stage.toUpperCase()}`,
+      message: error.message,
+      ...(error.diagnostics ? { diagnostics: error.diagnostics } : {}),
+      ...(artifactDir ? {
+        artifacts: {
+          directory: artifactDir,
+          spec: pathExists(join(artifactDir, 'axure-html.spec.json')) ? join(artifactDir, 'axure-html.spec.json') : null,
+          axvg: pathExists(join(artifactDir, 'axure-html.axvg.json')) ? join(artifactDir, 'axure-html.axvg.json') : null,
+        },
+      } : {}),
+    };
+    if (artifactDir && pathExists(artifactDir)) {
+      writeFileSync(join(artifactDir, 'failure.json'), JSON.stringify(failure, null, 2) + '\n');
+    }
+    return failure;
+  }
+}
+
 function resolveReadOnlyState(pathArg) {
   if (pathArg === undefined) return refreshState(requireSession());
   assertNotProtected(pathArg);
@@ -2312,6 +2652,8 @@ const sessionHandlers = {
   set_widget_style: setWidgetStyles,
   sync_prototype: syncPrototype,
   generate_from_image: generateFromImage,
+  generate_from_figma: generateFromFigma,
+  generate_from_axure_html: generateFromAxureHtml,
   verify({ path, rp, file, rpFile, deep, includeCrossPageDuplicates = false } = {}) {
     const targetPath = path ?? rp ?? file ?? rpFile;
     const state = resolveReadOnlyState(targetPath);
@@ -2473,6 +2815,37 @@ export const sessionTools = [
       guiPaste: { type: 'boolean', description: '当 version=11 时改为走 Axure RP 11 GUI 粘贴（默认 false，走离线原生写入）。' },
     }, required: ['output'], additionalProperties: false },
     handler: sessionHandlers.generate_from_image,
+  },
+  {
+    name: 'generate_from_figma',
+    description: '高层 Figma 转原型入口：把 Figma 节点 JSON（REST nodes / document / 裸节点数组 / 插件导出）离线转换成可编辑原生 Axure 内容，矩形、圆、文本、分隔线、图片填充各自成为独立原生元件，并离线直接写出真实二进制 .rp（RP9 / RP11；RP11 可选 guiPaste 走 GUI 粘贴）。不联网、不接触 Figma PAT；渐变取首色标、VECTOR 类矢量跳过等降级项见返回 figma.warnings。',
+    inputSchema: { type: 'object', properties: {
+      figma: { oneOf: [{ type: 'string', minLength: 1 }, { type: 'object' }], description: 'Figma 节点 JSON：本地文件绝对路径，或直接内联 REST nodes / document / 裸节点数组对象。' },
+      output: { type: 'string', minLength: 1, description: '新生成的二进制 .rp 绝对路径（只写新文件，不覆盖）。' },
+      frame: { type: 'string', minLength: 1, description: '可选：目标 frame 的 id 或名称；省略时取第一个 frame。' },
+      allFrames: { type: 'boolean', description: '可选：导出全部 frame 并保留原始绝对坐标，默认 false。' },
+      scale: { type: 'number', exclusiveMinimum: 0, description: 'Figma 坐标缩放倍数（2x 稿传 0.5），默认 1。' },
+      images: { oneOf: [{ type: 'string', minLength: 1 }, { type: 'object' }], description: '可选：图片填充 sidecar，{"imageRef": "<base64>"} 对象或该 JSON 的本地路径；缺省时图片落 #E5E5E5 占位并计入 images_degraded。' },
+      version: { type: 'integer', enum: [9, 11], description: '目标 Axure 版本，默认 9；11 需本机 RP11 空白模板。' },
+      page: { type: 'string', minLength: 1, description: '生成的目标页面名称，默认取首个 frame 名。' },
+      guiPaste: { type: 'boolean', description: '当 version=11 时改为走 Axure RP 11 GUI 粘贴（默认 false，走离线原生写入）。' },
+    }, required: ['figma', 'output'], additionalProperties: false },
+    handler: sessionHandlers.generate_from_figma,
+  },
+  {
+    name: 'generate_from_axure_html',
+    description: '高层 Axure HTML 导出转原型入口：把 Axure「发布 > 生成 HTML 文件」的导出目录（或导出 zip）离线还原为可编辑原生内容，矩形、圆、文本、分隔线、图片各自成为独立原生元件，并离线直接写出真实二进制 .rp（RP9 / RP11；RP11 可选 guiPaste 走 GUI 粘贴）。支持按页面名/文件名挑选单页、导出全部页面（纵向堆叠）与坐标缩放；OnClick 页面跳转（linkWindow → goto）会写回为目标页面的原生交互，其余事件/动作、外链与无法解析的目标跳过并计入 interactions_skipped；动态面板只取首个状态、缺图占位等降级项见返回 axureHtml.warnings。不联网、不需要 Axure 安装。',
+    inputSchema: { type: 'object', properties: {
+      source: { type: 'string', minLength: 1, description: 'Axure HTML 导出目录或导出 zip 的本地路径（含 start.html / data.js 的目录）。' },
+      output: { type: 'string', minLength: 1, description: '新生成的二进制 .rp 绝对路径（只写新文件，不覆盖）。' },
+      page: { type: 'string', minLength: 1, description: '可选：只转换指定页面，取页面名（如「首页」）或导出文件名（如 home.html）；省略时取 sitemap 第一页。' },
+      allPages: { type: 'boolean', description: '可选：转换全部页面并按 +40px 纵向堆叠，默认 false；与 page 互斥。' },
+      pageName: { type: 'string', minLength: 1, description: '可选：输出 .rp 的页面名称覆盖，默认取源页面名。' },
+      scale: { type: 'number', exclusiveMinimum: 0, description: 'HTML 坐标缩放倍数，默认 1。' },
+      version: { type: 'integer', enum: [9, 11], description: '目标 Axure 版本，默认 9；11 需本机 RP11 空白模板。' },
+      guiPaste: { type: 'boolean', description: '当 version=11 时改为走 Axure RP 11 GUI 粘贴（默认 false，走离线原生写入）。' },
+    }, required: ['source', 'output'], additionalProperties: false },
+    handler: sessionHandlers.generate_from_axure_html,
   },
   {
     name: 'axure_open',

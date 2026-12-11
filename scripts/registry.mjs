@@ -262,6 +262,22 @@ const COMMANDS = [
         "evidence": "structure"
     },
     {
+        "command": "prd-export",
+        "script": "prd-export.mjs",
+        "summary": "把 .rp 的页面结构/元件/交互/批注/全局变量渲染为 Markdown PRD（只读，--with-notes 导出批注）",
+        "usage": "node prd-export.mjs <file.rp> [-o out.md] [--title 名称] [--with-notes]",
+        "output": "flag:-o",
+        "evidence": "structure"
+    },
+    {
+        "command": "share-export",
+        "script": "share-export.mjs",
+        "summary": "把多页 .rp 打包为单个可离线打开的 HTML 分享页（内联样式/脚本/数据，无外部依赖，--with-notes 含批注）",
+        "usage": "node share-export.mjs <file.rp> [-o out.html] [--title 名称] [--with-notes]",
+        "output": "flag:-o",
+        "evidence": "structure"
+    },
+    {
         "command": "axvg build",
         "script": "axvg.mjs",
         "summary": "把布局规格 JSON 展开为完整 Axvg JSON（几何/样式编码）",
@@ -482,6 +498,78 @@ const LIB_SCRIPTS = [
                 ],
                 "flags": {
                     "full": "--full"
+                }
+            },
+            "prd-export": {
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "file": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "output": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "notes": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": [
+                        "file"
+                    ],
+                    "additionalProperties": false
+                },
+                "positionals": [
+                    "file"
+                ],
+                "values": {
+                    "output": "-o",
+                    "title": "--title"
+                },
+                "flags": {
+                    "notes": "--with-notes"
+                }
+            },
+            "share-export": {
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "file": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "output": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "notes": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": [
+                        "file"
+                    ],
+                    "additionalProperties": false
+                },
+                "positionals": [
+                    "file"
+                ],
+                "values": {
+                    "output": "-o",
+                    "title": "--title"
+                },
+                "flags": {
+                    "notes": "--with-notes"
                 }
             },
             "set-widget-text": {
@@ -753,7 +841,7 @@ const LIB_SCRIPTS = [
     },
     {
         "script": "trace.mjs",
-        "summary": "截图临摹工具链入口（scan 字帖扫描 / crop 形态学膨胀擦字与 1x 安全裁切 / verify 透底与残差热力图 / build 一键编译 / selftest），封装 trace.py 与 trace-ocr.swift",
+        "summary": "截图临摹工具链入口（scan 字帖扫描 / crop 形态学膨胀擦字与 1x 安全裁切 / verify 透底与残差热力图 / build 一键编译 / figma 节点转 spec / selftest），封装 trace.py、figma.py 与 trace-ocr.swift",
         "evidence": "channel-a"
     },
     {

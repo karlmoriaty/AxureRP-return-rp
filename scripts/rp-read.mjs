@@ -175,6 +175,161 @@ function readInteractions(graph, mapNode, version, widgetsByGuid = null) {
     }
     return results;
 }
+// ---- 批注：Axure:Annotation 独立对象，OwnerId 指回页面或元件（按 object id 对齐）。
+// 字段名表（property-name-id-to-name-text）与字段值表（property-name-id-to-value）用同一数字键配对；
+// 结构不认识时退回 StaticFields。全程容错：形状不对就跳过，绝不影响主解析。
+function annotationText(node) {
+    const parts = [];
+    const visit = n => {
+        if (!n || typeof n !== 'object')
+            return;
+        if (n.tag === 8) {
+            if (n.text)
+                parts.push(n.text);
+            return;
+        }
+        if (Array.isArray(n.entries)) {
+            for (const [, value] of n.entries)
+                visit(value);
+            return;
+        }
+        if (Array.isArray(n.items)) {
+            for (const item of n.items)
+                visit(item);
+            return;
+        }
+        if (n.tag !== 3 && typeof n.value === 'number')
+            parts.push(String(n.value));
+    };
+    visit(node);
+    return parts.join('');
+}
+// 数字键是字段 ID（两端同 ID 才配对）；文本键直接当名字用。
+function annotationKey(node) {
+    if (!node || typeof node !== 'object')
+        return '';
+    if (node.tag !== 8 && typeof node.value === 'number')
+        return `#${node.value}`;
+    return annotationText(node);
+}
+// 展开 [键, 值] 对：字典取 entries；列表项可能是内嵌字典，也可能是 0x10/0x13 的数字对
+// （parse-payload 只给 values=[u32,u32]，不是节点），这里合成数字值节点再交给调用方。
+function annotationPairs(node) {
+    const pairs = [];
+    const push = (key, value) => { if (key && value)
+        pairs.push([key, value]); };
+    if (Array.isArray(node?.entries))
+        for (const [k, v] of node.entries)
+            push(k, v);
+    for (const item of node?.items ?? []) {
+        if (Array.isArray(item?.entries)) {
+            for (const [k, v] of item.entries)
+                push(k, v);
+            continue;
+        }
+        if (Array.isArray(item?.values) && item.values.length >= 2)
+            push({ tag: 5, value: item.values[0] }, { tag: 5, value: item.values[1] });
+        else if (item?.tag === 9 && item.body)
+            for (const [k, v] of annotationPairs(item.body))
+                push(k, v);
+    }
+    return pairs;
+}
+// OwnerId 三种编码：数值 / 数字对 → object id（GUID 表按 id-1 对齐，读法一致）；
+// 32 位十六进制文本 → 页面 GUID 表下标 + 1；都拿不到时退回 AnnLinkList。
+function annotationOwners(graph, body) {
+    const ids = [];
+    const guids = guidsOf(graph);
+    const push = value => {
+        if (typeof value === 'number' && Number.isFinite(value) && value > 0 && !ids.includes(value))
+            ids.push(value);
+    };
+    const take = node => {
+        if (!node || typeof node !== 'object')
+            return false;
+        if (node.tag === 8) {
+            const hint = String(node.text ?? '').trim().toLowerCase();
+            if (/^[0-9a-f]{32}$/.test(hint)) {
+                const i = guids.findIndex(g => String(g).toLowerCase() === hint);
+                if (i >= 0) {
+                    push(i + 1);
+                    return true;
+                }
+                return false;
+            }
+            if (/^\d+$/.test(hint)) {
+                push(Number(hint));
+                return true;
+            }
+            return false;
+        }
+        if (Array.isArray(node.values) && node.values.length) {
+            let hit = false;
+            for (const v of node.values)
+                if (typeof v === 'number' && v > 0) {
+                    push(v);
+                    hit = true;
+                }
+            return hit;
+        }
+        if (typeof node.value === 'number') {
+            push(node.value);
+            return node.value > 0;
+        }
+        return false;
+    };
+    if (!take(field(body, 'OwnerId'))) {
+        for (const item of field(body, 'AnnLinkList')?.items ?? []) {
+            if (take(item))
+                continue;
+            if (Array.isArray(item?.entries))
+                for (const [, v] of item.entries)
+                    if (take(v))
+                        break;
+        }
+    }
+    return ids;
+}
+// 返回 Map<ownerObjectId, [{ field, value }]>；没有可读文本的对象不出现在结果里。
+export function readAnnotations(graph) {
+    const index = new Map();
+    for (const object of graph?.objects?.values() ?? []) {
+        if (object.className !== 'Axure:Annotation')
+            continue;
+        const body = object.body ?? {};
+        const labelByKey = new Map();
+        for (const [k, v] of annotationPairs(field(body, 'property-name-id-to-name-text'))) {
+            const key = annotationKey(k).trim();
+            const label = annotationText(v).trim();
+            if (key && label)
+                labelByKey.set(key, label);
+        }
+        const notes = [];
+        for (const [k, v] of annotationPairs(field(body, 'property-name-id-to-value'))) {
+            const text = annotationText(v).trim();
+            if (!text)
+                continue;
+            const key = annotationKey(k).trim();
+            const label = (labelByKey.get(key) || '').trim() || (key && !key.startsWith('#') ? key : '批注');
+            notes.push({ field: label, value: text });
+        }
+        if (!notes.length) {
+            for (const [k, v] of annotationPairs(field(body, 'StaticFields'))) {
+                const text = annotationText(v).trim();
+                if (text)
+                    notes.push({ field: annotationText(k).trim() || '批注', value: text });
+            }
+        }
+        if (!notes.length)
+            continue;
+        for (const id of annotationOwners(graph, body)) {
+            if (!index.has(id))
+                index.set(id, []);
+            index.get(id).push(...notes);
+        }
+    }
+    return index;
+}
 // 动作 → 人读文本。未知类型退化成「类名 → 目标」。
 function describeAction(graph, action, version = 11, widgetsByGuid = null) {
     const disabled = field(action.body, 'Disabled')?.value === true;
@@ -735,7 +890,7 @@ export function readRp(file, { full = false, path = null, includeMasterWidgets =
     }
     // 页面明细。
     const pageSummaries = [];
-    let widgetCount = 0, panelCount = 0, interactionCount = 0, actionCount = 0;
+    let widgetCount = 0, panelCount = 0, interactionCount = 0, actionCount = 0, annotationCount = 0;
     const tally = interactions => {
         interactionCount += interactions.length;
         for (const ix of interactions)
@@ -746,11 +901,12 @@ export function readRp(file, { full = false, path = null, includeMasterWidgets =
         const graph = record ? graphs.get(record.index) : undefined;
         if (!record || !graph) {
             problem('missing-page-record', `页面「${page.name}」找不到可解析的记录`, { page: page.name });
-            pageSummaries.push({ name: page.name, folder: page.folder, record: record?.index ?? null, widgets: [], interactions: [], counts: { widgets: 0, dynamicPanels: 0, interactions: 0, namedWidgets: 0 } });
+            pageSummaries.push({ name: page.name, folder: page.folder, record: record?.index ?? null, widgets: [], interactions: [], counts: { widgets: 0, dynamicPanels: 0, interactions: 0, namedWidgets: 0, annotations: 0 } });
             continue;
         }
         const guids = guidsOf(graph);
         const pageObject = [...graph.objects.values()].find(o => o.className === 'Axure:Page');
+        const annotationIndex = readAnnotations(graph);
         const widgets = [];
         for (const object of graph.objects.values()) {
             if (!isWidget(object))
@@ -788,21 +944,31 @@ export function readRp(file, { full = false, path = null, includeMasterWidgets =
                 tally(interactions);
                 widget.interactions = interactions;
             }
+            const widgetNotes = annotationIndex.get(object.id);
+            if (widgetNotes?.length) {
+                widget.notes = widgetNotes;
+                annotationCount += widgetNotes.length;
+            }
             if (full)
                 widget.raw = rawDump(graph, object.body);
             widgets.push(widget);
         }
         const pageInteractions = readInteractions(graph, graph.objects.get(field(pageObject?.body ?? {}, 'interactionmap')?.value), version, widgetsByGuid);
         tally(pageInteractions);
+        const pageNotes = pageObject ? annotationIndex.get(pageObject.id) : undefined;
+        if (pageNotes?.length)
+            annotationCount += pageNotes.length;
         pageSummaries.push({
             name: page.name, folder: page.folder, record: record.index,
             interactions: pageInteractions,
+            ...(pageNotes?.length ? { notes: pageNotes } : {}),
             widgets,
             counts: {
                 widgets: widgets.length,
                 dynamicPanels: widgets.filter(w => w.panel).length,
                 interactions: widgets.reduce((n, w) => n + (w.interactions?.length ?? 0), 0) + pageInteractions.length,
-                namedWidgets: widgets.filter(w => w.name).length
+                namedWidgets: widgets.filter(w => w.name).length,
+                annotations: widgets.reduce((n, w) => n + (w.notes?.length ?? 0), 0) + (pageNotes?.length ?? 0)
             }
         });
     }
@@ -869,6 +1035,7 @@ export function readRp(file, { full = false, path = null, includeMasterWidgets =
             panelStates: panelStateRecords,
             interactions: interactionCount,
             actions: actionCount,
+            annotations: annotationCount,
             globalVariables: globalVariables.length,
             danglingRefs,
             sentinelSlotsNonZero,

@@ -35,6 +35,8 @@ Generated from the shipped registry. Evidence tags refer to bounded samples, not
 | patch-link-window | patch-link-window.mjs | 字节级改写唯一 Page 记录里链接打开方式 current/new（capabilities.md 未列，仅结构级研究工具） | structure |
 | patch-string | patch-string.mjs | 替换唯一 Page 记录中的一个已有字符串（研究用，capabilities.md 未列） | structure |
 | rp-read | rp-read.mjs | 只读解析 .rp 输出页面/元件/交互摘要或 JSON（含 dangling refs 检查） | structure |
+| prd-export | prd-export.mjs | 把 .rp 的页面结构/元件/交互/批注/全局变量渲染为 Markdown PRD（只读，--with-notes 导出批注） | structure |
+| share-export | share-export.mjs | 把多页 .rp 打包为单个可离线打开的 HTML 分享页（内联样式/脚本/数据，无外部依赖，--with-notes 含批注） | structure |
 | axvg build | axvg.mjs | 把布局规格 JSON 展开为完整 Axvg JSON（几何/样式编码） | channel-a |
 | axvg paste | axvg.mjs | 把 Axvg JSON 写入剪贴板并触发 Axure 粘贴上画布（宿主按 --version / --bundle-id 显式绑定） | channel-a |
 | axvg selftest | axvg.mjs | 内置几何/编码断言自检，不产出文件 | channel-a |
@@ -64,7 +66,7 @@ Generated from the shipped registry. Evidence tags refer to bounded samples, not
 | expr-schema.mjs | 一次性研究工具：扫描本机 .rplib 提取条件表达式语法统计（顶层直接执行，按任务指定归入库清单） | internal |
 | widget-schema.mjs | 一次性研究工具：扫描本机 .rplib 提取各元件类型字段清单统计（顶层直接执行，按任务指定归入库清单） | internal |
 | engine.mjs | 编排引擎库（AxureSession 按注册表分发、受保护成品红线与 AXURE_WRITE_ROOT 白名单），spawn 透传存量脚本，无 CLI 入口 | internal |
-| trace.mjs | 截图临摹工具链入口（scan 字帖扫描 / crop 形态学膨胀擦字与 1x 安全裁切 / verify 透底与残差热力图 / build 一键编译 / selftest），封装 trace.py 与 trace-ocr.swift | channel-a |
+| trace.mjs | 截图临摹工具链入口（scan 字帖扫描 / crop 形态学膨胀擦字与 1x 安全裁切 / verify 透底与残差热力图 / build 一键编译 / figma 节点转 spec / selftest），封装 trace.py、figma.py 与 trace-ocr.swift | channel-a |
 | native-scene.mjs | RP/1 矩形场景直接写入 RP 9 原生编组、形状、文字和内嵌图片，无 GUI 或缓存依赖 | internal |
 | native-acceptance.mjs | Ego Page 上逐步比对 RP/1 模型与原生预览，保存首错与删除最小反例 | internal |
 | native-repeater.mjs | RP/1 原生 Repeater 模型、初始数据与行模板装配库 | internal |

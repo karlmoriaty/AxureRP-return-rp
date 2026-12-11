@@ -25,6 +25,8 @@
 //   node scripts/trace.mjs crop <spec.json> --source <image.png> [-o <out.spec.json>] [--scale 2.0]
 //   node scripts/trace.mjs normalize-lines <spec.json> [-o <out.spec.json>]
 //   node scripts/trace.mjs verify <spec.json> --source <image.png> -o <out-dir> [--scale 2.0] [--preview <axure-preview.png>]
+//   node scripts/trace.mjs figma <figma.json> -o <out.spec.json> [--frame <id|name>] [--list] [--all-frames] [--scale 1] [--images <sidecar.json>]
+//   node scripts/trace.mjs axure-html <export-dir|export.zip> -o <out.spec.json> [--page <name|url>] [--list] [--all-pages] [--scale 1]
 //   node scripts/trace.mjs selftest
 //
 // 安全语义复用 engine.mjs：任何输入/输出命中受保护成品即拒绝；输出路径遵循 AXURE_WRITE_ROOT 白名单。
@@ -37,13 +39,16 @@ import { assertNotProtected, assertWritable } from './engine.mjs';
 
 const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url));
 const TRACE_PY = join(SCRIPTS_DIR, 'trace.py');
+const FIGMA_PY = join(SCRIPTS_DIR, 'figma.py');
+const AXURE_HTML_PY = join(SCRIPTS_DIR, 'axure_html.py');
 const AXVG_MJS = join(SCRIPTS_DIR, 'axvg.mjs');
 
-function runPy(args) {
+function runPy(args, py = TRACE_PY) {
   for (const a of args) assertNotProtected(a);
-  const res = spawnSync('python3', [TRACE_PY, ...args], {
+  const res = spawnSync('python3', [py, ...args], {
     stdio: ['ignore', 'pipe', 'pipe'],
     maxBuffer: 64 * 1024 * 1024,
+    env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' },
   });
   if (res.error) throw res.error;
   if (res.status !== 0) {
@@ -152,6 +157,18 @@ if (IS_MAIN) {
       const outDir = getFlag(argv, '-o') || getFlag(argv, '--out-dir');
       if (outDir) assertWritable(outDir);
       console.log(runPy(argv));
+    } else if (sub === 'figma') {
+      // figma.py 用 argparse 位置参数直接吃输入文件，不像 trace.py 有子命令分发，需剥掉 'figma'
+      const figArgs = argv.slice(1);
+      const outSpec = getFlag(figArgs, '-o') || getFlag(figArgs, '--output');
+      if (outSpec) assertWritable(outSpec);
+      console.log(runPy(figArgs, FIGMA_PY));
+    } else if (sub === 'axure-html') {
+      // axure_html.py 与 figma.py 同为 argparse 位置参数直吃输入文件，需剥掉子命令名
+      const figArgs = argv.slice(1);
+      const outSpec = getFlag(figArgs, '-o') || getFlag(figArgs, '--output');
+      if (outSpec) assertWritable(outSpec);
+      console.log(runPy(figArgs, AXURE_HTML_PY));
     } else if (sub === 'build') {
       const specPath = argv[1];
       if (!specPath) {
@@ -231,6 +248,8 @@ if (IS_MAIN) {
         '  node scripts/trace.mjs crop <spec.json> --source <image.png> [-o <out.spec.json>] [--scale 2.0]',
         '  node scripts/trace.mjs normalize-lines <spec.json> [-o <out.spec.json>]',
         '  node scripts/trace.mjs verify <spec.json> --source <image.png> -o <out-dir> [--scale 2.0] [--preview <axure-preview.png>]',
+        '  node scripts/trace.mjs figma <figma.json> -o <out.spec.json> [--frame <id|name>] [--list] [--all-frames] [--scale 1] [--images <sidecar.json>]',
+        '  node scripts/trace.mjs axure-html <export-dir|export.zip> -o <out.spec.json> [--page <name|url>] [--list] [--all-pages] [--scale 1]',
         '  node scripts/trace.mjs selftest',
       ].join('\n'));
       process.exit(1);

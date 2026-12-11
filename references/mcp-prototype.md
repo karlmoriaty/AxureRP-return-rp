@@ -130,6 +130,49 @@
 
 ---
 
+## 高层 Figma 转原型入口（`generate_from_figma`）
+
+```json
+{
+  "figma": "/绝对路径/nodes.json",
+  "output": "/绝对路径/from-figma.rp",
+  "frame": "ProfileCard",
+  "scale": 2,
+  "images": "/绝对路径/sidecar.json",
+  "page": "设计稿还原",
+  "version": 11
+}
+```
+
+- 输入接受 Figma REST `GET /v1/files/:key/nodes` 或 `GET /v1/files/:key` 响应，也接受插件导出 / 手剪的裸节点或节点数组（结构自动识别）。先经 `figma.py` 转成 axvg 规格，再走同一套原生写入与页面装配，输出 RP 9 / RP 11 可编辑二进制 `.rp`。
+- `frame` 按 id 或名称选定单个 frame（默认第一个）；`allFrames: true` 导出全部 frame 并保留原始绝对坐标；`scale` 为设计稿倍数（2x 稿传 `0.5`）。RP 11 传 `version: 11`（需本机空白模板 `AXURE_BLANK_TEMPLATE_RP11`），`guiPaste: true` 仍可走 GUI 粘贴后端。
+- 图片填充需要 sidecar（`{"imageRef": "<base64>"}`，允许 `data:` 前缀）；缺 sidecar 时对应区域落为 `#E5E5E5` 占位矩形。线性 / 径向渐变栅格化为 PNG 位图并以图片元件写入（计入 `gradients`），其余渐变类型只取首个色标，隐藏节点与 `VECTOR`/`BOOLEAN_OPERATION` 等矢量节点跳过，全部降级写入返回值的 `note`（`FIGMA_SIDE_EFFECT_WARNINGS`）。Figma Prototype 连线 / Variants 不在转换范围。
+- 成功后返回 `backend: "rp9-figma-native"` / `"rp11-figma-native"`（GUI 粘贴为 `"rp11-figma-gui-paste"`）、`artifacts` 与 `verification`（三零结构校验）。失败时返回 `isError: true` 与 `stage`（`validation` / `convert` / `axvg` / `native_write` / `structure` / `output`），不会写出半成品。
+
+---
+
+## 高层 Axure HTML 导出转原型入口（`generate_from_axure_html`）
+
+```json
+{
+  "source": "/绝对路径/axure-export/",
+  "output": "/绝对路径/from-html.rp",
+  "page": "home.html",
+  "pageName": "首页还原",
+  "scale": 2,
+  "version": 9
+}
+```
+
+- 输入是 Axure RP「发布 → 生成 HTML 文件」得到的导出目录（或单页 HTML 文件），直接读取 `sitemap`/`data.js`/`files/` 还原元件，无需 Axure 或浏览器。先经 `scripts/axure_html.py` 转成 axvg 规格，再走同一套原生写入与页面装配，输出 RP 9 / RP 11 可编辑二进制 `.rp`。
+- `page` 选定单个页面（按导出 URL 或名称）；`allPages: true` 导出全部页面并纵向堆叠为多 frame；`page` 与 `allPages` 互斥（`E_AXURE_HTML_PAGE_CONFLICT`）。`pageName` 覆盖输出页名，`scale` 为几何倍数（如 `2` 放大两倍）。
+- HTML 导出是静态样式快照：动态面板仅迁移首个状态、母版自动展开、缺失图片以 `#E5E5E5` 占位、无 `objectPaths` 的页面按绝对坐标输出（嵌套元件可能重叠）。全部降级项写入返回值的 `axureHtml.warnings` 与 `note`（`AXURE_HTML_SIDE_EFFECT_WARNINGS`）。
+- 交互仅迁移 OnClick 的页面跳转（`linkWindow` → goto），写成目标页面的原生交互；其余事件/动作、外链与无法解析的目标跳过并计入 `axureHtml.interactions_skipped` 且逐条写入 `warnings`，绝不静默丢弃。成功迁移的条数见 `axureHtml.interactions`。
+- 依赖本机 `python3`（纯标准库）；缺失时返回 `E_AXURE_HTML_PYTHON` 并带 `diagnostics`（`pointer: "/environment/python"`）。RP 11 传 `version: 11`（需本机空白模板 `AXURE_BLANK_TEMPLATE_RP11`），`guiPaste: true` 走 GUI 粘贴后端。
+- 成功后返回 `backend: "rp9-axure-html-native"` / `"rp11-axure-html-native"`（GUI 粘贴为 `"rp11-axure-html-gui-paste"`）、`axureHtml`（转换摘要与 warnings）、`artifacts` 与 `verification`（三零结构校验）。失败时返回 `isError: true` 与 `stage`（`validation` / `convert` / `axvg` / `native_write` / `structure` / `output`），不会写出半成品。
+
+---
+
 ## 只读直查、GUI 往返与浏览器预览提示
 
 - `verify`、`locate`、`inspect`、`read_interactions` 既可在 `axure_open` 活动会话中无参调用，也支持直接传入 `path: "/绝对路径/xxx.rp"` 进行零副本只读检查（不生成 `.work-N.rp`，不改变当前活动会话）。
@@ -137,4 +180,4 @@
 - `gui_roundtrip` 支持可选参数 `preview: true`，在完成 Axure 保存、关闭、重开后自动触发原生菜单「发布 -> 预览（Publish -> Preview）」，并返回 `outputSha256`。
 - **浏览器自动化（`huashu-chrome` / Playwright）点击提示**：Axure RP 9 导出的 HTML 预览中，矩形按钮（VectorShape）渲染为外层 `<div id="uXX" class="ax_default shape">` 与内层文字 `<div id="uXX_text"><p><span>按钮文字</span></p></div>`。若通过无障碍快照拿到静态文本节点，请在触发点击时点外层 `.ax_default` 容器（或 `el.closest('.ax_default')?.click()`），以确保稳定触发绑定在元件上的 Axure `OnClick` 事件。
 
-测试：`npm run test:mcp-generate`、`npm run test:sync`、`node test/rp1-sync-b-check.mjs`、`node test/image-mcp-c-check.mjs`、`node test/zhixu-d-check.mjs`。
+测试：`npm run test:mcp-generate`、`npm run test:mcp-axure-html`、`npm run test:sync`、`node test/rp1-sync-b-check.mjs`、`node test/image-mcp-c-check.mjs`、`node test/zhixu-d-check.mjs`。

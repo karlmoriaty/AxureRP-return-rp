@@ -155,7 +155,7 @@ npx -y -p return_rp return_rp-mcp
         "把 RP/1 文本源码编译成 Axure RP 9 / RP 11 原生 .rp 工程",
         "把截图临摹成可继续编辑的原生元件",
         "导入 Figma 节点 JSON 与 Axure HTML 导出为可编辑原型",
-        "87 个 MCP 工具（其中 28 个 studio_*）按图层精确修改",
+        "91 个 MCP 工具（其中 28 个 studio_*）按图层精确修改",
         "导出 Markdown PRD 与单文件离线分享 HTML",
         "结构检查、浏览器交互与 Axure 保存重开三层验证",
         "全程本机运行，不上传设计数据"

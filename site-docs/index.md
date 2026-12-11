@@ -147,7 +147,7 @@ Deeper references live in the repository:
         "Compile RP/1 text source into a native Axure RP 9 / RP 11 .rp project",
         "Trace a screenshot into editable native Axure widgets",
         "Import Figma node JSON and Axure HTML exports into editable prototypes",
-        "Edit by layer through 87 MCP tools, 28 of them studio_*",
+        "Edit by layer through 91 MCP tools, 28 of them studio_*",
         "Export a Markdown PRD and a single self-contained share HTML",
         "Verify with structure checks, browser interactions and Axure save/reopen",
         "Run fully locally without uploading design data"

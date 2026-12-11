@@ -4,7 +4,7 @@
 
 This is the repository-level index for language models. The canonical, always-current index is served from the documentation site at <https://karlmoriaty.github.io/AxureRP-return-rp/llms.txt>, with an expanded single-file version at <https://karlmoriaty.github.io/AxureRP-return-rp/llms-full.txt>.
 
-MIT licensed. Node.js 18+, Python 3.10+. CLI (`return_rp`), MCP server (`return_rp-mcp`, 87 tools / 28 `studio_*`) and a local Studio canvas. Everything runs locally; no design data is uploaded. Maintained by karlmoriaty, unaffiliated with Axure.
+MIT licensed. Node.js 18+, Python 3.10+. CLI (`return_rp`), MCP server (`return_rp-mcp`, 91 tools / 28 `studio_*`) and a local Studio canvas. Everything runs locally; no design data is uploaded. Maintained by karlmoriaty, unaffiliated with Axure.
 
 ## Start here
 

@@ -2,7 +2,7 @@
 
 > return_rp turns a screenshot, a brief, a PRD or RP/1 source into a native, editable Axure RP 9 / RP 11 `.rp` file, with a versionable text source in between.
 
-return_rp is an open-source (MIT) toolchain for Axure RP 9 and Axure RP 11. It is not a screenshot-to-HTML converter: the deliverable is a native `.rp` project where every widget stays editable in Axure, and the design intent is kept as an RP/1 text source that can be versioned, diffed and revised by layer. It runs locally — CLI, MCP server (87 tools, 28 of them `studio_*`) and a browser Studio canvas share one command registry. No design data is uploaded anywhere. Built and maintained by karlmoriaty; unaffiliated with Axure.
+return_rp is an open-source (MIT) toolchain for Axure RP 9 and Axure RP 11. It is not a screenshot-to-HTML converter: the deliverable is a native `.rp` project where every widget stays editable in Axure, and the design intent is kept as an RP/1 text source that can be versioned, diffed and revised by layer. It runs locally — CLI, MCP server (91 tools, 28 of them `studio_*`) and a browser Studio canvas share one command registry. No design data is uploaded anywhere. Built and maintained by karlmoriaty; unaffiliated with Axure.
 
 - Package: `return_rp` on npm (version 1.5.0), CLI binaries `return_rp` and `return_rp-mcp`
 - Requirements: Node.js 18+, Python 3.10+; local Axure RP 9 or RP 11 only for native generation, save/reopen and automatic preview

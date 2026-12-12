@@ -35,6 +35,7 @@ MIT licensed. Node.js 18+, Python 3.10+. CLI (`return_rp`), MCP server (`return_
 
 - [Screenshot to Axure, measured](./site-docs/articles/screenshot-to-axure.zh.md): a full pipeline run with real output — 57 widgets, 98.89% pixel similarity and zero editable text without OCR, plus the source-first route that does produce editable output
 - [Screenshot to Axure (English)](./site-docs/articles/screenshot-to-axure.md): the English version of the same write-up
+- [AI prototyping routes, compared](./site-docs/articles/ai-axure-routes.zh.md): hosted SaaS vs AI workspace vs local toolchain by deliverable, with dated metrics and no marketing gloss
 
 ## What it produces
 

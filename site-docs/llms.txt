@@ -39,6 +39,7 @@ return_rp is an open-source (MIT) toolchain for Axure RP 9 and Axure RP 11. It i
 - [Troubleshooting](https://karlmoriaty.github.io/AxureRP-return-rp/troubleshooting/): paste, save, preview and MCP symptoms
 - [Full text for LLMs](https://karlmoriaty.github.io/AxureRP-return-rp/llms-full.txt): expanded single-file version of this index
 - [Screenshot to Axure, measured](https://karlmoriaty.github.io/AxureRP-return-rp/articles/screenshot-to-axure/): a full pipeline run with real numbers, including why 98.89% pixel similarity still means zero editable text widgets on a platform without OCR
+- [AI prototyping for Axure: three routes](https://karlmoriaty.github.io/AxureRP-return-rp/articles/ai-axure-routes/): hosted SaaS vs AI workspace vs local toolchain, compared by deliverable, with dated public metrics and each route's stated weaknesses
 
 ## Repository
 

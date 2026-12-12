@@ -31,6 +31,11 @@ MIT licensed. Node.js 18+, Python 3.10+. CLI (`return_rp`), MCP server (`return_
 - [docs/studio-design-workflow.md](./docs/studio-design-workflow.md): Studio canvas workflow for people and agents
 - [references/troubleshooting.md](./references/troubleshooting.md): paste, save, preview and MCP symptoms
 
+## Articles
+
+- [Screenshot to Axure, measured](./site-docs/articles/screenshot-to-axure.zh.md): a full pipeline run with real output — 57 widgets, 98.89% pixel similarity and zero editable text without OCR, plus the source-first route that does produce editable output
+- [Screenshot to Axure (English)](./site-docs/articles/screenshot-to-axure.md): the English version of the same write-up
+
 ## What it produces
 
 - Native `.rp` for Axure RP 9 / RP 11, every widget still editable

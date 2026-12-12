@@ -46,6 +46,8 @@ nav:
       - Verification: verification.md
       - Version parity: version-parity.md
       - Troubleshooting: troubleshooting.md
+  - Articles:
+      - Screenshot to Axure: articles/screenshot-to-axure.md
   - Project:
       - Changelog: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md
       - Contributing: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md
@@ -94,6 +96,8 @@ plugins:
             Verification: 验证
             Version parity: 版本对齐
             Troubleshooting: 常见问题排查
+            Articles: 文章
+            Screenshot to Axure: 截图转 Axure
             Project: 项目
             Changelog: 更新日志
             Contributing: 贡献指南

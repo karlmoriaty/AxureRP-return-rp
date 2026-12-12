@@ -6,8 +6,8 @@ Turn a screenshot, a brief or RP/1 source into a native `.rp` you can keep editi
 prototype screenshot.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-dark.svg">
-  <img src="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-light.svg" alt="return_rp — AI drafts. Axure finishes. Turn a screenshot, brief, or RP/1 source into a native, editable Axure .rp." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/readme-editorial-dark.svg">
+  <img src="assets/readme/readme-editorial-light.svg" alt="return_rp — AI drafts. Axure finishes. Turn a screenshot, brief, or RP/1 source into a native, editable Axure .rp." width="100%">
 </picture>
 
 [![npm](https://img.shields.io/npm/v/return_rp.svg)](https://www.npmjs.com/package/return_rp)
@@ -80,8 +80,8 @@ Native generation needs local Axure and a blank project you saved yourself. See
 
 ## Screens
 
-![Studio canvas](https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/studio-canvas-real.png)
-![Native .rp in Axure RP 9](https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/axure-rp9-editor.png)
+![Studio canvas](assets/readme/studio-canvas-real.png)
+![Native .rp in Axure RP 9](assets/readme/axure-rp9-editor.png)
 
 *Studio canvas — AI drafts, you refine · Native `.rp` in Axure RP 9 — every widget still editable*
 

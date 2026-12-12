@@ -5,8 +5,8 @@
 把一张截图、一段需求或一份 RP/1 源码，变成还能继续编辑的原生 `.rp`，而不是又一张原型截图。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-dark.svg">
-  <img src="https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/readme-editorial-light.svg" alt="return_rp —— AI 起草，Axure 收尾。把截图、需求或 RP/1 源码变成可继续编辑的原生 .rp。" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/readme-editorial-dark.svg">
+  <img src="assets/readme/readme-editorial-light.svg" alt="return_rp —— AI 起草，Axure 收尾。把截图、需求或 RP/1 源码变成可继续编辑的原生 .rp。" width="100%">
 </picture>
 
 [![npm](https://img.shields.io/npm/v/return_rp.svg)](https://www.npmjs.com/package/return_rp)
@@ -74,8 +74,8 @@ npx -y -p return_rp return_rp-mcp
 
 ## 界面实拍
 
-![Studio 画布](https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/studio-canvas-real.png)
-![在 Axure RP 9 中打开的原生 .rp](https://raw.githubusercontent.com/karlmoriaty/AxureRP-return-rp/main/assets/readme/axure-rp9-editor.png)
+![Studio 画布](assets/readme/studio-canvas-real.png)
+![在 Axure RP 9 中打开的原生 .rp](assets/readme/axure-rp9-editor.png)
 
 *Studio 画布——AI 起草，你来精修 · 在 Axure RP 9 中打开的原生 `.rp`——每个元件都还能改*
 

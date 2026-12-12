@@ -49,6 +49,7 @@ nav:
   - Articles:
       - Screenshot to Axure: articles/screenshot-to-axure.md
       - AI prototyping routes: articles/ai-axure-routes.md
+      - Native .rp generation: articles/native-rp-generation.md
   - Project:
       - Changelog: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md
       - Contributing: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md
@@ -100,6 +101,7 @@ plugins:
             Articles: 文章
             Screenshot to Axure: 截图转 Axure
             AI prototyping routes: AI 原型路线对比
+            Native .rp generation: 原生 .rp 生成实测
             Project: 项目
             Changelog: 更新日志
             Contributing: 贡献指南

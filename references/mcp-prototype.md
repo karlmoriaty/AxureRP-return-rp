@@ -146,7 +146,7 @@
 
 - 输入接受 Figma REST `GET /v1/files/:key/nodes` 或 `GET /v1/files/:key` 响应，也接受插件导出 / 手剪的裸节点或节点数组（结构自动识别）。先经 `figma.py` 转成 axvg 规格，再走同一套原生写入与页面装配，输出 RP 9 / RP 11 可编辑二进制 `.rp`。
 - `frame` 按 id 或名称选定单个 frame（默认第一个）；`allFrames: true` 导出全部 frame 并保留原始绝对坐标；`scale` 为设计稿倍数（2x 稿传 `0.5`）。RP 11 传 `version: 11`（需本机空白模板 `AXURE_BLANK_TEMPLATE_RP11`），`guiPaste: true` 仍可走 GUI 粘贴后端。
-- 图片填充需要 sidecar（`{"imageRef": "<base64>"}`，允许 `data:` 前缀）；缺 sidecar 时对应区域落为 `#E5E5E5` 占位矩形。线性 / 径向渐变栅格化为 PNG 位图并以图片元件写入（计入 `gradients`），其余渐变类型只取首个色标，隐藏节点与 `VECTOR`/`BOOLEAN_OPERATION` 等矢量节点跳过，全部降级写入返回值的 `note`（`FIGMA_SIDE_EFFECT_WARNINGS`）。Figma Prototype 连线 / Variants 不在转换范围。
+- 图片填充需要 sidecar（`{"imageRef": "<base64>"}`，允许 `data:` 前缀）；缺 sidecar 时对应区域落为 `#E5E5E5` 占位矩形。线性 / 径向渐变栅格化为 PNG 位图并以图片元件写入（计入 `gradients`），其余渐变类型只取首个色标，隐藏节点与 `VECTOR`/`BOOLEAN_OPERATION` 等矢量节点跳过，全部降级写入返回值的 `note`（`FIGMA_SIDE_EFFECT_WARNINGS`）。文本保留 `lineHeight`（px 行框；`lineHeightUnit=AUTO` 不指定，`lineHeightPercent` 按字号折算为 px）与 `letterSpacing`（px，可为负），编译为原生段落 `lineSpacing`（pt = px × 0.75，0 为自动）与 inline `characterSpacing`；无法解析的值忽略并告警。Figma Prototype 连线 / Variants 不在转换范围。
 - 成功后返回 `backend: "rp9-figma-native"` / `"rp11-figma-native"`（GUI 粘贴为 `"rp11-figma-gui-paste"`）、`artifacts` 与 `verification`（三零结构校验）。失败时返回 `isError: true` 与 `stage`（`validation` / `convert` / `axvg` / `native_write` / `structure` / `output`），不会写出半成品。
 
 ---

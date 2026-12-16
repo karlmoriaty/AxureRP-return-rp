@@ -20,6 +20,8 @@
   - VECTOR / BOOLEAN_OPERATION / STAR / POLYGON / SLICE 跳过
   - IMAGE fill 需 --images sidecar（{imageRef: base64}）否则灰色占位
   - 字体统一 Inter 四档（400/500/600/700），Figma 600 由 axvg 编码为 500
+  - 文本保留 lineHeight（px 行框，lineHeightUnit=AUTO 时不指定）与 letterSpacing（px，可为负）；
+    无法解析的值忽略并告警
 """
 import argparse
 import base64
@@ -208,6 +210,39 @@ def node_name(node):
     return str(name) if name else str(node.get("type") or "node")
 
 
+def number_of(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def text_metrics_of(style, font_size, scale, ctx, where):
+    """读取行高（px 行框）与字距（px，可为负）；不可解析的值忽略并告警。"""
+    metrics = {}
+    unit = style.get("lineHeightUnit")
+    height = None
+    if unit != "AUTO":
+        px = number_of(style.get("lineHeightPx"))
+        if px is not None and px > 0:
+            height = px
+        else:
+            percent = number_of(style.get("lineHeightPercent"))
+            if percent is not None and percent > 0:
+                height = font_size * percent / 100.0
+            elif style.get("lineHeightPx") is not None or style.get("lineHeightPercent") is not None:
+                ctx["warnings"].append("%s: 行高无法解析（%r），已忽略" % (where, style.get("lineHeightPx", style.get("lineHeightPercent"))))
+    if height is not None and height > 0:
+        metrics["lineHeight"] = round(height * scale, 2)
+    raw = style.get("letterSpacing")
+    if raw is not None:
+        spacing = number_of(raw)
+        if spacing is None:
+            ctx["warnings"].append("%s: 字距无法解析（%r），已忽略" % (where, raw))
+        elif spacing != 0:
+            metrics["letterSpacing"] = round(spacing * scale, 2)
+    return metrics
+
+
 def emit_text(node, box, ctx, out):
     where = node_name(node)
     style = node.get("style") or {}
@@ -217,14 +252,17 @@ def emit_text(node, box, ctx, out):
         return
     fill = pick_background(node.get("fills"), ctx, where)
     color = (fill or {}).get("color") or "#333333"
-    size = float(style.get("fontSize", 14) or 14) * ctx["scale"]
-    out.append({
+    font_size = float(style.get("fontSize", 14) or 14)
+    size = font_size * ctx["scale"]
+    item = {
         "kind": "text", "name": where, "content": content,
         "x": ctx["px"](box), "y": ctx["py"](box),
         "w": ctx["sw"](box), "h": ctx["sh"](box),
         "size": round(size, 2), "weight": weight_of(style),
         "align": align_of(style), "color": color,
-    })
+    }
+    item.update(text_metrics_of(style, font_size, ctx["scale"], ctx, where))
+    out.append(item)
     ctx["text"] += 1
 
 

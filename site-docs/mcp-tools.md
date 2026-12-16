@@ -115,6 +115,10 @@ is the design multiplier (pass `0.5` for 2x files). Image fills need a sidecar
 radial gradient fills are rasterized to PNG bitmaps (corner radius and border baked in) and emitted
 as image widgets, counted in `gradients`; other gradient types fall back to their first stop with a
 warning. Hidden / vector nodes are skipped; every degradation is listed in the response `note`.
+Text elements keep `lineHeight` (px; `lineHeightUnit=AUTO` is omitted and `lineHeightPercent` is
+converted to px) and `letterSpacing` (px, may be negative), compiled into native paragraph
+`lineSpacing` (pt = px × 0.75, 0 = auto) and inline `characterSpacing`; unparsable values are
+ignored with a warning.
 Figma prototype links and variants are not converted.
 
 ## Axure HTML export to native

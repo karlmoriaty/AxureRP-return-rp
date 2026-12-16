@@ -16,7 +16,7 @@
             "type": "TEXT",
             "characters": "Figma 转 Axure",
             "absoluteBoundingBox": { "x": 40, "y": 24, "width": 320, "height": 32 },
-            "style": { "fontSize": 24, "fontWeight": 700, "textAlignHorizontal": "LEFT" },
+            "style": { "fontSize": 24, "fontWeight": 700, "textAlignHorizontal": "LEFT", "lineHeightPx": 32, "lineHeightUnit": "PIXELS", "letterSpacing": 0.5 },
             "fills": [
               { "type": "SOLID", "visible": true, "opacity": 1, "color": { "r": 0.067, "g": 0.094, "b": 0.153, "a": 1 } }
             ]
@@ -80,7 +80,7 @@
             "type": "TEXT",
             "characters": "开始使用",
             "absoluteBoundingBox": { "x": 56, "y": 163, "width": 88, "height": 18 },
-            "style": { "fontSize": 14, "fontWeight": 600, "textAlignHorizontal": "CENTER" },
+            "style": { "fontSize": 14, "fontWeight": 600, "textAlignHorizontal": "CENTER", "lineHeightPercent": 150, "lineHeightUnit": "PERCENT", "letterSpacing": -0.2 },
             "fills": [
               { "type": "SOLID", "visible": true, "opacity": 1, "color": { "r": 1, "g": 1, "b": 1, "a": 1 } }
             ]

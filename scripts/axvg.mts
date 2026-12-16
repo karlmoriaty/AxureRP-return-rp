@@ -140,16 +140,20 @@ export function expandChild(c) {
     const weight = c.weight === 600 ? 500 : (c.weight ?? 400);
     const align = c.align === "center" ? 1 : c.align === "right" ? 2 : 0;
     const color = hex(c.color ?? "#333333");
+    const letterSpacing = Number.isFinite(Number(c.letterSpacing ?? 0)) ? Math.round(Number(c.letterSpacing ?? 0) * 100) / 100 : 0;
+    const lineHeight = Number(c.lineHeight ?? 0);
+    // spec 的 lineHeight 是像素行框；原生段落 LineSpacing 以 pt 计（72 → 96px），0 表示自动行距
+    const lineSpacing = Number.isFinite(lineHeight) && lineHeight > 0 ? Math.round(lineHeight * 0.75 * 100) / 100 : 0;
     const inlines = Array.from(String(c.content ?? "")).map((ch) => ({
       type: 0, text: ch, family: "Inter", typeface, style: 0, weight,
       textColor: color, size, underline: false, strikethrough: false, superscript: 0,
-      baselineOffset: 0, highlight: { a: 1, r: 0, g: 0, b: 0 }, characterSpacing: 0, transform: 0, stretch: 5,
+      baselineOffset: 0, highlight: { a: 1, r: 0, g: 0, b: 0 }, characterSpacing: letterSpacing, transform: 0, stretch: 5,
     }));
     const explicitName = typeof c.name === "string" && c.name.trim() !== "";
     return { ...widgetDefaults(explicitName ? c.name.trim() : String(c.content ?? "")), isNameDynamic: !explicitName,
       rect: rect_(c.x, c.y, c.w, c.h), strokes: [], strokeThickness: 0,
       backgroundFills: [], corners: [0, 0, 0, 0], border: [0, 0, 0, 0], textAlignment: 0,
-      text: { paragraphs: [{ horizontalAlignment: align, lineSpacing: 0, inlines }] } };
+      text: { paragraphs: [{ horizontalAlignment: align, lineSpacing, inlines }] } };
   }
   if (c.kind === "line") {
     // 零高描边旋转矩形 = 精确 SVG 线段（Axure 原生渲染，颜色粗细角度全可控）

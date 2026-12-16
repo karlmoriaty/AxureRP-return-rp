@@ -110,9 +110,19 @@ try {
     assert.equal(byName['Card'].border.thickness, 1);
     assert.equal(byName['Card'].shadows.length, 1);
     assert.equal(byName['CTALabel'].align, 'center');
+    assert.equal(byName['CTALabel'].lineHeight, 21);
+    assert.equal(byName['CTALabel'].letterSpacing, -0.2);
+    assert.equal(byName['Title'].lineHeight, 32);
+    assert.equal(byName['Title'].letterSpacing, 0.5);
     assert.equal(byName['Divider'].kind, 'hline');
     const built = spawnSync(process.execPath, ['scripts/axvg.mjs', 'build', outSpec, '-o', join(work, 'figma.axvg.json')], { cwd: root, encoding: 'utf8' });
     assert.equal(built.status, 0, built.stderr || built.stdout);
+    const widgets = JSON.parse(readFileSync(join(work, 'figma.axvg.json'), 'utf8')).scene.items[0].scene.items;
+    const textOf = name => widgets.find(w => w.name === name).text.paragraphs[0];
+    assert.equal(textOf('Title').lineSpacing, 24);
+    assert.equal(textOf('Title').inlines[0].characterSpacing, 0.5);
+    assert.equal(textOf('CTALabel').lineSpacing, 15.75);
+    assert.equal(textOf('CTALabel').inlines[0].characterSpacing, -0.2);
   });
   check('Figma gradient fills rasterize to image children', () => {
     const py = spawnSync('python3', ['--version'], { encoding: 'utf8' });

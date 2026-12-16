@@ -44,6 +44,7 @@ RP11 使用 `node scripts/axvg.mjs paste outputs/figma/profile.axvg.json --versi
 - `VECTOR` / `BOOLEAN_OPERATION` / `STAR` / `POLYGON` / `SLICE` 跳过并计数（`vectors_skipped`）
 - 旋转 > 0.5° 按轴对齐输出；隐藏节点跳过（`hidden_skipped`）
 - 字体统一 Inter 四档（400/500/600/700），Figma 600 编码为 Semi Bold
+- 文本保留 `lineHeight`（px 行框；`lineHeightUnit=AUTO` 时不指定，`lineHeightPercent` 按字号折算为 px）与 `letterSpacing`（px，可为负）；无法解析的值忽略并写入 `warnings`。`axvg.mjs build` 把行高换算为原生段落 LineSpacing（pt = px × 0.75，缺省 0 为自动行距），字距写入 inline `characterSpacing`
 - `GROUP` 只作为容器递归，不产生自身形状；自动布局已展开为绝对坐标，不再保留约束关系
 
 Figma 原型交互（Prototype 连线、Variants、组件属性）不在转换范围，需在 Axure 中重新绑定交互。

@@ -2372,7 +2372,7 @@ function generateFromFigma({
   }
 }
 
-const AXURE_HTML_SIDE_EFFECT_WARNINGS = 'HTML 导出按轴位与样式静态还原：动态面板仅迁移首个状态、母版自动展开、缺失图片以 #E5E5E5 占位、无 objectPaths 的页面按绝对坐标输出；交互仅迁移 OnClick 的页面跳转（linkWindow），其余动作与事件跳过并计入 warnings（详见返回 axureHtml.warnings）。';
+const AXURE_HTML_SIDE_EFFECT_WARNINGS = 'HTML 导出按轴位与样式静态还原：动态面板按状态分组静态输出（每状态一个 group，后续状态垂直堆叠，不支持状态切换）、母版自动展开、缺失图片以 #E5E5E5 占位、无 objectPaths 的页面按绝对坐标输出；交互仅迁移 OnClick 的页面跳转（linkWindow），其余动作与事件跳过并计入 warnings（详见返回 axureHtml.warnings）。';
 
 function generateFromAxureHtml({
   source: sourceArg,
@@ -2834,7 +2834,7 @@ export const sessionTools = [
   },
   {
     name: 'generate_from_axure_html',
-    description: '高层 Axure HTML 导出转原型入口：把 Axure「发布 > 生成 HTML 文件」的导出目录（或导出 zip）离线还原为可编辑原生内容，矩形、圆、文本、分隔线、图片各自成为独立原生元件，并离线直接写出真实二进制 .rp（RP9 / RP11；RP11 可选 guiPaste 走 GUI 粘贴）。支持按页面名/文件名挑选单页、导出全部页面（纵向堆叠）与坐标缩放；OnClick 页面跳转（linkWindow → goto）会写回为目标页面的原生交互，其余事件/动作、外链与无法解析的目标跳过并计入 interactions_skipped；动态面板只取首个状态、缺图占位等降级项见返回 axureHtml.warnings。不联网、不需要 Axure 安装。',
+    description: '高层 Axure HTML 导出转原型入口：把 Axure「发布 > 生成 HTML 文件」的导出目录（或导出 zip）离线还原为可编辑原生内容，矩形、圆、文本、分隔线、图片各自成为独立原生元件，并离线直接写出真实二进制 .rp（RP9 / RP11；RP11 可选 guiPaste 走 GUI 粘贴）。支持按页面名/文件名挑选单页、导出全部页面（纵向堆叠）与坐标缩放；OnClick 页面跳转（linkWindow → goto）会写回为目标页面的原生交互，其余事件/动作、外链与无法解析的目标跳过并计入 interactions_skipped；动态面板按状态分组静态输出（每状态一个 group，后续状态垂直堆叠，不支持状态切换）、缺图占位等降级项见返回 axureHtml.warnings。不联网、不需要 Axure 安装。',
     inputSchema: { type: 'object', properties: {
       source: { type: 'string', minLength: 1, description: 'Axure HTML 导出目录或导出 zip 的本地路径（含 start.html / data.js 的目录）。' },
       output: { type: 'string', minLength: 1, description: '新生成的二进制 .rp 绝对路径（只写新文件，不覆盖）。' },

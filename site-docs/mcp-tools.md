@@ -138,11 +138,15 @@ single page HTML), rebuilds widgets from `sitemap` / `data.js` / `files/`, conve
 (`axure_html.py`), and writes a native editable `.rp` offline — no Axure or browser needed. `page`
 picks one page by URL or name; `allPages: true` exports every page stacked as separate frames
 (mutually exclusive with `page`, `E_AXURE_HTML_PAGE_CONFLICT`). `pageName` overrides the output page
-name; `scale` multiplies geometry. The export is a static snapshot: dynamic panels keep only their
-first state, masters are expanded, missing images become `#E5E5E5` placeholders, pages without
+name; `scale` multiplies geometry. The export is a static snapshot: each dynamic panel state becomes
+its own group (the first stays in place, later states stack vertically; state switching is not
+supported), masters are expanded, missing images become `#E5E5E5` placeholders, pages without
 `objectPaths` fall back to absolute coordinates, and gradient fills are rasterized to PNG bitmaps
 (counted in `gradients`, with the gradient angle not migrated — vertical rasterization is used) —
-every degradation is listed in `axureHtml.warnings` and `note`. It requires local `python3` (stdlib only; `E_AXURE_HTML_PYTHON`
+every degradation is listed in `axureHtml.warnings` and `note`. Text elements keep
+`lineHeight`/`lineSpacing` (number or `"Npx"`/`"Npt"`, pt converted at ×4/3; negative or unparsable
+values ignored with a warning) and `letterSpacing`/`characterSpacing` (px, may be negative),
+compiled into native paragraph `lineSpacing` and inline `characterSpacing`. It requires local `python3` (stdlib only; `E_AXURE_HTML_PYTHON`
 otherwise). Only OnClick page jumps (`linkWindow` → goto) are migrated into native page
 interactions; every other event, action, external link or unresolved target is skipped, counted in
 `axureHtml.interactions_skipped` and reported in `warnings` — nothing is silently dropped. Migrated

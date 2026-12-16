@@ -115,9 +115,9 @@ try {
         const spec = readSpec(payload.artifacts.spec);
         assert.equal(spec.frames.length, 1);
         assert.equal(spec.frames[0].name, '首页');
-        assert.equal(spec.frames[0].children.length, 11);
+        assert.equal(spec.frames[0].children.length, 12);
         assert.equal(spec.frames[0].w, 400);
-        assert.equal(spec.frames[0].h, 344);
+        assert.equal(spec.frames[0].h, 476);
         assert.equal(Object.keys(spec.images).length, 2);
         for (const encoded of Object.values(spec.images)) {
             assert.deepEqual([...Buffer.from(encoded, 'base64').subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], '图片载荷不是 PNG');
@@ -146,7 +146,7 @@ try {
         const result = await call('generate_from_axure_html', { source: fixtures, output, allPages: true });
         const payload = payloadOf(result);
         const spec = readSpec(payload.artifacts.spec);
-        assert.deepEqual(spec.frames.map(f => [f.name, f.y, f.h, f.children.length]), [['首页', 0, 344, 11], ['详情', 384, 180, 2]]);
+        assert.deepEqual(spec.frames.map(f => [f.name, f.y, f.h, f.children.length]), [['首页', 0, 476, 12], ['详情', 516, 180, 2]]);
         if (payload.status === 'completed') {
             assert.equal(payload.axureHtml.warnings.length, 5);
             assert.equal(payload.axureHtml.interactions, 1);
@@ -161,7 +161,7 @@ try {
         });
         const payload = payloadOf(result);
         const spec = readSpec(payload.artifacts.spec);
-        assert.deepEqual([spec.frames[0].w, spec.frames[0].h], [800, 688]);
+        assert.deepEqual([spec.frames[0].w, spec.frames[0].h], [800, 952]);
         assert.deepEqual([spec.frames[0].children[1].x, spec.frames[0].children[1].y], [48, 128]);
         assertCompletedOrTemplateMissing(payload, output);
     });

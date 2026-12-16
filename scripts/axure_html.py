@@ -18,7 +18,8 @@
 降级策略（全部写入 warnings）：
   - 线性/径向渐变栅格化为位图（角度字段未迁移，按垂直方向；无法解析时退回首个色标）
   - 纯色 alpha < 255 丢弃透明度；rotation 忽略（按轴对齐输出）
-  - 动态面板仅迁移首个状态；母版按引用展开失败时跳过并告警
+  - 动态面板按状态分组静态输出（每状态一个 group，后续状态垂直堆叠，
+    不支持状态切换）；母版按引用展开失败时跳过并告警
   - 图片缺文件时落 #E5E5E5 占位并计入 images_degraded
   - 交互仅迁移 OnClick 的页面跳转（linkWindow → goto）；其余事件/动作、
     外链与无法解析的目标跳过并计入 interactions_skipped，绝不静默丢弃
@@ -489,6 +490,54 @@ def text_style_of(obj):
     return merged
 
 
+_METRIC_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*(px|pt)?\s*$", re.I)
+
+
+def parse_metric(value):
+    """数值或 'Npx'/'Npt' 字符串 → 像素值；无法解析返回 None。"""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        match = _METRIC_RE.match(value)
+        if match:
+            number = float(match.group(1))
+            return number * 4.0 / 3.0 if (match.group(2) or "").lower() == "pt" else number
+    return None
+
+
+def line_height_of(obj, ctx, where):
+    style = text_style_of(obj)
+    for key in ("lineHeight", "lineSpacing"):
+        raw = style.get(key)
+        if raw is None or raw == "":
+            continue
+        value = parse_metric(raw)
+        if value is None:
+            warn(ctx, "%s: 行高无法解析（%r），已忽略" % (where, raw))
+            return None
+        if value < 0:
+            warn(ctx, "%s: 行高为负（%r），已忽略" % (where, raw))
+            return None
+        return value if value > 0 else None
+    return None
+
+
+def letter_spacing_of(obj, ctx, where):
+    style = text_style_of(obj)
+    for key in ("letterSpacing", "characterSpacing"):
+        raw = style.get(key)
+        if raw is None or raw == "":
+            continue
+        value = parse_metric(raw)
+        if value is None:
+            warn(ctx, "%s: 字距无法解析（%r），已忽略" % (where, raw))
+            return None
+        return value
+    return None
+
+
 def text_color_of(obj, ctx, where):
     style = text_style_of(obj)
     for key in ("color", "fontColor", "foregroundColor", "textColor"):
@@ -731,13 +780,20 @@ def emit_text(obj, box, ctx, out, html_map, dom_id):
         ctx["empty"] += 1
         return
     x, y, w, h = box
-    out.append({
+    item = {
         "kind": "text", "name": str(where), "content": content,
         "x": x, "y": y, "w": w, "h": h,
         "size": round(font_size_of(obj) * ctx["scale"], 2),
         "weight": font_weight_of(obj), "align": text_align_of(obj),
         "color": text_color_of(obj, ctx, str(where)),
-    })
+    }
+    line_height = line_height_of(obj, ctx, str(where))
+    if line_height is not None:
+        item["lineHeight"] = round(line_height * ctx["scale"], 2)
+    letter_spacing = letter_spacing_of(obj, ctx, str(where))
+    if letter_spacing:
+        item["letterSpacing"] = round(letter_spacing * ctx["scale"], 2)
+    out.append(item)
     ctx["text"] += 1
 
 
@@ -870,8 +926,57 @@ def resolve_link(action, ctx, where):
     return (page_name, window), None
 
 
-def unique_name(children_out, base):
-    used = {c.get("name") for c in children_out}
+def _walk_nodes(nodes):
+    for node in nodes or []:
+        if not isinstance(node, dict):
+            continue
+        yield node
+        for sub in _walk_nodes(node.get("children")):
+            yield sub
+
+
+def _collect_names(nodes, acc=None):
+    names = set() if acc is None else acc
+    for node in _walk_nodes(nodes):
+        name = node.get("name")
+        if name:
+            names.add(name)
+    return names
+
+
+def _shift_nodes(nodes, dy):
+    for node in _walk_nodes(nodes):
+        y = node.get("y")
+        if isinstance(y, (int, float)) and not isinstance(y, bool):
+            node["y"] = round(y + dy, 2)
+
+
+def _nodes_union_bbox(nodes):
+    bounds = None
+    for node in _walk_nodes(nodes):
+        x = node.get("x")
+        y = node.get("y")
+        w = node.get("w")
+        h = node.get("h")
+        if h is None:
+            h = node.get("thickness")
+        x = float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else 0.0
+        y = float(y) if isinstance(y, (int, float)) and not isinstance(y, bool) else 0.0
+        w = float(w) if isinstance(w, (int, float)) and not isinstance(w, bool) else 0.0
+        h = float(h) if isinstance(h, (int, float)) and not isinstance(h, bool) else 0.0
+        box = [x, y, x + w, y + h]
+        if bounds is None:
+            bounds = box
+        else:
+            bounds = [min(bounds[0], box[0]), min(bounds[1], box[1]),
+                      max(bounds[2], box[2]), max(bounds[3], box[3])]
+    return bounds
+
+
+def unique_name(children_out, base, extra=None):
+    used = _collect_names(children_out)
+    if extra:
+        used.update(extra)
     n = 2
     while True:
         candidate = "%s (%d)" % (base, n)
@@ -881,11 +986,13 @@ def unique_name(children_out, base):
 
 
 def finalize_interactions(ctx, frame_name, children_out):
-    for entry in sorted(ctx.get("pending") or [], key=lambda e: e["start"]):
+    for entry in sorted(ctx.get("pending") or [], key=lambda e: e.get("seq", e.get("start", 0))):
         links = entry.get("links") or []
         if not links:
             continue
-        candidates = children_out[entry["start"]:entry.get("end", entry["start"] + 1)]
+        candidates = entry.get("nodes")
+        if candidates is None:
+            candidates = children_out[entry["start"]:entry.get("end", entry["start"] + 1)]
         if not candidates:
             ctx["interactions_skipped"] += len(links)
             warn(ctx, "%s: OnClick 跳转未迁移（元件未生成可寻址图层）" % entry["name"])
@@ -893,7 +1000,7 @@ def finalize_interactions(ctx, frame_name, children_out):
         shapes = [c for c in candidates if c.get("kind") in _ADDRESSABLE_KINDS]
         node = shapes[0] if shapes else candidates[0]
         name = node.get("name") or entry["name"]
-        if sum(1 for c in children_out if c.get("name") == name) > 1:
+        if [c.get("name") for c in _walk_nodes(children_out)].count(name) > 1:
             name = unique_name(children_out, name)
             node["name"] = name
         link = links[0]
@@ -931,17 +1038,62 @@ def emit_object(obj, ctx, offsets, depth, out, masters, html_map=None, dom_id=No
         return
     states = obj.get("states")
     if isinstance(states, list) and states:
-        skip_interactions(ctx, str(obj.get("label") or obj.get("name") or obj.get("id") or "panel"),
+        panel_label = str(obj.get("label") or obj.get("name") or obj.get("id") or "panel")
+        skip_interactions(ctx, panel_label,
                           gather_interaction_defs(obj, ctx), "动态面板上的交互暂不迁移，已跳过")
         if len(states) > 1:
-            warn(ctx, "%s: 动态面板含 %d 个状态，仅迁移首个状态" % (obj.get("label") or obj.get("name") or "panel", len(states)))
+            warn(ctx, "%s: 动态面板含 %d 个状态，已按状态分组静态输出（不支持状态切换）" % (panel_label, len(states)))
         # 面板内元件坐标相对面板原点，需把面板位置叠加到 offsets 上
-        plx, ply, _, _ = location_of(obj, style)
-        child_offsets = (offsets[0] + plx, offsets[1] + ply) if ctx["relative"] else offsets
-        first = states[0]
-        body = first.get("diagram", first) if isinstance(first, dict) else {}
-        for child in (body.get("objects") if isinstance(body, dict) else []) or []:
-            emit_object(child, ctx, child_offsets, depth, out, masters, html_map)
+        plx, ply, plw, plh = location_of(obj, style)
+        scale = ctx["scale"]
+        if ctx["relative"]:
+            panel_left = (offsets[0] + plx) * scale
+            panel_top = (offsets[1] + ply) * scale
+            child_offsets = (offsets[0] + plx, offsets[1] + ply)
+        else:
+            panel_left = plx * scale
+            panel_top = ply * scale
+            child_offsets = offsets
+        panel_left = round(panel_left, 2)
+        panel_top = round(panel_top, 2)
+        panel_w = round(plw * scale, 2)
+        panel_h = round(plh * scale, 2)
+        gap = round(16 * scale, 2)
+        cursor_top = panel_top
+        for index, state in enumerate(states):
+            if not isinstance(state, dict):
+                warn(ctx, "%s: 第 %d 个状态无法解析，已跳过" % (panel_label, index + 1))
+                continue
+            raw_name = state.get("name") or state.get("label") or "状态%d" % (index + 1)
+            base = "%s · %s" % (panel_label, raw_name)
+            taken = _collect_names(out)
+            group_name = base if base not in taken else unique_name(out, base, taken)
+            temp = []
+            p0 = len(ctx["pending"])
+            body = state.get("diagram", state)
+            for child in (body.get("objects") if isinstance(body, dict) else []) or []:
+                emit_object(child, ctx, child_offsets, depth, temp, masters, html_map)
+            for entry in ctx["pending"][p0:]:
+                if "nodes" not in entry:
+                    start = entry.get("start", 0)
+                    entry["nodes"] = temp[start:entry.get("end", start + 1)]
+            if cursor_top != panel_top:
+                _shift_nodes(temp, round(cursor_top - panel_top, 2))
+            bounds = _nodes_union_bbox(temp)
+            if bounds is None:
+                gx, gy, gw, gh = panel_left, cursor_top, panel_w, panel_h
+            else:
+                gx = min(panel_left, bounds[0])
+                gy = min(cursor_top, bounds[1])
+                right = max(panel_left + panel_w, bounds[2])
+                bottom = max(cursor_top + panel_h, bounds[3])
+                gw, gh = right - gx, bottom - gy
+            out.append({
+                "kind": "group", "name": group_name,
+                "x": round(gx, 2), "y": round(gy, 2), "w": round(gw, 2), "h": round(gh, 2),
+                "children": temp,
+            })
+            cursor_top = round(cursor_top + gh + gap, 2)
         ctx["panels"] += 1
         return
     if depth > 24:
@@ -1067,7 +1219,7 @@ def emit_object(obj, ctx, offsets, depth, out, masters, html_map=None, dom_id=No
             warn(ctx, "%s: OnClick 含 %d 个页面跳转，仅迁移第一个" % (where, len(links)))
         ctx["pending"].append({
             "start": own_start, "end": own_end, "name": where,
-            "event": "OnClick", "links": links[:1],
+            "event": "OnClick", "links": links[:1], "seq": len(ctx["pending"]),
         })
 
     children_map = ctx["children"]

@@ -41,6 +41,8 @@ $axure.loadCurrentPage({
             size: { width: 352, height: 40 },
             fontSize: 14,
             color: 4281545523,
+            lineHeight: 22,
+            letterSpacing: 0.5,
           },
         },
         {
@@ -134,6 +136,7 @@ $axure.loadCurrentPage({
                       size: { width: 200, height: 24 },
                       fontSize: 15,
                       color: 4281545523,
+                      lineHeight: "24px",
                     },
                   },
                 ],

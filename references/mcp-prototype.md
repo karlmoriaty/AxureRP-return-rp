@@ -166,7 +166,7 @@
 
 - 输入是 Axure RP「发布 → 生成 HTML 文件」得到的导出目录（或单页 HTML 文件），直接读取 `sitemap`/`data.js`/`files/` 还原元件，无需 Axure 或浏览器。先经 `scripts/axure_html.py` 转成 axvg 规格，再走同一套原生写入与页面装配，输出 RP 9 / RP 11 可编辑二进制 `.rp`。
 - `page` 选定单个页面（按导出 URL 或名称）；`allPages: true` 导出全部页面并纵向堆叠为多 frame；`page` 与 `allPages` 互斥（`E_AXURE_HTML_PAGE_CONFLICT`）。`pageName` 覆盖输出页名，`scale` 为几何倍数（如 `2` 放大两倍）。
-- HTML 导出是静态样式快照：动态面板仅迁移首个状态、母版自动展开、缺失图片以 `#E5E5E5` 占位、无 `objectPaths` 的页面按绝对坐标输出（嵌套元件可能重叠）。全部降级项写入返回值的 `axureHtml.warnings` 与 `note`（`AXURE_HTML_SIDE_EFFECT_WARNINGS`）。
+- HTML 导出是静态样式快照：动态面板按状态分组静态输出（每状态一个 group，首状态原位、后续状态垂直堆叠，不支持状态切换）、母版自动展开、缺失图片以 `#E5E5E5` 占位、无 `objectPaths` 的页面按绝对坐标输出（嵌套元件可能重叠）。全部降级项写入返回值的 `axureHtml.warnings` 与 `note`（`AXURE_HTML_SIDE_EFFECT_WARNINGS`）。文本保留行高（`lineHeight`/`lineSpacing`，数值或 `"Npx"`/`"Npt"`，pt 按 ×4/3 折算；负值或无法解析时忽略并告警）与字距（`letterSpacing`/`characterSpacing`，px，可为负），编译为原生段落 `lineSpacing` 与 inline `characterSpacing`。
 - 交互仅迁移 OnClick 的页面跳转（`linkWindow` → goto），写成目标页面的原生交互；其余事件/动作、外链与无法解析的目标跳过并计入 `axureHtml.interactions_skipped` 且逐条写入 `warnings`，绝不静默丢弃。成功迁移的条数见 `axureHtml.interactions`。
 - 依赖本机 `python3`（纯标准库）；缺失时返回 `E_AXURE_HTML_PYTHON` 并带 `diagnostics`（`pointer: "/environment/python"`）。RP 11 传 `version: 11`（需本机空白模板 `AXURE_BLANK_TEMPLATE_RP11`），`guiPaste: true` 走 GUI 粘贴后端。
 - 成功后返回 `backend: "rp9-axure-html-native"` / `"rp11-axure-html-native"`（GUI 粘贴为 `"rp11-axure-html-gui-paste"`）、`axureHtml`（转换摘要与 warnings）、`artifacts` 与 `verification`（三零结构校验）。失败时返回 `isError: true` 与 `stage`（`validation` / `convert` / `axvg` / `native_write` / `structure` / `output`），不会写出半成品。

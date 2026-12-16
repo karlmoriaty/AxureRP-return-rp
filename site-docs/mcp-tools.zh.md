@@ -109,7 +109,7 @@ MCP 服务器把同一条流水线以 JSON-RPC 工具的形式暴露出来，与
 }
 ```
 
-`generate_from_axure_html` 读取 Axure RP「发布 → 生成 HTML 文件」的导出目录（或单页 HTML），从 `sitemap` / `data.js` / `files/` 重建元件，转成 axvg 规格（`axure_html.py`），离线写出原生可编辑 `.rp`——不需要 Axure，也不需要浏览器。`page` 按 URL 或名字挑一页；`allPages: true` 把每页作为独立画框堆叠导出（与 `page` 互斥，报 `E_AXURE_HTML_PAGE_CONFLICT`）。`pageName` 覆盖输出页名；`scale` 缩放几何。导出物是静态快照：动态面板只保留首状态，母版展开，缺失图片变成 `#E5E5E5` 占位，没有 `objectPaths` 的页面回退绝对坐标，渐变填充栅格化成 PNG 位图（计入 `gradients`，渐变角度不迁移——按垂直方向栅格化）——每一项降级都写进 `axureHtml.warnings` 与 `note`。它需要本机 `python3`（仅标准库；否则 `E_AXURE_HTML_PYTHON`）。只有 OnClick 页面跳转（`linkWindow` → goto）会迁移成原生页面交互；其余事件、动作、外链或解析不到的目标都跳过，计入 `axureHtml.interactions_skipped` 并写进 `warnings`——绝不静默丢弃。已迁移的链接计入 `axureHtml.interactions`。
+`generate_from_axure_html` 读取 Axure RP「发布 → 生成 HTML 文件」的导出目录（或单页 HTML），从 `sitemap` / `data.js` / `files/` 重建元件，转成 axvg 规格（`axure_html.py`），离线写出原生可编辑 `.rp`——不需要 Axure，也不需要浏览器。`page` 按 URL 或名字挑一页；`allPages: true` 把每页作为独立画框堆叠导出（与 `page` 互斥，报 `E_AXURE_HTML_PAGE_CONFLICT`）。`pageName` 覆盖输出页名；`scale` 缩放几何。导出物是静态快照：动态面板按状态分组静态输出（每状态一个 group，首状态原位、后续状态垂直堆叠，不支持状态切换），母版展开，缺失图片变成 `#E5E5E5` 占位，没有 `objectPaths` 的页面回退绝对坐标，渐变填充栅格化成 PNG 位图（计入 `gradients`，渐变角度不迁移——按垂直方向栅格化）——每一项降级都写进 `axureHtml.warnings` 与 `note`。它需要本机 `python3`（仅标准库；否则 `E_AXURE_HTML_PYTHON`）。只有 OnClick 页面跳转（`linkWindow` → goto）会迁移成原生页面交互；其余事件、动作、外链或解析不到的目标都跳过，计入 `axureHtml.interactions_skipped` 并写进 `warnings`——绝不静默丢弃。已迁移的链接计入 `axureHtml.interactions`。
 
 ## 只查不改
 

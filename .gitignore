@@ -12,3 +12,5 @@ outputs/
 release/
 gui-jobs-check/
 site/
+!site-docs/try/samples/claude.rp
+!site-docs/try/samples/typewolf.rp

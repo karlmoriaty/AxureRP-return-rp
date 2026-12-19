@@ -19,7 +19,7 @@ prototype screenshot.
 > **Try it in your browser — no install, nothing uploaded:**
 > [Online workbench](https://karlmoriaty.github.io/AxureRP-return-rp/try/) (drag in any `.rp`) ·
 > [Typewolf live prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) (12 pages) ·
-> [Claude structure preview](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html) (8 pages) ·
+> [Claude interactive prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/) (8 pages) ·
 > [Watch the 66-second film](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)
 
 [![Watch the return_rp film](assets/promo/return_rp-film-poster.jpg)](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)

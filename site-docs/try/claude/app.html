@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude · 工作台</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+<header class="app-nav">
+  <a class="brand" href="app.html">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <g stroke="#D97757" stroke-width="5" stroke-linecap="round">
+        <line x1="32" y1="14" x2="32" y2="50"/><line x1="14" y1="32" x2="50" y2="32"/>
+        <line x1="19" y1="19" x2="45" y2="45"/><line x1="45" y1="19" x2="19" y2="45"/>
+        <line x1="24" y1="15" x2="40" y2="49"/><line x1="15" y1="24" x2="49" y2="40"/>
+        <line x1="40" y1="15" x2="24" y2="49"/><line x1="49" y1="24" x2="15" y2="40"/>
+      </g>
+    </svg>
+    <span>Claude</span>
+  </a>
+  <nav class="app-links"><a href="#product">产品</a><a href="#models">模型</a><a href="#faq">常见问题</a><a href="#pricing">定价</a></nav>
+  <div class="user">
+    <button class="user-chip" id="userChip"><span class="dot"></span><span id="navEmail">claude@example.com</span><span class="caret">▾</span></button>
+    <div class="user-menu hidden" id="userMenu">
+      <button id="openAccount">账户设置</button>
+      <button id="logout">退出登录</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <section class="hero2">
+    <div class="hero2-copy reveal">
+      <span class="badge"><span class="pulse"></span> Claude 3.5 · 已登录</span>
+      <h1>把想法，<br>变成结果。</h1>
+      <p class="lead">和 Claude 一起写作、分析、编程与研究。一个账号，连接全部对话与工作流。</p>
+      <div class="hero2-actions">
+        <button class="btn dark lg" id="startChat">开始对话</button>
+        <a class="btn outline lg" href="#product">查看能力</a>
+      </div>
+      <div class="hero2-meta"><span id="welcomeLine">欢迎回来</span><span>·</span><span>数据已保存</span></div>
+    </div>
+    <div class="chat-demo reveal" id="chatDemo">
+      <div class="chat-head"><svg class="mark sm" viewBox="0 0 64 64"><g stroke="#D97757" stroke-width="6" stroke-linecap="round"><line x1="32" y1="16" x2="32" y2="48"/><line x1="16" y1="32" x2="48" y2="32"/><line x1="21" y1="21" x2="43" y2="43"/><line x1="43" y1="21" x2="21" y2="43"/></g></svg><span>Claude</span><em>在线</em></div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-input"><span>回复 Claude…</span><b class="blink"></b></div>
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>写作</span><span>·</span><span>分析</span><span>·</span><span>编程</span><span>·</span><span>研究</span><span>·</span><span>总结</span><span>·</span><span>翻译</span><span>·</span>
+      <span>写作</span><span>·</span><span>分析</span><span>·</span><span>编程</span><span>·</span><span>研究</span><span>·</span><span>总结</span><span>·</span><span>翻译</span><span>·</span>
+    </div>
+  </section>
+
+  <section class="stats reveal">
+    <div><strong data-count="200000">0</strong><span>上下文窗口（token）</span></div>
+    <div><strong data-count="98" data-suffix="%">0</strong><span>任务一次通过率</span></div>
+    <div><strong data-count="3" data-suffix=" 倍">0</strong><span>平均响应速度</span></div>
+    <div><strong data-count="24" data-suffix="/7">0</strong><span>随时可用</span></div>
+  </section>
+
+  <section class="product" id="product">
+    <div class="section-head reveal">
+      <p class="eyebrow">CAPABILITIES</p>
+      <h2>一个模型，四种工作方式</h2>
+      <p class="lead">切换标签，看看 Claude 如何参与你的日常工作。</p>
+    </div>
+    <div class="tabs2 reveal" id="productTabs">
+      <button class="on" data-panel="write">写作</button>
+      <button data-panel="analyze">分析</button>
+      <button data-panel="code">编程</button>
+      <button data-panel="research">研究</button>
+    </div>
+    <div class="panels">
+      <article class="panel on" data-panel="write">
+        <div class="panel-copy"><h3>从提纲到终稿</h3><p>给出目标与语气，Claude 帮你搭结构、改措辞、压缩篇幅，并保持全文风格一致。</p><ul><li>长文结构与逻辑重排</li><li>多版本语气改写</li><li>中英互译与润色</li></ul></div>
+        <div class="panel-visual peach"><span class="ghost-line w70"></span><span class="ghost-line w90"></span><span class="ghost-line w60"></span><span class="ghost-line w80"></span><span class="cursor"></span></div>
+      </article>
+      <article class="panel" data-panel="analyze">
+        <div class="panel-copy"><h3>把数据讲清楚</h3><p>粘贴表格或描述指标，Claude 提炼趋势、给出结论，并标注不确定的地方。</p><ul><li>指标拆解与对比</li><li>异常点定位</li><li>结论与建议成稿</li></ul></div>
+        <div class="panel-visual sage"><div class="bars"><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:54%"></i><i style="--h:86%"></i><i style="--h:72%"></i></div></div>
+      </article>
+      <article class="panel" data-panel="code">
+        <div class="panel-copy"><h3>读懂整个仓库</h3><p>从报错到修复，Claude 能读上下文、解释原因，并给出可运行的改动。</p><ul><li>代码解释与重构</li><li>测试与边界情况</li><li>跨文件依赖梳理</li></ul></div>
+        <div class="panel-visual lav"><pre class="code">function login(user) {
+  if (!user) return 'need input';
+  return 'welcome, ' + user;
+}</pre></div>
+      </article>
+      <article class="panel" data-panel="research">
+        <div class="panel-copy"><h3>带着引用做研究</h3><p>多来源检索、交叉验证，输出带出处的研究摘要，方便复核。</p><ul><li>多来源比对</li><li>要点归档</li><li>引用可追溯</li></ul></div>
+        <div class="panel-visual soft"><div class="cite">“结论来自 3 个独立来源”<small>— 研究摘要</small></div><div class="cite dim">“数据截至 2026-11”</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="features2" id="models">
+    <article class="fcard reveal"><div class="ficon peach"></div><h3>自然对话</h3><p>用日常语言描述任务，Claude 会追问缺失信息，而不是胡乱猜测。</p></article>
+    <article class="fcard reveal"><div class="ficon sage"></div><h3>长上下文</h3><p>一次读完整份文档或整个模块，保持前后一致的分析。</p></article>
+    <article class="fcard reveal"><div class="ficon lav"></div><h3>安全可控</h3><p>账号信息写入本地存储，登录状态可随时退出清除。</p></article>
+  </section>
+
+  <section class="quotes reveal">
+    <div class="section-head"><p class="eyebrow">VOICES</p><h2>他们这样使用 Claude</h2></div>
+    <div class="quote-box" id="quoteBox">
+      <blockquote id="quoteText">“把一周的会议记录丢给 Claude，十分钟就拿到了结构清晰的决策摘要。”</blockquote>
+      <p class="quote-by" id="quoteBy">产品经理 · 林</p>
+    </div>
+    <div class="quote-dots" id="quoteDots"></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="section-head"><p class="eyebrow">FAQ</p><h2>常见问题</h2></div>
+    <div class="faq-list">
+      <details open><summary>登录后数据保存在哪里？</summary><p>账号以哈希形式保存在本地 JSON 文件中，登录状态保存在浏览器本地。关闭浏览器后仍可使用同一账号重新登录。</p></details>
+      <details><summary>为什么验证码固定是 123456？</summary><p>这是课程演示环境，没有接入真实短信与邮件网关，图形验证码、短信验证码与邮箱验证码统一使用 123456。</p></details>
+      <details><summary>可以修改登录信息吗？</summary><p>可以。点击右上角账号入口，选择“账户设置”，修改邮箱、手机号与密码后会立即写入存储。</p></details>
+    </div>
+  </section>
+
+  <section class="cta2 reveal">
+    <h2>现在，和 Claude 一起开始。</h2>
+    <p>你的账号已经准备好了。</p>
+    <button class="btn dark lg" id="ctaChat">进入对话</button>
+  </section>
+</main>
+
+<footer class="foot">Claude 工作台 · 人机交互界面设计实验四 · 界面风格参考 claude.com</footer>
+
+<div class="modal hidden" id="accountModal">
+  <div class="modal-mask" id="modalMask"></div>
+  <div class="modal-card">
+    <h3>账户设置</h3>
+    <p class="modal-sub">修改后立即生效，下次请使用新信息登录。</p>
+    <label class="field"><span>登录邮箱</span><input id="mEmail" type="email"></label>
+    <label class="field"><span>手机号</span><input id="mPhone" inputmode="numeric" maxlength="11"></label>
+    <div class="field"><span>新密码</span>
+      <div class="with-action"><input id="mPassword" type="password" placeholder="至少 6 位字符"><button class="eye" id="mEye">显示</button></div>
+    </div>
+    <label class="field"><span>确认新密码</span><input id="mPassword2" type="password" placeholder="再次输入新密码"></label>
+    <div class="msg" id="mMsg"></div>
+    <div class="modal-actions">
+      <button class="btn outline" id="mCancel">取消</button>
+      <button class="btn dark" id="mSave">保存修改</button>
+    </div>
+  </div>
+</div>
+
+<script src="mock-api.js"></script>
+<script src="app-page.js"></script>
+</body>
+</html>

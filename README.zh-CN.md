@@ -48,7 +48,7 @@
 | :--- | :--- | :--- |
 | **`.rp` 透视** | 把任意 Axure RP 9 / RP 11 的 `.rp` 拖进来，直接看页面、元件、动态面板、交互、全局变量与结构问题 | [在线工作台](https://karlmoriaty.github.io/AxureRP-return-rp/try/) |
 | **成品案例 · Typewolf** | 不装 Axure，直接点开一个真实的 12 页原生 Axure 交互原型 | [打开交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
-| **成品案例 · Claude** | 浏览直接从 `claude.rp` 导出的单文件结构预览页 | [打开结构预览](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html) |
+| **成品案例 · Claude** | 打开完整可交互的视觉原型：登录 / 注册 / 找回 / 重置全流程，数据只保存在本机浏览器 | [打开可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/) |
 
 <br>
 
@@ -56,26 +56,39 @@
 
 ## 两个跑通的成品案例
 
-两个完整的多页原型，均由 RP/1 源码编译为原生 `.rp`。
+每个案例都是一套完整的多页原型，均由 RP/1 源码编译为原生 `.rp`。
+
+### 案例一 · Claude 注册登录原型
+
+**8 页 · 290 元件 · 69 交互** · `claude.rp1` → `claude.rp`
 
 <p align="center">
-  <img src="assets/readme/case-claude-home.png" alt="Claude 注册登录原型 —— 首页" width="49%">
-  <img src="assets/readme/case-typewolf-axure-home.png" alt="Typewolf 复刻 —— 在 Axure RP 9 中打开" width="49%">
+  <img src="assets/readme/case-claude-home.png" alt="Claude 注册登录原型 —— 首页" width="100%">
 </p>
 <p align="center">
-  <img src="assets/readme/case-claude-flow.png" alt="Claude 注册登录原型 —— 交互流程图" width="49%">
-  <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf 复刻 —— 在 Axure RP 9 中查看登录流程" width="49%">
+  <img src="assets/readme/case-claude-flow.png" alt="Claude 注册登录原型 —— 交互流程图" width="100%">
 </p>
 
-| | **Claude 注册登录原型** | **Typewolf 复刻** |
-| :--- | :--- | :--- |
-| 页面 | 8 | 12 |
-| 元件 | 290 | 561 |
-| 交互 | 69 | 66 |
-| 源文件 | `claude.rp1` → `claude.rp` | `typewolf.rp1` → `typewolf.rp` |
-| 浏览器查看 | [结构预览](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html) | [Axure 可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
+[打开可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/)　·　[从 `claude.rp` 导出的结构预览](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html)　·　[`claude.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp1)　·　[`claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp)
 
-<p align="center"><sub><b>Claude</b> 为课程作业原型，界面风格参考 claude.com，与 Anthropic 无隶属关系；<b>Typewolf</b> 为以 typewolf.com 为蓝本的学习性复刻，与 Typewolf 无隶属关系。</sub></p>
+<p><sub><b>Claude</b> 为课程作业原型，界面风格参考 claude.com，与 Anthropic 无隶属关系。</sub></p>
+
+<br>
+
+### 案例二 · Typewolf 复刻
+
+**12 页 · 561 元件 · 66 交互** · `typewolf.rp1` → `typewolf.rp`
+
+<p align="center">
+  <img src="assets/readme/case-typewolf-axure-home.png" alt="Typewolf 复刻 —— 在 Axure RP 9 中打开" width="100%">
+</p>
+<p align="center">
+  <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf 复刻 —— 在 Axure RP 9 中查看登录流程" width="100%">
+</p>
+
+[打开 Axure 可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html)　·　[`typewolf.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp1)　·　[`typewolf.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp)
+
+<p><sub><b>Typewolf</b> 为以 typewolf.com 为蓝本的学习性复刻，与 Typewolf 无隶属关系。</sub></p>
 
 <br>
 

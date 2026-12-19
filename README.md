@@ -48,7 +48,7 @@ Everything below runs entirely in your browser; **your files are never uploaded*
 | :--- | :--- | :--- |
 | **`.rp` inspector** | Drag in any Axure RP 9 / RP 11 `.rp` and see pages, widgets, dynamic panels, interactions, global variables and structure problems | [Online workbench](https://karlmoriaty.github.io/AxureRP-return-rp/try/) |
 | **Live case · Typewolf** | Click through a real 12-page native Axure prototype without installing Axure | [Open prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
-| **Live case · Claude** | Browse the self-contained structure preview exported straight from `claude.rp` | [Open preview](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html) |
+| **Live case · Claude** | Click through the visual, interactive prototype — 8 pages, data stays in your browser | [Open prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/) |
 
 <br>
 
@@ -56,26 +56,39 @@ Everything below runs entirely in your browser; **your files are never uploaded*
 
 ## Finished cases
 
-Two complete multi-page prototypes, both authored in RP/1 and compiled to native `.rp`.
+Two complete multi-page prototypes, each authored in RP/1 and compiled to a native `.rp`.
+
+### Case 1 · Claude sign-up & login
+
+**8 pages · 290 widgets · 69 interactions** · `claude.rp1` → `claude.rp`
 
 <p align="center">
-  <img src="assets/readme/case-claude-home.png" alt="Claude sign-up and login prototype — home" width="49%">
-  <img src="assets/readme/case-typewolf-axure-home.png" alt="Typewolf replica — opened in Axure RP 9" width="49%">
+  <img src="assets/readme/case-claude-home.png" alt="Claude sign-up and login prototype — home" width="100%">
 </p>
 <p align="center">
-  <img src="assets/readme/case-claude-flow.png" alt="Claude sign-up and login prototype — interaction flow" width="49%">
-  <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf replica — login flow in Axure RP 9" width="49%">
+  <img src="assets/readme/case-claude-flow.png" alt="Claude sign-up and login prototype — interaction flow" width="100%">
 </p>
 
-| | **Claude sign-up & login** | **Typewolf replica** |
-| :--- | :--- | :--- |
-| Pages | 8 | 12 |
-| Widgets | 290 | 561 |
-| Interactions | 69 | 66 |
-| Source | `claude.rp1` → `claude.rp` | `typewolf.rp1` → `typewolf.rp` |
-| In browser | [structure preview](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html) | [interactive Axure prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
+[Open the interactive prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/)　·　[Structure preview exported from `claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html)　·　[`claude.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp1)　·　[`claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp)
 
-<p align="center"><sub><b>Claude</b> is a course prototype styled after claude.com, unaffiliated with Anthropic. <b>Typewolf</b> is a study replica of typewolf.com, unaffiliated with Typewolf.</sub></p>
+<p><sub><b>Claude</b> is a course prototype styled after claude.com, unaffiliated with Anthropic.</sub></p>
+
+<br>
+
+### Case 2 · Typewolf replica
+
+**12 pages · 561 widgets · 66 interactions** · `typewolf.rp1` → `typewolf.rp`
+
+<p align="center">
+  <img src="assets/readme/case-typewolf-axure-home.png" alt="Typewolf replica — opened in Axure RP 9" width="100%">
+</p>
+<p align="center">
+  <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf replica — login flow in Axure RP 9" width="100%">
+</p>
+
+[Open the interactive Axure prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html)　·　[`typewolf.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp1)　·　[`typewolf.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp)
+
+<p><sub><b>Typewolf</b> is a study replica of typewolf.com, unaffiliated with Typewolf.</sub></p>
 
 <br>
 

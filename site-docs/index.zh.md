@@ -18,7 +18,7 @@
 > **浏览器打开就能用 —— 无需安装，文件不上传：**
 > [在线工作台](https://karlmoriaty.github.io/AxureRP-return-rp/try/)（把任意 `.rp` 拖进来）·
 > [Typewolf 可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html)（12 页）·
-> [Claude 结构预览](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html)（8 页）·
+> [Claude 可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/)（8 页）·
 > [观看 66 秒宣传片](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)
 
 [![观看 return_rp 宣传片](assets/promo/return_rp-film-poster.jpg)](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)

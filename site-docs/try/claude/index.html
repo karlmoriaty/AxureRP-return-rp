@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude · 注册与登录</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#" id="brandHome">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <g stroke="#D97757" stroke-width="5" stroke-linecap="round">
+        <line x1="32" y1="14" x2="32" y2="50"/>
+        <line x1="14" y1="32" x2="50" y2="32"/>
+        <line x1="19" y1="19" x2="45" y2="45"/>
+        <line x1="45" y1="19" x2="19" y2="45"/>
+        <line x1="24" y1="15" x2="40" y2="49"/>
+        <line x1="15" y1="24" x2="49" y2="40"/>
+        <line x1="40" y1="15" x2="24" y2="49"/>
+        <line x1="49" y1="24" x2="15" y2="40"/>
+      </g>
+    </svg>
+    <span>Claude</span>
+  </a>
+  <nav class="links"><a href="#">产品</a><a href="#">解决方案</a><a href="#">定价</a><a href="#">文档</a></nav>
+  <div class="nav-actions">
+    <button class="btn ghost" id="navLogin">登录</button>
+    <button class="btn dark" id="navSignup">免费注册</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">CLAUDE · 账户中心</p>
+      <h1>把登录与注册，<br>做得自然一点</h1>
+      <p class="lead">一个账号，连接 Claude 的全部工作方式。支持邮箱注册、图形验证码、手机短信验证与扫码登录。</p>
+      <div class="hero-actions">
+        <button class="btn dark lg" id="heroSignup">免费注册</button>
+        <button class="btn ghost lg" id="heroLogin">登录</button>
+      </div>
+      <p class="tiny">演示账号 claude@example.com / 123456 · 手机 13800138000</p>
+    </div>
+
+    <section class="card auth" id="authCard">
+      <div class="card-head">
+        <svg class="mark sm" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#D97757" stroke-width="6" stroke-linecap="round">
+            <line x1="32" y1="16" x2="32" y2="48"/><line x1="16" y1="32" x2="48" y2="32"/>
+            <line x1="21" y1="21" x2="43" y2="43"/><line x1="43" y1="21" x2="21" y2="43"/>
+          </g>
+        </svg>
+        <h2 id="cardTitle">登录 Claude</h2>
+        <p id="cardSub">验证码固定 123456，密码登录也支持</p>
+      </div>
+
+      <div class="tabs" id="tabBar">
+        <button class="tab active" data-tab="login">登录</button>
+        <button class="tab" data-tab="register">注册</button>
+      </div>
+
+      <!-- 登录 -->
+      <div class="pane" id="paneLogin">
+        <div class="modes">
+          <button class="mode active" data-mode="pwd">邮箱密码</button>
+          <button class="mode" data-mode="email">邮箱验证</button>
+          <button class="mode" data-mode="sms">手机验证</button>
+          <button class="mode" data-mode="qr">扫码登录</button>
+        </div>
+
+        <div class="mode-pane" id="modePwd">
+          <label class="field"><span>邮箱 / 手机号</span><input id="loginAccount" placeholder="name@example.com" autocomplete="username"></label>
+          <div class="field">
+            <span>密码</span>
+            <div class="with-action">
+              <input id="loginPassword" type="password" placeholder="密码或验证码 123456" autocomplete="current-password">
+              <button class="eye" data-eye="loginPassword">显示</button>
+            </div>
+          </div>
+          <div class="row-between"><span></span><a href="#" class="link" id="toForgot">忘记密码？</a></div>
+          <div class="msg" id="loginMsg"></div>
+          <button class="btn dark block" id="doLogin">继续</button>
+        </div>
+
+        <div class="mode-pane hidden" id="modeEmail">
+          <label class="field"><span>邮箱</span><input id="emailLogin" type="email" placeholder="name@example.com" autocomplete="email"></label>
+          <div class="field">
+            <span>邮箱验证码</span>
+            <div class="with-action">
+              <input id="emailCode" inputmode="numeric" maxlength="6" placeholder="6 位数字">
+              <button class="btn outline" id="emailSend">获取验证码</button>
+            </div>
+          </div>
+          <div class="msg" id="emailMsg"></div>
+          <button class="btn dark block" id="doEmailLogin">邮箱验证码登录</button>
+        </div>
+
+        <div class="mode-pane hidden" id="modeSms">
+          <label class="field"><span>手机号</span><input id="smsPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号"></label>
+          <div class="field">
+            <span>短信验证码</span>
+            <div class="with-action">
+              <input id="smsCode" inputmode="numeric" maxlength="6" placeholder="6 位数字">
+              <button class="btn outline" id="smsSend">获取验证码</button>
+            </div>
+          </div>
+          <div class="msg" id="smsMsg"></div>
+          <button class="btn dark block" id="doSmsLogin">登录</button>
+        </div>
+
+        <div class="mode-pane hidden" id="modeQr">
+          <div class="qr-wrap"><canvas id="qrCanvas" width="200" height="200"></canvas></div>
+          <p class="qr-tip" id="qrTip">使用 Claude App 扫描二维码</p>
+          <p class="qr-sub" id="qrSub">二维码 120 秒内有效</p>
+          <div class="qr-actions">
+            <button class="btn outline" id="qrScan">模拟手机扫码</button>
+            <button class="btn outline" id="qrConfirm" disabled>模拟手机确认</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 注册 -->
+      <div class="pane hidden" id="paneRegister">
+        <label class="field"><span>邮箱</span><input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email"></label>
+        <div class="field">
+          <span>密码</span>
+          <div class="with-action">
+            <input id="regPassword" type="password" placeholder="至少 6 位字符" autocomplete="new-password">
+            <button class="eye" data-eye="regPassword">显示</button>
+          </div>
+          <div class="strength"><span>密码强度</span><i></i><i></i><i></i><em id="strengthText"></em></div>
+        </div>
+        <div class="field">
+          <span>确认密码</span>
+          <div class="with-action">
+            <input id="regPassword2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+            <button class="eye" data-eye="regPassword2">显示</button>
+          </div>
+        </div>
+        <div class="field">
+          <span>图形验证码</span>
+          <div class="with-action">
+            <input id="regCaptcha" maxlength="6" placeholder="输入右侧字符" autocomplete="off">
+            <div class="captcha" id="captchaBox" title="点击刷新"></div>
+          </div>
+          <a href="#" class="link small" id="captchaRefresh">看不清？换一张（演示验证码 123456）</a>
+        </div>
+        <div class="field">
+          <span>手机号</span>
+          <div class="with-action">
+            <input id="regPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号">
+            <button class="btn outline" id="regSend">获取短信验证码</button>
+          </div>
+        </div>
+        <label class="field"><span>短信验证码</span><input id="regCode" inputmode="numeric" maxlength="6" placeholder="6 位数字验证码"></label>
+        <label class="check"><input type="checkbox" id="regAgree"> 我已阅读并同意《服务条款》与《隐私政策》</label>
+        <div class="msg" id="regMsg"></div>
+        <button class="btn dark block" id="doRegister" disabled>请完善上方信息</button>
+      </div>
+
+      <!-- 找回密码 -->
+      <div class="pane hidden" id="paneForgot">
+        <label class="field"><span>注册邮箱</span><input id="forgotEmail" type="email" placeholder="name@example.com"></label>
+        <div class="msg" id="forgotMsg"></div>
+        <button class="btn dark block" id="forgotSend">发送验证码</button>
+        <div class="field" id="forgotReset" style="display:none;margin-top:14px">
+          <span>验证码</span>
+          <input id="forgotCode" inputmode="numeric" maxlength="6" placeholder="6 位数字验证码">
+          <span style="margin-top:12px;display:block">新密码</span>
+          <input id="forgotPassword" type="password" placeholder="至少 6 位字符">
+          <span style="margin-top:12px;display:block">确认新密码</span>
+          <input id="forgotPassword2" type="password" placeholder="再次输入新密码">
+        </div>
+        <button class="btn outline block" id="forgotSubmit" style="display:none">重置密码</button>
+        <button class="btn text block" id="forgotBack">返回登录</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="features">
+    <article class="feature peach">
+      <h3>账户安全</h3>
+      <p>密码、图形验证码与短信验证码三重校验，错误输入就地提示。</p>
+    </article>
+    <article class="feature sage">
+      <h3>多种登录</h3>
+      <p>邮箱密码、手机验证码与扫码登录，随时切换任意一种方式。</p>
+    </article>
+    <article class="feature lav">
+      <h3>账户管理</h3>
+      <p>登录后可重新设置邮箱、手机号与密码，修改立即写入存储。</p>
+    </article>
+  </section>
+
+  <section class="member hidden" id="memberView">
+    <p class="eyebrow">CLAUDE · 账户中心</p>
+    <h2 id="memberTitle">欢迎回来</h2>
+    <p class="lead" id="memberLead">你的账户信息已安全保存。</p>
+    <div class="member-grid">
+      <article class="card soft">
+        <span class="label">邮箱</span>
+        <strong id="memberEmail">—</strong>
+        <span class="label" style="margin-top:18px">手机号</span>
+        <strong id="memberPhone">—</strong>
+      </article>
+      <article class="card">
+        <h3>重新设置登录信息</h3>
+        <label class="field"><span>登录邮箱</span><input id="accEmail" type="email"></label>
+        <label class="field"><span>手机号</span><input id="accPhone" inputmode="numeric" maxlength="11"></label>
+        <div class="field"><span>新密码</span>
+          <div class="with-action"><input id="accPassword" type="password" placeholder="至少 6 位字符"><button class="eye" data-eye="accPassword">显示</button></div>
+        </div>
+        <label class="field"><span>确认新密码</span><input id="accPassword2" type="password" placeholder="再次输入新密码"></label>
+        <div class="msg" id="accMsg"></div>
+        <button class="btn dark block" id="accSave">保存修改</button>
+        <button class="btn text block" id="doLogout">退出登录</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Claude 账户中心 · 人机交互界面设计实验四 · 界面风格参考 claude.com</footer>
+<script src="mock-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

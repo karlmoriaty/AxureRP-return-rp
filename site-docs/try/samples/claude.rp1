@@ -1,0 +1,397 @@
+rp/1 target=9 name="Claude 注册登录原型" domain=web theme=enterprise-light
+palette:
+  $bg = #FAF9F5
+  $ink = #141413
+  $muted = #5E5D59
+  $line = #E3E0D6
+  $card = #FFFFFF
+  $soft = #F0EEE6
+  $orange = #D97757
+  $peach = #EBC9B7
+  $sage = #BCD1CA
+  $lav = #CBCADB
+
+var reg_email: text = "claude@example.com"
+var reg_pwd: text = "123456"
+var reg_phone: text = "13800138000"
+var login_user: text = ""
+var sms_code: text = "123456"
+var captcha_code: text = "K7M2"
+var cap_step: text = "1"
+var reset_email: text = ""
+
+page #home [1440x1180] name="产品概览"
+  box #root [1440x1180] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$ink align=center fontFamily="Arial"
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    label #eyebrow [420x20] x=156 y=214 "CLAUDE · 账户中心" fontSize=12 color=$orange fontFamily="Arial"
+    label #hero_h [640x150] x=156 y=246 "把登录与注册，\n做得自然一点" fontSize=54 color=$ink fontFamily="Georgia"
+    label #hero_s [560x72] x=156 y=410 "一个账号，连接 Claude 的全部工作方式。\n支持邮箱注册、手机验证码、扫码登录与账户信息重置。" fontSize=18 color=$muted fontFamily="Georgia"
+    button #hero_signup [168x52] x=156 y=506 "免费注册" fill=$ink color=$bg fontSize=16 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    button #hero_login [132x52] x=340 y=506 "登录" variant=ghost fontSize=16 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    label #hero_note [520x20] x=156 y=578 "演示账号 claude@example.com / 123456" fontSize=12 color=$muted fontFamily="Arial"
+    box #login_card [400x440] x=880 y=196 fill=$card stroke=$line strokeWidth=1 radius=12
+      image #card_mark [30x30] x=912 y=228 src="assets/img/mark.png"
+      label #card_t [300x34] x=912 y=270 "登录 Claude" fontSize=24 color=$ink fontFamily="Georgia"
+      label #card_s [336x40] x=912 y=310 "使用邮箱或手机号继续" fontSize=13 color=$muted fontFamily="Arial"
+      label #card_l1 [336x16] x=912 y=362 "邮箱 / 手机号" fontSize=11 color=$muted fontFamily="Arial"
+      input #home_user [336x46] x=912 y=382 value="" placeholder="name@example.com" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      label #card_l2 [336x16] x=912 y=442 "密码" fontSize=11 color=$muted fontFamily="Arial"
+      input #home_pwd [336x46] x=912 y=462 value="" placeholder="请输入密码" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      label #home_err [336x20] x=912 y=516 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+      button #home_submit [336x46] x=912 y=540 "继续" fill=$ink color=$bg fontSize=15 radius=8
+        +onClick {"cases":[{"when":"=length(@home_user) == 0","actions":[{"type":"set-text","target":"home_err","text":"请输入邮箱或手机号"}]},{"when":"=length(@home_pwd) == 0","actions":[{"type":"set-text","target":"home_err","text":"请输入密码"}]},{"when":"=(@home_user == var.reg_email || @home_user == var.reg_phone) && @home_pwd == var.reg_pwd","actions":[{"type":"set-variable","variable":"login_user","value":"=var.reg_email"},{"type":"link","page":"member"}]},{"else":true,"actions":[{"type":"set-text","target":"home_err","text":"账号或密码不正确"}]}]}
+      label #card_links [336x20] x=912 y=598 "手机验证码登录 · 扫码登录 · 创建账号" fontSize=12 color=$orange align=center fontFamily="Arial"
+        +onClick [{"type":"link","page":"login"}]
+    box #f0 [352x180] x=156 y=760 fill=$peach radius=19 layout=stack
+      label #f0_t [304x28] x=24 y=28 "账户安全" fontSize=20 color=$ink fontFamily="Georgia"
+      label #f0_d [304x60] x=24 y=68 "密码与验证码双重校验，异常输入即时提示。" fontSize=14 color=$ink fontFamily="Arial"
+    box #f1 [352x180] x=532 y=760 fill=$sage radius=19 layout=stack
+      label #f1_t [304x28] x=24 y=28 "多端登录" fontSize=20 color=$ink fontFamily="Georgia"
+      label #f1_d [304x60] x=24 y=68 "邮箱密码、手机验证码与扫码三种方式。" fontSize=14 color=$ink fontFamily="Arial"
+    box #f2 [352x180] x=908 y=760 fill=$lav radius=19 layout=stack
+      label #f2_t [304x28] x=24 y=28 "账户管理" fontSize=20 color=$ink fontFamily="Georgia"
+      label #f2_d [304x60] x=24 y=68 "随时重新设置邮箱、手机号与登录密码。" fontSize=14 color=$ink fontFamily="Arial"
+    box #foot_line [1128x1] x=156 y=1000 fill=$line
+    label #foot [1128x20] x=156 y=1028 "Claude 账户中心 · 人机交互界面设计实验四 · 界面风格参考 claude.com" fontSize=12 color=$muted align=center fontFamily="Arial"
+page #register [1440x1150] name="注册"
+  box #root [1440x1150] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    box #card [600x910] x=420 y=140 fill=$card stroke=$line strokeWidth=1 radius=12
+    image #r_mark [30x30] x=460 y=174 src="assets/img/mark.png"
+    label #r_t [520x40] x=460 y=214 "创建 Claude 账户" fontSize=32 color=$ink fontFamily="Georgia"
+    label #r_s [520x24] x=460 y=258 "只需一个邮箱，即可开始使用。" fontSize=14 color=$muted fontFamily="Arial"
+    label #r_le [520x18] x=460 y=300 "邮箱" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_email [520x48] x=460 y=320 value="" placeholder="name@example.com" fill=$card stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    label #r_lp [520x18] x=460 y=384 "密码" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_pwd [440x48] x=460 y=404 value="" placeholder="至少 6 位字符" fill=$card stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    label #rg_pwd_mask [440x30] x=474 y=413 "••••••••" fontSize=16 color=$ink
+    button #rg_pwd_eye [72x36] x=908 y=410 "显示" variant=ghost fontSize=12 color=$muted radius=8
+      +onClick [{"type":"toggle","target":"rg_pwd_mask"},{"type":"set-text","target":"rg_pwd_eye","text":"显示 / 隐藏"}]
+    label #str_l [64x16] x=460 y=462 "密码强度" fontSize=11 color=$muted fontFamily="Arial"
+    box #str_b0 [34x5] x=532 y=468 fill=$line radius=3
+    box #str_b1 [34x5] x=572 y=468 fill=$line radius=3
+    box #str_b2 [34x5] x=612 y=468 fill=$line radius=3
+    box #str_f0 [34x5] x=532 y=468 fill=#C4553D radius=3 when="=length(@rg_pwd) > 0"
+    box #str_f1 [34x5] x=572 y=468 fill=#D9A441 radius=3 when="=length(@rg_pwd) >= 8"
+    box #str_f2 [34x5] x=612 y=468 fill=#4E9B6B radius=3 when="=length(@rg_pwd) >= 12"
+    label #r_lp2 [520x18] x=460 y=492 "确认密码" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_pwd2 [440x48] x=460 y=512 value="" placeholder="再次输入密码" fill=$card stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    label #rg_pwd2_mask [440x30] x=474 y=521 "••••••••" fontSize=16 color=$ink
+    button #rg_pwd2_eye [72x36] x=908 y=518 "显示" variant=ghost fontSize=12 color=$muted radius=8
+      +onClick [{"type":"toggle","target":"rg_pwd2_mask"},{"type":"set-text","target":"rg_pwd2_eye","text":"显示 / 隐藏"}]
+    label #r_lc [520x18] x=460 y=576 "图形验证码" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_cap [280x48] x=460 y=596 value="" placeholder="输入右侧字符" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    box #cap_slot [180x56] x=756 y=592 layout=stack
+      panel #cap_panel [180x56]:
+        :state c1
+          image #cap1 [180x56] x=0 y=0 src="assets/img/captcha1.png"
+        :state c2
+          image #cap2 [180x56] x=0 y=0 src="assets/img/captcha2.png"
+        :state c3
+          image #cap3 [180x56] x=0 y=0 src="assets/img/captcha3.png"
+    label #rg_cap_refresh [180x20] x=756 y=654 "看不清？换一张" fontSize=12 color=$orange align=center fontFamily="Arial"
+      +onClick {"cases":[{"when":"=var.cap_step == '1'","actions":[{"type":"set-panel-state","target":"cap_panel","state":"c2"},{"type":"set-variable","variable":"captcha_code","value":"R4X9"},{"type":"set-variable","variable":"cap_step","value":"2"}]},{"when":"=var.cap_step == '2'","actions":[{"type":"set-panel-state","target":"cap_panel","state":"c3"},{"type":"set-variable","variable":"captcha_code","value":"P8N3"},{"type":"set-variable","variable":"cap_step","value":"3"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"cap_panel","state":"c1"},{"type":"set-variable","variable":"captcha_code","value":"K7M2"},{"type":"set-variable","variable":"cap_step","value":"1"}]}]}
+    label #r_lphone [520x18] x=460 y=686 "手机号" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_phone [320x48] x=460 y=706 value="" placeholder="11 位手机号" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    button #rg_send [180x48] x=800 y=706 "获取短信验证码" fill=$card stroke=$line strokeWidth=1 color=$ink fontSize=13 radius=8
+      +onClick {"cases":[{"when":"=length(@rg_phone) < 11","actions":[{"type":"set-text","target":"rg_err","text":"请输入正确的 11 位手机号"}]},{"else":true,"actions":[{"type":"set-variable","variable":"sms_code","value":"123456"},{"type":"set-text","target":"rg_err","text":"验证码已发送（演示固定值 123456）"},{"type":"set-text","target":"rg_send","text":"已发送 5s"},{"type":"wait","ms":1000},{"type":"set-text","target":"rg_send","text":"已发送 4s"},{"type":"wait","ms":1000},{"type":"set-text","target":"rg_send","text":"已发送 3s"},{"type":"wait","ms":1000},{"type":"set-text","target":"rg_send","text":"已发送 2s"},{"type":"wait","ms":1000},{"type":"set-text","target":"rg_send","text":"已发送 1s"},{"type":"wait","ms":1000},{"type":"set-text","target":"rg_send","text":"重新获取"}]}]}
+    label #r_lsms [520x18] x=460 y=770 "短信验证码" fontSize=12 color=$muted fontFamily="Arial"
+    input #rg_code [520x48] x=460 y=790 value="" placeholder="6 位数字验证码" fill=$card stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    checkbox #rg_agree [520x24] "我已阅读并同意《服务条款》与《隐私政策》" x=460 y=854 checked=false fontSize=13 color=$ink
+      +onChange {"cases":[{"when":"=length(@rg_email) > 0 && length(@rg_pwd) >= 6 && @rg_pwd == @rg_pwd2 && length(@rg_cap) >= 4 && length(@rg_phone) == 11 && length(@rg_code) >= 6 && @rg_agree","actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"on"}]},{"else":true,"actions":[{"type":"set-panel-state","target":"rg_submit_panel","state":"off"}]}]}
+    label #rg_err [520x20] x=460 y=884 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+    box #rg_submit_slot [520x50] x=460 y=912 layout=stack
+      panel #rg_submit_panel [520x50]:
+        :state off
+          box #rg_off [520x50] fill=$soft radius=8 layout=stack
+            label #rg_off_t [520x50] "请完善上方信息" fontSize=15 color=#8A8880 align=center fontFamily="Arial"
+        :state on
+          button #rg_submit [520x50] "创建账户" fill=$ink color=$bg fontSize=15 radius=8
+            +onClick {"cases":[{"when":"=length(@rg_email) < 6","actions":[{"type":"set-text","target":"rg_err","text":"邮箱格式不正确"}]},{"when":"=@rg_cap != var.captcha_code && @rg_cap != '123456'","actions":[{"type":"set-text","target":"rg_err","text":"图形验证码不正确"}]},{"when":"=@rg_code != var.sms_code && @rg_code != '123456'","actions":[{"type":"set-text","target":"rg_err","text":"短信验证码不正确"}]},{"else":true,"actions":[{"type":"set-variable","variable":"reg_email","value":"=@rg_email"},{"type":"set-variable","variable":"reg_pwd","value":"=@rg_pwd"},{"type":"set-variable","variable":"reg_phone","value":"=@rg_phone"},{"type":"link","page":"login"}]}]}
+    label #r_to_login [520x22] x=460 y=982 "已有账户？直接登录 →" fontSize=13 color=$orange align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"login"}]
+page #login [1440x1000] name="登录"
+  box #root [1440x1000] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    box #card [520x620] x=460 y=160 fill=$card stroke=$line strokeWidth=1 radius=12
+    image #l_mark [30x30] x=500 y=190 src="assets/img/mark.png"
+    label #l_t [440x40] x=500 y=230 "登录 Claude" fontSize=30 color=$ink fontFamily="Georgia"
+    label #l_s [440x22] x=500 y=272 "选择一种方式继续，验证码固定 123456" fontSize=13 color=$muted fontFamily="Arial"
+    button #l_tab_pwd [106x36] x=500 y=312 "邮箱密码" variant=ghost fontSize=12 color=$ink radius=8 selected=true selectionGroup="lg_tabs"
+      +onClick [{"type":"set-panel-state","target":"lg_panel","state":"pwd"}]
+    button #l_tab_email [106x36] x=612 y=312 "邮箱验证" variant=ghost fontSize=12 color=$ink radius=8 selected=false selectionGroup="lg_tabs"
+      +onClick [{"type":"set-panel-state","target":"lg_panel","state":"email"}]
+    button #l_tab_sms [106x36] x=724 y=312 "手机验证" variant=ghost fontSize=12 color=$ink radius=8 selected=false selectionGroup="lg_tabs"
+      +onClick [{"type":"set-panel-state","target":"lg_panel","state":"sms"}]
+    button #l_tab_qr [106x36] x=836 y=312 "扫码登录" variant=ghost fontSize=12 color=$ink radius=8 selected=false selectionGroup="lg_tabs"
+      +onClick [{"type":"set-panel-state","target":"lg_panel","state":"qr"}]
+    box #l_rule [440x1] x=500 y=356 fill=$line
+    box #l_slot [440x380] x=500 y=370 layout=stack
+      panel #lg_panel [440x380]:
+        :state pwd
+          box #lp [440x380] layout=stack
+            label #lp_l1 [440x16] x=0 y=0 "邮箱 / 手机号" fontSize=11 color=$muted fontFamily="Arial"
+            input #li_user [440x48] x=0 y=20 value="" placeholder="name@example.com" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            label #lp_l2 [440x16] x=0 y=84 "密码" fontSize=11 color=$muted fontFamily="Arial"
+            input #li_pwd [440x48] x=0 y=104 value="" placeholder="密码或验证码 123456" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            label #li_forgot [440x20] x=0 y=164 "忘记密码？" fontSize=12 color=$orange align=right fontFamily="Arial"
+              +onClick [{"type":"link","page":"forgot"}]
+            label #li_err [440x20] x=0 y=190 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+            button #li_submit [440x50] "登录" x=0 y=218 fill=$ink color=$bg fontSize=15 radius=8
+              +onClick {"cases":[{"when":"=length(@li_user) == 0","actions":[{"type":"set-text","target":"li_err","text":"请输入邮箱或手机号"}]},{"when":"=length(@li_pwd) == 0","actions":[{"type":"set-text","target":"li_err","text":"请输入密码或验证码"}]},{"when":"=(@li_user == var.reg_email || @li_user == var.reg_phone) && (@li_pwd == var.reg_pwd || @li_pwd == '123456')","actions":[{"type":"set-variable","variable":"login_user","value":"=var.reg_email"},{"type":"link","page":"member"}]},{"else":true,"actions":[{"type":"set-text","target":"li_err","text":"账号或密码不正确"}]}]}
+            label #li_to_reg [440x20] x=0 y=286 "没有账户？免费注册 →" fontSize=12 color=$orange align=center fontFamily="Arial"
+              +onClick [{"type":"link","page":"register"}]
+        :state email
+          box #le [440x380] layout=stack
+            label #le_l1 [440x16] x=0 y=0 "邮箱" fontSize=11 color=$muted fontFamily="Arial"
+            input #le_email [440x48] x=0 y=20 value="" placeholder="name@example.com" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            label #le_l2 [440x16] x=0 y=84 "邮箱验证码" fontSize=11 color=$muted fontFamily="Arial"
+            input #le_code [256x48] x=0 y=104 value="" placeholder="6 位数字" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            button #le_send [176x48] x=264 y=104 "获取验证码" fill=$card stroke=$line strokeWidth=1 color=$ink fontSize=13 radius=8
+              +onClick {"cases":[{"when":"=length(@le_email) < 6","actions":[{"type":"set-text","target":"le_err","text":"请输入正确的邮箱"}]},{"when":"=@le_email != var.reg_email","actions":[{"type":"set-text","target":"le_err","text":"该邮箱尚未注册"}]},{"else":true,"actions":[{"type":"set-variable","variable":"sms_code","value":"123456"},{"type":"set-text","target":"le_err","text":"验证码已发送（固定值 123456）"},{"type":"set-text","target":"le_send","text":"已发送 5s"},{"type":"wait","ms":1000},{"type":"set-text","target":"le_send","text":"已发送 4s"},{"type":"wait","ms":1000},{"type":"set-text","target":"le_send","text":"已发送 3s"},{"type":"wait","ms":1000},{"type":"set-text","target":"le_send","text":"已发送 2s"},{"type":"wait","ms":1000},{"type":"set-text","target":"le_send","text":"已发送 1s"},{"type":"wait","ms":1000},{"type":"set-text","target":"le_send","text":"重新获取"}]}]}
+            label #le_err [440x20] x=0 y=166 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+            button #le_submit [440x50] "邮箱验证码登录" x=0 y=196 fill=$ink color=$bg fontSize=15 radius=8
+              +onClick {"cases":[{"when":"=length(@le_email) < 6","actions":[{"type":"set-text","target":"le_err","text":"请输入正确的邮箱"}]},{"when":"=length(@le_code) == 0","actions":[{"type":"set-text","target":"le_err","text":"请输入邮箱验证码"}]},{"when":"=@le_code != '123456' && @le_code != var.sms_code","actions":[{"type":"set-text","target":"le_err","text":"验证码不正确，演示验证码为 123456"}]},{"when":"=@le_email != var.reg_email","actions":[{"type":"set-text","target":"le_err","text":"该邮箱尚未注册"}]},{"else":true,"actions":[{"type":"set-variable","variable":"login_user","value":"=var.reg_email"},{"type":"link","page":"member"}]}]}
+            label #le_to_reg [440x20] x=0 y=270 "没有账户？免费注册 →" fontSize=12 color=$orange align=center fontFamily="Arial"
+              +onClick [{"type":"link","page":"register"}]
+        :state sms
+          box #ls [440x380] layout=stack
+            label #ls_l1 [440x16] x=0 y=0 "手机号" fontSize=11 color=$muted fontFamily="Arial"
+            input #lp_phone [440x48] x=0 y=20 value="" placeholder="11 位手机号" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            label #ls_l2 [440x16] x=0 y=84 "短信验证码" fontSize=11 color=$muted fontFamily="Arial"
+            input #lp_code [256x48] x=0 y=104 value="" placeholder="6 位数字" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+            button #lp_send [176x48] x=264 y=104 "获取验证码" fill=$card stroke=$line strokeWidth=1 color=$ink fontSize=13 radius=8
+              +onClick {"cases":[{"when":"=length(@lp_phone) < 11","actions":[{"type":"set-text","target":"lp_err","text":"请输入正确的 11 位手机号"}]},{"else":true,"actions":[{"type":"set-variable","variable":"sms_code","value":"123456"},{"type":"set-text","target":"lp_err","text":"验证码已发送（演示固定值 123456）"},{"type":"set-text","target":"lp_send","text":"已发送 5s"},{"type":"wait","ms":1000},{"type":"set-text","target":"lp_send","text":"已发送 4s"},{"type":"wait","ms":1000},{"type":"set-text","target":"lp_send","text":"已发送 3s"},{"type":"wait","ms":1000},{"type":"set-text","target":"lp_send","text":"已发送 2s"},{"type":"wait","ms":1000},{"type":"set-text","target":"lp_send","text":"已发送 1s"},{"type":"wait","ms":1000},{"type":"set-text","target":"lp_send","text":"重新获取"}]}]}
+            label #lp_err [440x20] x=0 y=166 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+            button #lp_submit [440x50] "手机验证码登录" x=0 y=196 fill=$ink color=$bg fontSize=15 radius=8
+              +onClick {"cases":[{"when":"=length(@lp_phone) < 11","actions":[{"type":"set-text","target":"lp_err","text":"请输入正确的 11 位手机号"}]},{"when":"=length(@lp_code) == 0","actions":[{"type":"set-text","target":"lp_err","text":"请输入短信验证码"}]},{"when":"=@lp_code != var.sms_code && @lp_code != '123456'","actions":[{"type":"set-text","target":"lp_err","text":"验证码不正确"}]},{"when":"=@lp_phone != var.reg_phone","actions":[{"type":"set-text","target":"lp_err","text":"该手机号尚未注册"}]},{"else":true,"actions":[{"type":"set-variable","variable":"login_user","value":"=var.reg_email"},{"type":"link","page":"member"}]}]}
+            label #lp_to_reg [440x20] x=0 y=270 "没有账户？免费注册 →" fontSize=12 color=$orange align=center fontFamily="Arial"
+              +onClick [{"type":"link","page":"register"}]
+        :state qr
+          box #lq [440x380] layout=stack
+            box #qr_frame [200x200] x=120 y=0 fill=$card stroke=$line strokeWidth=1 radius=12
+            image #qr_img [176x176] x=132 y=12 src="assets/img/qr.png"
+            label #qr_tip [440x24] x=0 y=214 "使用 Claude App 扫描二维码" fontSize=14 color=$ink align=center fontFamily="Georgia"
+            label #qr_sub [440x20] x=0 y=244 "二维码 120 秒内有效" fontSize=12 color=$muted align=center fontFamily="Arial"
+            button #qr_mock [220x42] "模拟手机扫码" x=110 y=278 fill=$card stroke=$line strokeWidth=1 color=$ink fontSize=13 radius=8
+              +onClick [{"type":"set-panel-state","target":"lg_panel","state":"qr_scanned"}]
+        :state qr_scanned
+          box #lq2 [440x380] layout=stack
+            label #qr_ok [440x60] "✓" x=0 y=36 fontSize=44 color=$orange align=center fontFamily="Georgia"
+            label #qr_ok_t [440x24] x=0 y=112 "已扫码，请在手机上确认登录" fontSize=14 color=$ink align=center fontFamily="Georgia"
+            button #qr_confirm [220x44] "模拟确认登录" x=110 y=156 fill=$ink color=$bg fontSize=14 radius=8
+              +onClick [{"type":"set-variable","variable":"login_user","value":"=var.reg_email"},{"type":"link","page":"member"}]
+            label #qr_back [440x20] x=0 y=218 "重新扫码" fontSize=12 color=$orange align=center fontFamily="Arial"
+              +onClick [{"type":"set-panel-state","target":"lg_panel","state":"qr"}]
+    label #l_note [520x20] x=460 y=800 "演示账号 claude@example.com / 123456 · 手机 13800138000 · 验证码 123456" fontSize=12 color=$muted align=center fontFamily="Arial"
+page #forgot [1440x820] name="找回密码"
+  box #root [1440x820] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    box #card [520x420] x=460 y=200 fill=$card stroke=$line strokeWidth=1 radius=12
+    image #f_mark [30x30] x=500 y=232 src="assets/img/mark.png"
+    label #f_t [440x36] x=500 y=274 "找回密码" fontSize=28 color=$ink fontFamily="Georgia"
+    label #f_s [440x40] x=500 y=314 "输入注册邮箱，我们会向绑定手机发送验证码。" fontSize=13 color=$muted fontFamily="Arial"
+    label #f_l [440x16] x=500 y=366 "注册邮箱" fontSize=11 color=$muted fontFamily="Arial"
+    input #fg_email [440x48] x=500 y=386 value="" placeholder="name@example.com" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #fg_err [440x20] x=500 y=454 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+    button #fg_send [440x50] "发送验证码" x=500 y=482 fill=$ink color=$bg fontSize=15 radius=8
+      +onClick {"cases":[{"when":"=length(@fg_email) < 6","actions":[{"type":"set-text","target":"fg_err","text":"请输入正确的邮箱"}]},{"when":"=@fg_email != var.reg_email","actions":[{"type":"set-text","target":"fg_err","text":"该邮箱尚未注册"}]},{"else":true,"actions":[{"type":"set-variable","variable":"sms_code","value":"123456"},{"type":"set-variable","variable":"reset_email","value":"=@fg_email"},{"type":"set-text","target":"fg_err","text":"验证码已发送（演示固定值 123456）"},{"type":"set-text","target":"fg_send","text":"已发送 5s"},{"type":"wait","ms":1000},{"type":"set-text","target":"fg_send","text":"已发送 4s"},{"type":"wait","ms":1000},{"type":"set-text","target":"fg_send","text":"已发送 3s"},{"type":"wait","ms":1000},{"type":"set-text","target":"fg_send","text":"已发送 2s"},{"type":"wait","ms":1000},{"type":"set-text","target":"fg_send","text":"已发送 1s"},{"type":"wait","ms":1000},{"type":"set-text","target":"fg_send","text":"下一步：重置密码"},{"type":"link","page":"reset"}]}]}
+    label #f_back [520x20] x=460 y=552 "返回登录" fontSize=12 color=$orange align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"login"}]
+page #reset [1440x880] name="重置密码"
+  box #root [1440x880] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    box #card [520x480] x=460 y=200 fill=$card stroke=$line strokeWidth=1 radius=12
+    image #rs_mark [30x30] x=500 y=232 src="assets/img/mark.png"
+    label #rs_t [440x36] x=500 y=274 "设置新密码" fontSize=28 color=$ink fontFamily="Georgia"
+    label #rs_l1 [440x16] x=500 y=338 "短信验证码" fontSize=11 color=$muted fontFamily="Arial"
+    input #rs_code [440x48] x=500 y=358 value="" placeholder="6 位数字验证码" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #rs_l2 [440x16] x=500 y=422 "新密码" fontSize=11 color=$muted fontFamily="Arial"
+    input #rs_pwd [440x48] x=500 y=442 value="" placeholder="至少 6 位字符" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #rs_l3 [440x16] x=500 y=506 "确认新密码" fontSize=11 color=$muted fontFamily="Arial"
+    input #rs_pwd2 [440x48] x=500 y=526 value="" placeholder="再次输入新密码" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #rs_err [440x20] x=500 y=590 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+    button #rs_submit [440x50] "保存新密码" x=500 y=618 fill=$ink color=$bg fontSize=15 radius=8
+      +onClick {"cases":[{"when":"=@rs_code != var.sms_code","actions":[{"type":"set-text","target":"rs_err","text":"验证码不正确"}]},{"when":"=length(@rs_pwd) < 6","actions":[{"type":"set-text","target":"rs_err","text":"新密码至少 6 位字符"}]},{"when":"=@rs_pwd != @rs_pwd2","actions":[{"type":"set-text","target":"rs_err","text":"两次输入的密码不一致"}]},{"else":true,"actions":[{"type":"set-variable","variable":"reg_pwd","value":"=@rs_pwd"},{"type":"link","page":"login"}]}]}
+page #member [1440x900] name="账户中心"
+  +onLoad {"cases":[{"when":"=length(var.login_user) == 0","actions":[{"type":"set-text","target":"mb_t","text":"欢迎回来"}]},{"else":true,"actions":[{"type":"set-text","target":"mb_t","text":"='欢迎回来，' + var.login_user"}]}]}
+  box #root [1440x900] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    label #mb_t [720x50] x=156 y=210 "欢迎回来" fontSize=40 color=$ink fontFamily="Georgia"
+    label #mb_s [720x24] x=156 y=272 "你的账户信息已安全保存，可以随时修改登录方式。" fontSize=15 color=$muted fontFamily="Arial"
+    box #mb0 [352x150] x=156 y=340 fill=$soft radius=19 layout=stack
+      label #mb0_l [304x18] x=24 y=24 "邮箱" fontSize=12 color=$muted fontFamily="Arial"
+      label #mb0_v [304x34] x=24 y=56 "=var.reg_email" fontSize=20 color=$ink fontFamily="Georgia"
+    box #mb1 [352x150] x=532 y=340 fill=$soft radius=19 layout=stack
+      label #mb1_l [304x18] x=24 y=24 "手机号" fontSize=12 color=$muted fontFamily="Arial"
+      label #mb1_v [304x34] x=24 y=56 "=var.reg_phone" fontSize=20 color=$ink fontFamily="Georgia"
+    box #mb2 [352x150] x=908 y=340 fill=$soft radius=19 layout=stack
+      label #mb2_l [304x18] x=24 y=24 "登录方式" fontSize=12 color=$muted fontFamily="Arial"
+      label #mb2_v [304x34] x=24 y=56 "3 种" fontSize=20 color=$ink fontFamily="Georgia"
+    button #mb_account [200x50] "重新设置登录信息" x=156 y=540 fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"account"}]
+    button #mb_logout [160x50] "退出登录" x=376 y=540 variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"set-variable","variable":"login_user","value":""},{"type":"link","page":"login"}]
+    box #foot_line [1128x1] x=156 y=680 fill=$line
+    label #foot [1128x20] x=156 y=708 "Claude 账户中心 · 人机交互界面设计实验四 · 界面风格参考 claude.com" fontSize=12 color=$muted align=center fontFamily="Arial"
+page #account [1440x980] name="账户设置"
+  box #root [1440x980] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$muted align=center fontFamily="Arial"
+      +onClick [{"type":"link","page":"home"}]
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    box #card [560x600] x=440 y=190 fill=$card stroke=$line strokeWidth=1 radius=12
+    label #ac_t [480x36] x=480 y=230 "重新设置登录信息" fontSize=28 color=$ink fontFamily="Georgia"
+    label #ac_s [480x22] x=480 y=272 "修改后请使用新信息登录。" fontSize=13 color=$muted fontFamily="Arial"
+    label #ac_l1 [480x16] x=480 y=322 "登录邮箱" fontSize=11 color=$muted fontFamily="Arial"
+    input #ac_email [480x48] x=480 y=342 value="" placeholder="name@example.com" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #ac_l2 [480x16] x=480 y=406 "手机号" fontSize=11 color=$muted fontFamily="Arial"
+    input #ac_phone [480x48] x=480 y=426 value="" placeholder="11 位手机号" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #ac_l3 [480x16] x=480 y=490 "新密码" fontSize=11 color=$muted fontFamily="Arial"
+    input #ac_pwd [480x48] x=480 y=510 value="" placeholder="至少 6 位字符" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #ac_l4 [480x16] x=480 y=574 "确认新密码" fontSize=11 color=$muted fontFamily="Arial"
+    input #ac_pwd2 [480x48] x=480 y=594 value="" placeholder="再次输入新密码" fill=$bg stroke=$line strokeWidth=1 radius=8 fontSize=14 color=$ink
+    label #ac_err [480x20] x=480 y=658 "" fontSize=12 color=#B23A3A fontFamily="Arial"
+    button #ac_save [480x50] "保存修改" x=480 y=686 fill=$ink color=$bg fontSize=15 radius=8
+      +onClick {"cases":[{"when":"=length(@ac_email) < 6","actions":[{"type":"set-text","target":"ac_err","text":"邮箱格式不正确"}]},{"when":"=length(@ac_phone) < 11","actions":[{"type":"set-text","target":"ac_err","text":"请输入 11 位手机号"}]},{"when":"=length(@ac_pwd) < 6","actions":[{"type":"set-text","target":"ac_err","text":"新密码至少 6 位字符"}]},{"when":"=@ac_pwd != @ac_pwd2","actions":[{"type":"set-text","target":"ac_err","text":"两次输入的密码不一致"}]},{"else":true,"actions":[{"type":"set-variable","variable":"reg_email","value":"=@ac_email"},{"type":"set-variable","variable":"reg_phone","value":"=@ac_phone"},{"type":"set-variable","variable":"reg_pwd","value":"=@ac_pwd"},{"type":"set-text","target":"ac_err","text":"登录信息已更新"}]}]}
+    button #ac_back [480x44] "返回账户中心" x=480 y=748 variant=ghost fontSize=13 color=$ink radius=8
+      +onClick [{"type":"link","page":"member"}]
+page #flow [1440x980] name="流程图"
+  box #root [1440x980] layout=stack fill=$bg
+    image #brand_mark [28x28] x=156 y=50 src="assets/img/mark.png"
+    label #brand [110x32] x=192 y=46 "Claude" fontSize=24 color=$ink fontFamily="Georgia"
+    label #nav_0 [90x24] x=560 y=50 "产品" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_1 [90x24] x=656 y=50 "解决方案" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_2 [90x24] x=752 y=50 "定价" fontSize=14 color=$ink align=center fontFamily="Arial"
+    label #nav_3 [90x24] x=848 y=50 "文档" fontSize=14 color=$ink align=center fontFamily="Arial"
+    button #nav_login [88x40] x=1084 y=42 "登录" variant=ghost fontSize=14 color=$ink radius=8
+      +onClick [{"type":"link","page":"login"}]
+    button #nav_signup [116x40] x=1184 y=42 "免费注册" fill=$ink color=$bg fontSize=14 radius=8
+      +onClick [{"type":"link","page":"register"}]
+    label #fl_t [1128x44] x=156 y=150 "注册与登录流程图" fontSize=34 color=$ink align=center fontFamily="Georgia"
+    label #fl_s [1128x22] x=156 y=198 "邮箱注册 · 图形验证码 · 手机倒计时 · 三种登录 · 找回与重置 · 账户信息修改" fontSize=13 color=$muted align=center fontFamily="Arial"
+    box #n1 [400x46] x=520 y=250 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n1_t [380x36] x=10 y=5 "进入首页 → 点击免费注册 / 登录" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    label #a1 [20x26] x=710 y=296 "↓" fontSize=18 color=$muted align=center
+    box #n2 [480x46] x=480 y=326 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n2_t [460x36] x=10 y=5 "填写邮箱、密码、确认密码（明文 / 密文切换）" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    label #a2 [20x26] x=710 y=372 "↓" fontSize=18 color=$muted align=center
+    box #n3 [360x46] x=540 y=402 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n3_t [340x36] x=10 y=5 "输入图形验证码（可刷新）" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    label #a3 [20x26] x=710 y=448 "↓" fontSize=18 color=$muted align=center
+    box #n4 [480x46] x=480 y=478 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n4_t [460x36] x=10 y=5 "输入手机号 → 获取短信验证码（倒计时）" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    label #a4 [20x26] x=710 y=524 "↓" fontSize=18 color=$muted align=center
+    box #n5 [420x46] x=510 y=554 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n5_t [400x36] x=10 y=5 "按钮由禁用变为可用 → 提交注册" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    label #a5 [20x26] x=710 y=600 "↓" fontSize=18 color=$muted align=center
+    box #n6 [220x46] x=610 y=630 fill=$ink stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #n6_t [200x36] x=10 y=5 "进入登录页" fontSize=13 color=$bg align=center fontFamily="Georgia"
+    box #s1 [240x46] x=1030 y=300 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #s1_t [220x36] x=10 y=5 "账号密码登录" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #s2 [240x46] x=1030 y=380 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #s2_t [220x36] x=10 y=5 "手机验证码登录" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #s3 [240x46] x=1030 y=460 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #s3_t [220x36] x=10 y=5 "扫码登录（模拟扫码 / 确认）" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #s4 [300x46] x=1000 y=560 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #s4_t [280x36] x=10 y=5 "忘记密码 → 验证码 → 重置密码" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #s5 [300x46] x=1000 y=640 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #s5_t [280x36] x=10 y=5 "登录后 → 重新设置登录信息" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #t1 [320x46] x=90 y=352 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #t1_t [300x36] x=10 y=5 "注册校验失败：就地错误提示" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #t2 [320x46] x=90 y=432 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #t2_t [300x36] x=10 y=5 "倒计时 5 秒后允许重新发送" fontSize=13 color=$ink align=center fontFamily="Georgia"
+    box #t3 [320x46] x=90 y=512 fill=$card stroke=$line strokeWidth=1 radius=8 layout=stack
+      label #t3_t [300x36] x=10 y=5 "图形验证码错误可换一张" fontSize=13 color=$ink align=center fontFamily="Georgia"

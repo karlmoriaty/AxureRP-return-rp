@@ -1,0 +1,445 @@
+rp/1 target=9 name="What’s Trending in Type" domain=web theme=enterprise-light
+var $reg_user type=text value=admin
+var $reg_pwd type=number value=123456
+var $reg_email type=text value=admin@typewolf.com
+var $login_user type=text value=""
+var $sms_code type=number value=123456
+var $reset_email type=text value=""
+page #What_s_Trending_in_Type [1504x11068] name="What’s Trending in Type"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #home-bg-frame-grp-root-9dfda6217f84 [1440x2667] "home-bg-frame-grp-root-9dfda6217f84"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_1 [113x32] "LOOKBOOKS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    image #c1_img [492x295] src=icon-search.png
+    label #c1_title [320x32] "Daylight"
+    label #c1_date [170x32] "DEC 14, 2025"
+    label #txt-c1_fv-0e1a3cae6a76-s1 [102x32] "FONTS —"
+    label #txt-c1_fv-0e1a3cae6a76-s2 [185x32] "Grenette, Styrene"
+    button #c1_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c2_img [492x295] src=icon-search.png
+    label #c2_title [320x32] "Heart & Soil"
+    label #c2_date [170x32] "DEC 13, 2025"
+    label #txt-c2_fv-eb4b46465ad9-s1 [102x32] "FONTS —"
+    label #txt-c2_fv-eb4b46465ad9-s2 [329x32] "Cardinal, Sweet Sans, Baskerville"
+    button #c2_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c3_img [492x295] src=icon-search.png
+    label #c3_title [320x32] "Dirty Vine"
+    label #c3_date [170x32] "DEC 12, 2025"
+    label #txt-c3_fv-3ca670bb2738-s1 [102x32] "FONTS —"
+    label #txt-c3_fv-3ca670bb2738-s2 [158x32] "Swear, DM Mono"
+    button #c3_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c4_img [492x295] src=icon-search.png
+    label #c4_title [320x32] "Flawless Typography Checklist"
+    label #c4_fv [516x36] "Get flawless typography on every design project."
+    button #c4_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c5_img [492x295] src=icon-search.png
+    label #c5_title [320x32] "Muse"
+    label #c5_date [170x32] "DEC 11, 2025"
+    label #txt-c5_fv-3c3031d11c34-s1 [102x32] "FONTS —"
+    label #txt-c5_fv-3c3031d11c34-s2 [203x32] "DaVinci, Solina 3a7"
+    button #c5_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c6_img [492x295] src=icon-search.png
+    label #c6_title [320x32] "Board"
+    label #c6_date [170x32] "DEC 10, 2025"
+    label #txt-c6_fv-3d1a99ba3071-s1 [102x32] "FONTS —"
+    label #txt-c6_fv-3d1a99ba3071-s2 [248x32] "Kabal, Neue Haas Grotesk"
+    button #c6_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c7_img [492x295] src=icon-search.png
+    label #c7_title [320x32] "Every"
+    label #c7_date [170x32] "DEC 9, 2025"
+    label #txt-c7_fv-ff07a50fc0f6-s1 [102x32] "FONTS —"
+    label #txt-c7_fv-ff07a50fc0f6-s2 [194x32] "Signifier, Switzer"
+    button #c7_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c8_img [492x295] src=icon-search.png
+    label #c8_title [320x32] "Tilt Studio"
+    label #c8_date [170x32] "SEP 28, 2025"
+    label #txt-c8_fv-2343941d8d81-s1 [102x32] "FONTS —"
+    label #txt-c8_fv-2343941d8d81-s2 [194x32] "Antonia Flava, Dia"
+    button #c8_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    image #c9_img [492x295] src=icon-search.png
+    label #c9_title [320x32] "Elena Scott"
+    label #c9_date [170x32] "SEP 27, 2025"
+    label #txt-c9_fv-d61dea4d2bde-s1 [102x32] "FONTS —"
+    label #txt-c9_fv-d61dea4d2bde-s2 [284x32] "Editorial Old, Neue Montreal"
+    button #c9_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #c10_k [400x32] "FREE GUIDE"
+    label #c10_big [420x88] "The Definitive Guide to Free Fonts"
+    label #c10_sm [420x32] "30 pages · 120 typefaces · PDF"
+    label #c10_cta [180x32] "Download →"
+    label #c10_title [338x32] "The Definitive Guide to Free Fonts"
+    label #c10_date [170x32] "FREE"
+    label #txt-c10_fv-4c36d6c4c93f-s1 [102x32] "FONTS —"
+    label #txt-c10_fv-4c36d6c4c93f-s2 [383x32] "A 30-page guide to the best free fonts."
+    button #c10_hit [516x319] " "
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Font_Lists [1504x4472] name="Font Lists"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #font-lists-bg-frame-grp-root-bb01c3d78e05 [1440x1560] "font-lists-bg-frame-grp-root-bb01c3d78e05"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+    label #nav_1 [113x32] "LOOKBOOKS"
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #fl_title [1128x40] "Font Lists"
+    label #fl_sub [1128x32] "The best fonts in every category, hand-picked and ranked."
+    label #f0_n [312x32] "Grenette"
+    label #f0_c [312x32] "SERIF · DISPLAY"
+    label #f0_s [312x52] "Aa Bb Cc 0123"
+    label #f0_u [312x32] "Used on 12 sites →"
+    label #f1_n [312x32] "Styrene"
+    label #f1_c [312x32] "SANS · GROTESQUE"
+    label #f1_s [312x52] "Aa Bb Cc 0123"
+    label #f1_u [312x32] "Used on 12 sites →"
+    label #f2_n [312x32] "Cardinal"
+    label #f2_c [312x32] "SERIF · EDITORIAL"
+    label #f2_s [312x52] "Aa Bb Cc 0123"
+    label #f2_u [312x32] "Used on 12 sites →"
+    label #f3_n [312x32] "Sweet Sans"
+    label #f3_c [312x32] "SANS · GEOMETRIC"
+    label #f3_s [312x52] "Aa Bb Cc 0123"
+    label #f3_u [312x32] "Used on 12 sites →"
+    label #f4_n [312x32] "Baskerville"
+    label #f4_c [312x32] "SERIF · TRANSITIONAL"
+    label #f4_s [312x52] "Aa Bb Cc 0123"
+    label #f4_u [312x32] "Used on 12 sites →"
+    label #f5_n [312x32] "Swear"
+    label #f5_c [312x32] "DISPLAY · BLACKLETTER"
+    label #f5_s [312x52] "Aa Bb Cc 0123"
+    label #f5_u [312x32] "Used on 12 sites →"
+    label #f6_n [312x32] "DM Mono"
+    label #f6_c [312x32] "MONO · CODE"
+    label #f6_s [312x52] "Aa Bb Cc 0123"
+    label #f6_u [312x32] "Used on 12 sites →"
+    label #f7_n [312x32] "DaVinci"
+    label #f7_c [312x32] "SERIF · OLD STYLE"
+    label #f7_s [312x52] "Aa Bb Cc 0123"
+    label #f7_u [312x32] "Used on 12 sites →"
+    label #f8_n [312x32] "Solina"
+    label #f8_c [312x32] "DISPLAY · RETRO"
+    label #f8_s [312x52] "Aa Bb Cc 0123"
+    label #f8_u [312x32] "Used on 12 sites →"
+    label #f9_n [312x32] "Kabal"
+    label #f9_c [312x32] "SANS · CONDENSED"
+    label #f9_s [312x52] "Aa Bb Cc 0123"
+    label #f9_u [312x32] "Used on 12 sites →"
+    label #f10_n [312x32] "Neue Haas Grotesk"
+    label #f10_c [312x32] "SANS · NEO-GROTESQUE"
+    label #f10_s [312x52] "Aa Bb Cc 0123"
+    label #f10_u [312x32] "Used on 12 sites →"
+    label #f11_n [312x32] "Editorial Old"
+    label #f11_c [312x32] "SERIF · DIDONE"
+    label #f11_s [312x52] "Aa Bb Cc 0123"
+    label #f11_u [312x32] "Used on 12 sites →"
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Lookbooks [1504x1992] name=Lookbooks
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #lookbooks-bg-frame-grp-root-0b4f3d3cc24b [1440x960] "lookbooks-bg-frame-grp-root-0b4f3d3cc24b"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+    label #nav_1 [113x32] "LOOKBOOKS"
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #sh_t [1128x44] "Lookbooks"
+    label #sh_s [1128x32] "Curated typography pairings from the sites we feature."
+    label #blk0_t [1064x32] "Editorial Warmth"
+    label #blk0_d [1064x44] "Grenette + Styrene — 高对比衬线标题配几何无衬线正文"
+    label #blk1_t [1064x32] "Quiet Luxury"
+    label #blk1_d [1064x44] "Cardinal + Sweet Sans — 优雅招牌体与克制的正文比例"
+    label #blk2_t [1064x32] "Brutalist Grid"
+    label #blk2_d [1064x44] "Kabal + Neue Haas Grotesk — 强硬压缩标题与中性正文"
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Checklist [1504x1992] name=Checklist
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #checklist-bg-frame-grp-root-c9333d6efe2b [1440x960] "checklist-bg-frame-grp-root-c9333d6efe2b"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_1 [113x32] "LOOKBOOKS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_2 [113x32] "CHECKLIST"
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #sh_t [1128x44] "The Flawless Typography Checklist"
+    label #sh_s [1128x32] "A systematic approach to typography on every design project."
+    label #blk0_t [1064x32] "Line Length"
+    label #blk0_d [1064x44] "把每行控制在 45—75 个字符之间，过长的行会让眼睛丢失换行位置。"
+    label #blk1_t [1064x32] "Line Height"
+    label #blk1_d [1064x44] "正文行高设为字号的 1.4—1.6 倍，展示型大标题可收紧到 1.05。"
+    label #blk2_t [1064x32] "Type Scale"
+    label #blk2_d [1064x44] "用固定比例（1.25 / 1.333）生成字号阶梯，避免随意取值。"
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Free_Fonts [1504x1992] name="Free Fonts"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #free-fonts-bg-frame-grp-root-57045fedecbb [1440x960] "free-fonts-bg-frame-grp-root-57045fedecbb"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_1 [113x32] "LOOKBOOKS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #sh_t [1128x44] "Free Fonts"
+    label #sh_s [1128x32] "High-quality typefaces you can use for free."
+    label #blk0_t [1064x32] "Inter"
+    label #blk0_d [1064x44] "Variable sans-serif，适合界面正文与数据表格。"
+    label #blk1_t [1064x32] "DM Mono"
+    label #blk1_d [1064x44] "等宽字体，适合代码块与标签。"
+    label #blk2_t [1064x32] "Fraunces"
+    label #blk2_d [1064x44] "可变衬线字体，适合强调性标题。"
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Learning_Resources [1504x1992] name="Learning Resources"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #guides-bg-frame-grp-root-9674aa052ee8 [1440x960] "guides-bg-frame-grp-root-9674aa052ee8"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_1 [113x32] "LOOKBOOKS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #sh_t [1128x44] "Learning Resources"
+    label #sh_s [1128x32] "Guides, articles, and classes on typography."
+    label #blk0_t [1064x32] "Typewolf 字体搭配指南"
+    label #blk0_d [1064x44] "从 1200 个真实站点中总结出的组合规律。"
+    label #blk1_t [1064x32] "Visual Hierarchy"
+    label #blk1_d [1064x44] "用字重、字号与颜色建立信息优先级。"
+    label #blk2_t [1064x32] "Web Font Loading"
+    label #blk2_d [1064x44] "字体子集化与 FOIT / FOUT 控制。"
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #Log_In [1504x2262] name="Log In"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #login-bg-frame-grp-root-9a70881dec9a [1440x900] "login-bg-frame-grp-root-9a70881dec9a"
+    label #login_bg [1440x900] "login_bg"
+    image #ac_logo [163x48] src=icon-search.png
+    label #ac_title [440x34] "Log In"
+    label #ac_sub [440x32] "Welcome back to Typewolf."
+    button #back_home [120x32] "← Back"
+      +on.click [{"type":"link","page":"What_s_Trending_in_Type"}]
+    button #tab_pwd [141x36] "账号密码"
+    button #tab_qr [141x36] "扫码登录"
+    button #tab_sms [141x36] "手机验证码"
+    label #tab_rule [440x32] "tab_rule"
+    label #login_note [440x32] "演示账号 admin / 123456；也可先注册新账号"
+page #Sign_Up [1504x2932] name="Sign Up"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #register-bg-frame-grp-root-f2550886b4b0 [1440x1060] "register-bg-frame-grp-root-f2550886b4b0"
+    label #reg_bg [1440x1060] "reg_bg"
+    image #ac_logo [163x48] src=icon-search.png
+    label #ac_title [440x34] "Create Account"
+    label #ac_sub [500x32] "Join Typewolf to save your favorite sites and fonts."
+    button #back_home [120x32] "← Back"
+      +on.click [{"type":"link","page":"What_s_Trending_in_Type"}]
+    label #fldrg_user_l [440x32] "账号"
+    label #fldrg_email_l [440x32] "邮箱"
+    label #fldrg_pwd_l [440x32] "密码"
+    label #fldrg_pwd2_l [440x32] "确认密码"
+    label #check-rg_agree-c556f88fd03b [440x32] "我已阅读并同意《服务条款》与《隐私政策》"
+    label #rg_err [440x32] " "
+    button #rg_submit [440x50] "注 册"
+    label #rg_tologin [440x32] "已有账号？返回登录 →"
+      +on.click [{"type":"link","page":"Log_In"}]
+    input #rg_user [440x48] value=""
+    input #rg_email [440x48] value=""
+    input #rg_pwd [440x48] value=""
+    input #rg_pwd2 [440x48] value=""
+page #Forgot_Password [1504x2092] name="Forgot Password"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #forgot-bg-frame-grp-root-f1abde56d065 [1440x800] "forgot-bg-frame-grp-root-f1abde56d065"
+    label #fg_bg [1440x800] "fg_bg"
+    image #ac_logo [163x48] src=icon-search.png
+    label #ac_title [440x34] "Reset your password"
+    label #ac_sub [440x32] "输入注册邮箱，我们会发送重置链接。"
+    button #back_login [120x32] "← Back"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #fldfg_email_l [440x32] "注册邮箱"
+    button #fg_send [440x50] "发送重置链接"
+    label #fg_err [440x32] " "
+    label #fg_tip [440x40] "没收到邮件？请检查垃圾箱，或 60 秒后重新发送。"
+    input #fg_email [440x48] value=""
+page #Set_New_Password [1504x2260] name="Set New Password"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #reset-bg-frame-grp-root-60e35cdb5e92 [1440x860] "reset-bg-frame-grp-root-60e35cdb5e92"
+    label #rs_bg [1440x860] "rs_bg"
+    image #ac_logo [163x48] src=icon-search.png
+    label #ac_title [440x34] "Set a new password"
+    label #ac_sub [440x32] "为你的账号设置一个新密码。"
+    button #back_login [120x32] "← Back"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #fldrs_pwd_l [440x32] "新密码"
+    label #fldrs_pwd2_l [440x32] "确认新密码"
+    label #rs_err [440x32] " "
+    button #rs_submit [440x50] "确认修改"
+    input #rs_pwd [440x48] value=""
+    input #rs_pwd2 [440x48] value=""
+page #My_Typewolf [1504x2264] name="My Typewolf"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #member-bg-frame-grp-root-a5b3dba8b7e9 [1440x1000] "member-bg-frame-grp-root-a5b3dba8b7e9"
+    image #logo [245x72] src=icon-search.png
+    label #tagline [1128x32] "What's Trending in Type"
+    label #nav_rule [1128x32] "nav_rule"
+    label #nav_0 [122x32] "FONT LISTS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_1 [113x32] "LOOKBOOKS"
+      +on.click [{"type":"link","page":"Font_Lists"}]
+    label #nav_2 [113x32] "CHECKLIST"
+      +on.click [{"type":"link","page":"Checklist"}]
+    label #nav_3 [122x32] "FREE FONTS"
+      +on.click [{"type":"link","page":"Free_Fonts"}]
+    label #nav_4 [194x32] "LEARNING RESOURCES"
+      +on.click [{"type":"link","page":"Learning_Resources"}]
+    label #acct_login [110x32] "LOG IN"
+      +on.click [{"type":"link","page":"Log_In"}]
+    label #acct_sep [48x32] "·"
+    label #acct_signup [110x32] "SIGN UP"
+      +on.click [{"type":"link","page":"Sign_Up"}]
+    label #mb_t [1128x44] "Welcome back,"
+    label #mb_s [1128x32] "你已成功登录，可以管理收藏与订阅。"
+    label #mb0_l [288x32] "SAVED SITES"
+    label #mb0_v [288x44] "12"
+    label #mb0_d [288x32] "你收藏的 Site of the Day"
+    label #mb1_l [288x32] "SAVED FONTS"
+    label #mb1_v [288x44] "27"
+    label #mb1_d [288x32] "已加入字体清单的字体"
+    label #mb2_l [288x32] "LOOKBOOKS"
+    label #mb2_v [288x44] "3"
+    label #mb2_d [288x32] "你创建的组合"
+    button #mb_home [200x48] "回到首页"
+      +on.click [{"type":"link","page":"What_s_Trending_in_Type"}]
+    button #mb_logout [200x48] "退出登录"
+      +on.click [{"type":"set-variable","variable":"login_user","value":""},{"type":"link","page":"Log_In"}]
+    label #foot_rule [1128x32] "foot_rule"
+    label #foot_copy [1128x32] "© 2025 Typewolf — 非官方界面复刻原型，仅用于人机交互课程实验"
+    label #foot_links [1128x32] "About · Contact · Privacy · Terms · RSS"
+page #w_12 [1504x4018] name="登录流程说明图"
+  box #root [fillxhug] layout=column padding=16 gap=8
+    label #flow-bg-frame-grp-root-1c9e26fcecd6 [1440x1040] "flow-bg-frame-grp-root-1c9e26fcecd6"
+    label #flw_bg [1440x1040] "flw_bg"
+    label #flw_title [1128x32] "SITE OF THE DAY · 登录与注册流程"
+    label #flw_h [1128x52] "登录 / 注册流程图"
+    label #flw_s [1128x32] "本图对应 Axure 原型中的 8 个页面与 20 余处交互跳转"
+    label #n_start_t [276x48] "进入网站首页"
+    label #a1 [48x34] "↓"
+    label #n_entry_t [276x48] "点击右上角 LOG IN / SIGN UP"
+    label #a2 [48x34] "↓"
+    label #n_split_t [276x48] "选择登录方式"
+    label #a3 [48x34] "↓"
+    label #n_pwd_t [196x48] "① 账号密码登录"
+    label #n_qr_t [196x48] "② 扫码登录"
+    label #n_sms_t [196x48] "③ 手机验证码登录"
+    label #a4 [48x34] "↓"
+    label #n_val_t [356x48] "输入校验与错误提示"
+    label #a5 [48x34] "↓"
+    label #n_ok_t [356x48] "校验通过 → 写入全局变量"
+    label #a6 [48x34] "↓"
+    label #n_member_t [316x48] "进入会员中心（My Typewolf）"
+    label #m_reg_t [236x42] "注册新账号"
+    label #b1 [48x32] "↓"
+    label #m_reg2_t [332x42] "账号 / 邮箱 / 密码 / 确认 / 勾选条款"
+    label #b2 [48x32] "↓"
+    label #m_reg3_t [333x42] "校验通过 → 写入 reg_user / reg_pwd"
+    label #b3 [48x32] "↓"
+    label #m_reg4_t [196x42] "跳转登录页"
+    label #k1_t [116x42] "忘记密码"
+    label #c1 [48x32] "↓"
+    label #k2_t [128x42] "输入注册邮箱"
+    label #c2 [48x32] "↓"
+    label #k3_t [128x42] "发送重置链接"
+    label #c3 [48x32] "↓"
+    label #k4_t [116x42] "设置新密码"
+    label #c4 [48x32] "↓"
+    label #k5_t [116x42] "返回登录页"
+    label #lg1 [59x32] "lg1"
+    label #lg1_t [180x32] "已登录 / 终点状态"
+    label #lg2 [59x32] "lg2"
+    label #lg2_t [220x32] "页面或操作节点"
+    label #lg3 [233x32] "↓ 表示页面跳转或交互触发"
+    label #lg4 [391x32] "全局变量：reg_user / reg_pwd / login_user"

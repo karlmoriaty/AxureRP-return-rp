@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>return_rp · 浏览器在线工作台</title>
+<meta name="description" content="return_rp 浏览器在线工作台：拖入 .rp 即可在本地解析页面、元件与交互，数据不上传；并可直接打开 Claude 与 Typewolf 两个真实案例的原生 Axure 原型。">
+<style>
+  :root {
+    --paper: #f7f5ee;
+    --paper2: #efecdf;
+    --card: #fcfbf5;
+    --ink: #1c241d;
+    --ink2: rgba(28, 36, 29, .68);
+    --line: rgba(28, 36, 29, .14);
+    --green: #3e6b32;
+    --green2: #7cb35e;
+    --moss: #e7eedb;
+    --mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', Menlo, monospace;
+    --sans: 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+    --serif: 'Noto Serif SC', 'SimSun', Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  header.top { border-bottom: 1px solid var(--line); background: rgba(247, 245, 238, .92); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: -.01em; color: var(--ink); }
+  .brand small { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; color: var(--ink2); margin-left: 10px; text-transform: uppercase; }
+  nav.top a { font-size: 14px; margin-left: 22px; color: var(--ink2); }
+  nav.top a:hover { color: var(--green); }
+  .hero { padding: 68px 0 30px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; color: var(--green); text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-size: clamp(34px, 5vw, 58px); line-height: 1.18; letter-spacing: -.01em; margin: 14px 0 16px; font-weight: 700; }
+  .lead { font-size: 17px; color: var(--ink2); max-width: 720px; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .badge { font-size: 13px; border: 1px solid var(--line); padding: 5px 12px; border-radius: 2px; color: var(--ink2); background: var(--card); }
+  .badge.on { border-color: var(--green); color: var(--green); background: var(--moss); }
+  section { padding: 30px 0 20px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+  .sec-head h2 { font-family: var(--serif); font-size: 28px; font-weight: 700; }
+  .sec-head .num { font-family: var(--mono); font-size: 12px; color: var(--green); letter-spacing: .18em; margin-right: 10px; }
+  .sec-head p { font-size: 14px; color: var(--ink2); }
+  .panel { background: var(--card); border: 1px solid var(--line); }
+  .drop { border: 1.5px dashed rgba(62, 107, 50, .5); background: linear-gradient(180deg, #fcfbf5, #f6f4ea); padding: 34px 28px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.over { border-color: var(--green); background: var(--moss); }
+  .drop h3 { font-family: var(--serif); font-size: 23px; margin-bottom: 6px; font-weight: 700; }
+  .drop p { font-size: 14px; color: var(--ink2); }
+  .drop .cmd { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 13px; background: var(--ink); color: #f7f5ee; padding: 7px 14px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .btn { font-family: var(--sans); font-size: 14px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 9px 16px; cursor: pointer; transition: all .12s; }
+  .btn:hover { border-color: var(--green); color: var(--green); }
+  .btn.primary { background: var(--green); border-color: var(--green); color: #f7f5ee; }
+  .btn.primary:hover { background: #335a29; color: #fff; }
+  .btn.small { padding: 6px 11px; font-size: 13px; }
+  #status { margin-top: 14px; font-size: 14px; color: var(--ink2); min-height: 22px; }
+  #status.err { color: #a33a2a; }
+  .result { display: none; margin-top: 22px; }
+  .result.on { display: block; }
+  .filebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fbfaf3; }
+  .filebar .fname { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+  .filebar .fmeta { font-size: 13px; color: var(--ink2); }
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--line); }
+  .stat { padding: 16px 18px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  .stat .v.ok { color: var(--green); }
+  .stat .k { font-size: 12px; color: var(--ink2); margin-top: 4px; letter-spacing: .06em; }
+  .cols { display: grid; grid-template-columns: 280px 1fr; min-height: 520px; }
+  .pages { border-right: 1px solid var(--line); padding: 14px 0; background: #fbfaf3; max-height: 660px; overflow: auto; }
+  .pages .ph { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--ink2); padding: 4px 18px 10px; text-transform: uppercase; }
+  .page-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 0; background: none; font-family: var(--sans); font-size: 14px; padding: 9px 18px; cursor: pointer; color: var(--ink); border-left: 3px solid transparent; }
+  .page-item:hover { background: var(--moss); }
+  .page-item.on { background: var(--moss); border-left-color: var(--green); color: var(--green); font-weight: 600; }
+  .page-item .cnt { font-family: var(--mono); font-size: 12px; color: var(--ink2); }
+  .detail { padding: 20px 22px; min-width: 0; }
+  .dhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .dhead h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .dhead .meta { font-family: var(--mono); font-size: 12px; color: var(--ink2); }
+  .tools { display: flex; gap: 10px; margin-bottom: 12px; }
+  .tools input { flex: 1; font-family: var(--sans); font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); outline: none; }
+  .tools input:focus { border-color: var(--green); }
+  .tablewrap { overflow: auto; max-height: 520px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { position: sticky; top: 0; background: #f1eee2; text-align: left; font-weight: 600; color: var(--ink2); padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 12px; letter-spacing: .04em; }
+  td { padding: 8px 12px; border-bottom: 1px solid rgba(28, 36, 29, .08); vertical-align: top; }
+  tr.wrow { cursor: pointer; }
+  tr.wrow:hover { background: #f7f5ea; }
+  td.type { font-family: var(--mono); font-size: 12px; color: var(--green); white-space: nowrap; }
+  td.name { font-family: var(--mono); font-size: 12px; color: var(--ink2); word-break: break-all; }
+  td.txt { max-width: 360px; }
+  td.pos { font-family: var(--mono); font-size: 12px; color: var(--ink2); white-space: nowrap; }
+  .ix { display: inline-block; font-family: var(--mono); font-size: 11px; background: var(--moss); color: var(--green); padding: 1px 7px; border-radius: 2px; white-space: nowrap; }
+  .ixlist { font-size: 13px; color: var(--ink2); padding: 10px 14px; background: #f4f2e7; }
+  .ixlist li { margin-left: 18px; margin-bottom: 3px; }
+  .empty { padding: 26px; color: var(--ink2); font-size: 14px; }
+  .probs { margin-top: 12px; font-size: 13px; color: var(--ink2); }
+  .probs b { color: var(--green); }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .case { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .case .chead { padding: 20px 22px 12px; }
+  .case h3 { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .case .meta { font-family: var(--mono); font-size: 12px; color: var(--green); margin-top: 4px; letter-spacing: .04em; }
+  .case .cimg { aspect-ratio: 16 / 10; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #eeeade; }
+  .case .cimg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+  .case .cbody { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .case p { font-size: 14px; color: var(--ink2); }
+  .case .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .note { font-size: 13px; color: var(--ink2); margin-top: 14px; }
+  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .box { background: var(--card); border: 1px solid var(--line); padding: 20px 22px; }
+  .box h3 { font-family: var(--serif); font-size: 19px; margin-bottom: 8px; }
+  .box p { font-size: 14px; color: var(--ink2); margin-bottom: 10px; }
+  pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.7; background: var(--ink); color: #e9efe3; padding: 14px 16px; overflow: auto; }
+  pre .g { color: #9ccf7e; }
+  footer.site { border-top: 1px solid var(--line); margin-top: 50px; padding: 26px 0 46px; font-size: 13px; color: var(--ink2); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat:nth-child(3) { border-right: 0; }
+    .cols { grid-template-columns: 1fr; }
+    .pages { border-right: 0; border-bottom: 1px solid var(--line); max-height: 260px; }
+    .cases, .how { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">return_rp<small>try in browser</small></div>
+    <nav class="top">
+      <a href="./typewolf/start.html">Typewolf 原型</a>
+      <a href="./claude-preview.html">Claude 结构预览</a>
+      <a href="../">文档</a>
+      <a href="https://github.com/karlmoriaty/AxureRP-return-rp" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">return_rp / online workbench</div>
+    <h1>把 <span style="color:var(--green)">.rp</span> 拖进来，<br>看清楚它里面有什么。</h1>
+    <p class="lead">这是 return_rp 的<b>浏览器在线工作台</b>：全部解析都在你的浏览器本地完成，<b>文件不会上传</b>，也不依赖任何服务端。没有文件？直接载入两个跑通的真实案例，或者打开成品原型逛一逛。</p>
+    <div class="badges">
+      <span class="badge on">零安装</span>
+      <span class="badge on">零上传 · 本地解析</span>
+      <span class="badge">支持 Axure RP 9 / 11 的 .rp</span>
+      <span class="badge">手机也能打开</span>
+    </div>
+  </div>
+
+  <section id="inspect">
+    <div class="sec-head">
+      <h2><span class="num">01</span>.rp 透视</h2>
+      <p>页面 · 元件 · 动态面板 · 交互 · 全局变量 · 结构问题</p>
+    </div>
+    <div class="panel">
+      <div class="drop" id="drop">
+        <h3>把 .rp 文件拖到这里</h3>
+        <p>或者点击选择文件。解析只在本机浏览器里进行，不会上传到任何服务器。</p>
+        <div class="cmd">drop → inspect → done</div>
+        <div class="samples">
+          <button class="btn primary" id="loadClaude" type="button">载入 Claude 案例 · 8 页</button>
+          <button class="btn" id="loadTw" type="button">载入 Typewolf 案例 · 12 页</button>
+          <input type="file" id="file" accept=".rp,.rplib,.rppkg" hidden>
+        </div>
+      </div>
+      <div id="status">还没有载入文件。选一个案例，或者拖入你自己的 .rp。</div>
+      <div class="result" id="result">
+        <div class="filebar">
+          <div><span class="fname" id="fname"></span> <span class="fmeta" id="fmeta"></span></div>
+          <div>
+            <button class="btn small" id="dlJson" type="button">下载结构 JSON</button>
+            <button class="btn small" id="clearBtn" type="button">清空</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="cols">
+          <div class="pages">
+            <div class="ph">页面 Pages</div>
+            <div id="pagelist"></div>
+          </div>
+          <div class="detail">
+            <div class="dhead">
+              <h3 id="pname"></h3>
+              <span class="meta" id="pmeta"></span>
+            </div>
+            <div class="tools">
+              <input id="search" type="search" placeholder="按类型、名称或文字筛选元件…" autocomplete="off">
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>类型</th><th>名称</th><th>文字</th><th>位置 / 尺寸</th><th>交互</th></tr></thead>
+                <tbody id="wbody"></tbody>
+              </table>
+            </div>
+            <div class="probs" id="extra"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sec-head">
+      <h2><span class="num">02</span>打开就能逛的成品</h2>
+      <p>两个真实案例，均来自原生 .rp 与 RP/1 源码</p>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <div class="chead">
+          <h3>Claude 注册登录原型</h3>
+          <div class="meta">8 页 · 290 元件 · 69 交互 · claude.rp</div>
+        </div>
+        <div class="cimg"><img src="cases/claude-home.png" alt="Claude 注册登录原型首页"></div>
+        <div class="cbody">
+          <p>邮箱、密码强度、图形验证码、短信验证码、找回与重置密码，共 8 个页面。这里提供由原生 <code>.rp</code> 直接导出的自包含结构预览页。</p>
+          <div class="actions">
+            <a class="btn primary" href="claude-preview.html" target="_blank" rel="noopener">打开结构预览</a>
+            <a class="btn" href="samples/claude.rp1" download>下载 RP/1 源码</a>
+            <a class="btn" href="samples/claude.rp" download>下载 .rp</a>
+          </div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="chead">
+          <h3>Typewolf 复刻</h3>
+          <div class="meta">12 页 · 561 元件 · 66 交互 · typewolf.rp</div>
+        </div>
+        <div class="cimg"><img src="cases/tw-home.png" alt="Typewolf 复刻原型在 Axure 中"></div>
+        <div class="cbody">
+          <p>以 typewolf.com 为蓝本的 12 页复刻，覆盖登录、注册、找回密码与登录流程图。点开即是 Axure 原生发布的可交互原型，无需安装 Axure。</p>
+          <div class="actions">
+            <a class="btn primary" href="typewolf/start.html" target="_blank" rel="noopener">打开交互原型</a>
+            <a class="btn" href="samples/typewolf.rp1" download>下载 RP/1 源码</a>
+            <a class="btn" href="samples/typewolf.rp" download>下载 .rp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">案例说明：Claude 原型为课程作业原型，界面风格参考 claude.com，与 Anthropic 无隶属关系；Typewolf 原型以 typewolf.com 为蓝本做学习性复刻，与 Typewolf 无隶属关系。两个案例均由 return_rp 的 RP/1 源码编译为原生 .rp。</p>
+  </section>
+
+  <section id="run">
+    <div class="sec-head">
+      <h2><span class="num">03</span>自己跑一遍</h2>
+      <p>截图 / 需求 → RP/1 源码 → 可编辑原生 .rp</p>
+    </div>
+    <div class="how">
+      <div class="box">
+        <h3>三步快速开始</h3>
+        <p>需要 Node.js 18+ 与 Python 3.10+；原生生成与预览需要本机安装 Axure RP 9 / 11。</p>
+<pre><span class="g"># 1. 安装 CLI / MCP</span>
+npx -y -p return_rp return_rp --help
+
+<span class="g"># 2. 把一份 RP/1 编译为原生 .rp</span>
+node scripts/proto.mjs generate \
+  --spec my-prototype.rp1 \
+  --out-rp output/my-prototype.rp
+
+<span class="g"># 3. 在 Axure 中打开，继续编辑</span></pre>
+      </div>
+      <div class="box">
+        <h3>RP/1 长什么样</h3>
+        <p>页面、布局、组件、变量与交互，都写在同一份可版本管理的文本源码里。</p>
+<pre>rp/1 target=11 name="Journal" domain=mobile
+
+page #home name="Discover"
+  phone-shell #shell gap=16
+    card #bird title="Kingfisher"
+      actionText="Record" goto="notes"
+
+page #notes name="Journal"
+  input #note value="I saw a kingfisher."
+  button #back "Back" goto="home"</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>return_rp · MIT 开源 · 本地运行</span>
+    <span><a href="../">文档</a> · <a href="../version-parity/">RP 9 / 11</a> · <a href="https://github.com/karlmoriaty/AxureRP-return-rp" target="_blank" rel="noopener">github.com/karlmoriaty/AxureRP-return-rp</a></span>
+  </div>
+</footer>
+
+<script src="rp-inspector.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { rp: null, fileName: '', page: 0, search: '' };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function humanSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function setStatus(msg, isErr) {
+    var s = $('status');
+    s.textContent = msg;
+    s.className = isErr ? 'err' : '';
+  }
+
+  function inspectBytes(bytes, name) {
+    try {
+      var rp = window.ReturnRpInspector.inspectRp(bytes);
+      state.rp = rp; state.fileName = name; state.page = 0; state.search = '';
+      $('search').value = '';
+      setStatus('已解析：' + name + ' · ' + humanSize(bytes.length) + ' · 全程本地完成，未上传任何数据。');
+      $('result').classList.add('on');
+      renderAll();
+    } catch (e) {
+      console.error(e);
+      setStatus('解析失败：' + (e && e.message ? e.message : e) + '。请确认这是 Axure RP 9 / 11 的 .rp 文件。', true);
+    }
+  }
+
+  function loadUrl(url, name) {
+    setStatus('正在载入 ' + name + ' …');
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      inspectBytes(new Uint8Array(buf), name);
+    }).catch(function (e) {
+      setStatus('载入失败：' + e.message, true);
+    });
+  }
+
+  function renderAll() {
+    var rp = state.rp;
+    $('fname').textContent = state.fileName;
+    $('fmeta').textContent = '· ' + (rp.format || ('Axure RP ' + rp.version)) + ' · ' + humanSize(rp.bytes || 0);
+    var c = rp.counts || {};
+    var items = [
+      ['Axure RP ' + rp.version, '文件版本', true],
+      [c.pages || 0, '页面', false],
+      [c.widgets || 0, '元件', false],
+      [c.dynamicPanels || 0, '动态面板', false],
+      [c.interactions || 0, '交互', false],
+      [(c.problems || 0) + ' / ' + (c.danglingRefs || 0), '问题 / 悬空引用', (c.problems || 0) === 0 && (c.danglingRefs || 0) === 0]
+    ];
+    $('stats').innerHTML = items.map(function (it) {
+      return '<div class="stat"><div class="v' + (it[2] ? ' ok' : '') + '">' + esc(it[0]) + '</div><div class="k">' + esc(it[1]) + '</div></div>';
+    }).join('');
+    renderPages();
+    renderPage();
+  }
+
+  function renderPages() {
+    var rp = state.rp;
+    $('pagelist').innerHTML = rp.pages.map(function (p, i) {
+      var n = p.widgets ? p.widgets.length : 0;
+      return '<button class="page-item' + (i === state.page ? ' on' : '') + '" data-i="' + i + '" type="button">' +
+        '<span>' + esc(p.name || ('Page ' + (i + 1))) + '</span><span class="cnt">' + n + '</span></button>';
+    }).join('');
+    Array.prototype.forEach.call($('pagelist').querySelectorAll('.page-item'), function (btn) {
+      btn.addEventListener('click', function () {
+        state.page = Number(btn.getAttribute('data-i'));
+        renderPages();
+        renderPage();
+      });
+    });
+  }
+
+  function actionLines(interactions) {
+    var out = [];
+    (interactions || []).forEach(function (ix) {
+      (ix.cases || []).forEach(function (k) {
+        (k.actions || []).forEach(function (a) {
+          if (a && a.human) out.push(ix.event + ' · ' + a.human);
+        });
+      });
+    });
+    return out;
+  }
+
+  function renderPage() {
+    var rp = state.rp;
+    var p = rp.pages[state.page];
+    if (!p) return;
+    var q = state.search.trim().toLowerCase();
+    var ws = (p.widgets || []).filter(function (w) {
+      if (!q) return true;
+      return [w.type, w.name, w.text, w.className].some(function (v) {
+        return v && String(v).toLowerCase().indexOf(q) >= 0;
+      });
+    });
+    $('pname').textContent = p.name || ('Page ' + (state.page + 1));
+    $('pmeta').textContent = (p.widgets ? p.widgets.length : 0) + ' 元件 · ' + (p.counts && p.counts.dynamicPanels || 0) + ' 动态面板 · ' + (p.counts && p.counts.interactions || 0) + ' 交互';
+    var rows = [];
+    ws.forEach(function (w, wi) {
+      var pos = (w.x != null && w.y != null) ? (w.x + ', ' + w.y) : '—';
+      if (w.w != null && w.h != null) pos += ' · ' + w.w + '×' + w.h;
+      var ixCount = 0;
+      (w.interactions || []).forEach(function (ix) { ixCount += (ix.cases || []).length; });
+      rows.push('<tr class="wrow" data-w="' + wi + '"><td class="type">' + esc(w.type || '') + '</td><td class="name">' + esc(w.name || '') + '</td><td class="txt">' + esc(w.text || '') + '</td><td class="pos">' + esc(pos) + '</td><td>' + (ixCount ? '<span class="ix">' + ixCount + ' 交互</span>' : '') + '</td></tr>');
+      if (w.interactions && w.interactions.length) {
+        var lines = actionLines(w.interactions);
+        rows.push('<tr style="display:none" data-detail="' + wi + '"><td colspan="5" class="ixlist">' +
+          (lines.length ? '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' : '有交互定义') + '</td></tr>');
+      }
+    });
+    $('wbody').innerHTML = rows.join('') || '<tr><td colspan="5" class="empty">没有匹配的元件。</td></tr>';
+    Array.prototype.forEach.call($('wbody').querySelectorAll('.wrow'), function (tr) {
+      tr.addEventListener('click', function () {
+        var d = $('wbody').querySelector('[data-detail="' + tr.getAttribute('data-w') + '"]');
+        if (d) d.style.display = d.style.display === 'none' ? '' : 'none';
+      });
+    });
+    var pageIx = actionLines(p.interactions);
+    var extra = [];
+    if (pageIx.length) extra.push('<b>页面级交互</b>：' + esc(pageIx.slice(0, 8).join('；')) + (pageIx.length > 8 ? ' …' : ''));
+    var gv = rp.globalVariables || [];
+    if (gv.length) extra.push('<b>全局变量</b>：' + esc(gv.map(function (v) { return v.name + ' = ' + JSON.stringify(v.value); }).join('  ·  ')));
+    var probs = rp.problems || [];
+    if (probs.length) extra.push('<b>结构提示</b>：' + esc(probs.slice(0, 6).map(function (x) { return typeof x === 'string' ? x : JSON.stringify(x); }).join('；')));
+    $('extra').innerHTML = extra.join('<br>');
+  }
+
+  $('drop').addEventListener('click', function (e) {
+    if (e.target.closest('button') || e.target.closest('input')) return;
+    $('file').click();
+  });
+  $('file').addEventListener('change', function () {
+    var f = $('file').files && $('file').files[0];
+    if (!f) return;
+    f.arrayBuffer().then(function (buf) { inspectBytes(new Uint8Array(buf), f.name); });
+    $('file').value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.remove('over'); });
+  });
+  $('drop').addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    f.arrayBuffer().then(function (buf) { inspectBytes(new Uint8Array(buf), f.name); });
+  });
+  $('loadClaude').addEventListener('click', function () { loadUrl('samples/claude.rp', 'claude.rp'); });
+  $('loadTw').addEventListener('click', function () { loadUrl('samples/typewolf.rp', 'typewolf.rp'); });
+  $('search').addEventListener('input', function () { state.search = $('search').value; renderPage(); });
+  $('clearBtn').addEventListener('click', function () {
+    state.rp = null; $('result').classList.remove('on'); setStatus('已清空。选一个案例，或者拖入你自己的 .rp。');
+  });
+  $('dlJson').addEventListener('click', function () {
+    if (!state.rp) return;
+    var copy = JSON.parse(JSON.stringify(state.rp));
+    delete copy.records; if (copy.packages) copy.packages = copy.packages.length;
+    var blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = state.fileName.replace(/\.rp$|\.rplib$|\.rppkg$/i, '') + '.structure.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+})();
+</script>
+</body>
+</html>

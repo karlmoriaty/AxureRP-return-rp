@@ -36,10 +36,13 @@ theme:
 
 nav:
   - Home: index.md
+  - Try online: https://karlmoriaty.github.io/AxureRP-return-rp/try/
+  - Film: https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html
   - Start:
       - Installation: installation.md
       - Workflow: workflow.md
       - Studio: studio.md
+  - More capabilities: capabilities.md
   - Reference:
       - RP/1 language: rp1-reference.md
       - MCP tools: mcp-tools.md
@@ -88,10 +91,13 @@ plugins:
           build: true
           nav_translations:
             Home: 首页
+            Try online: 在线体验
+            Film: 宣传片
             Start: 开始
             Installation: 安装
             Workflow: 工作流
             Studio: Studio
+            More capabilities: 更多能力
             Reference: 参考
             RP/1 language: RP/1 语言
             MCP tools: MCP 工具

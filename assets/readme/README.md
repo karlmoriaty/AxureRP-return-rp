@@ -16,9 +16,16 @@
 
 照片来自各自原始拍摄地点，不代表在原型显示的福州地点拍摄。原创界面不暗示摄影者对项目的支持。
 
+## 2026-12 新增：成品案例截图
+
+首页「两个跑通的成品案例」一节使用的六张图，均为本机实际运行截图，不含 AI 生成内容：
+
+- `case-claude-home.png`、`case-claude-register.png`、`case-claude-flow.png`：Claude 注册 / 登录课程作业原型（8 页、290 元件、69 交互）的页面导出与交互流程图。界面风格参考 claude.com，仅作流程演示；与 Anthropic 无隶属关系，「Claude」及相关标识归 Anthropic 所有。
+- `case-typewolf-axure-home.png`、`case-typewolf-axure-login.png`、`case-typewolf-axure-flow.png`：Typewolf 复刻案例（12 页、561 元件、66 交互）在 Axure RP 9 中打开的实际软件截图。以 typewolf.com 为蓝本做学习性复刻，与 Typewolf 无隶属关系。
+
 ## 2026-12 新增：真实界面截图
 
-首页「界面实拍」一节使用的四张图，均为本机实际运行截图，不含 AI 生成内容或第三方素材：
+以下四张图为 README 早期版本使用过的本机实际运行截图，保留兼容：
 
 - `studio-canvas-real.png`：Studio 画布实拍。左侧为项目资源与图层树，中间为 iPhone 17 Pro 画板，右侧为文档与画板属性面板。
 - `axure-rp9-editor.png`：编译产物在 Axure RP 9（Team Edition）中打开的实拍，可见页面树、画布与样式面板，用于说明产物是原生工程而非截图。

@@ -1,7 +1,6 @@
 {
   "name": "return_rp",
   "version": "1.5.0",
-  "mcpName": "io.github.karlmoriaty/return_rp",
   "private": false,
   "type": "module",
   "description": "Screenshot reconstruction, RP/1 compilation, and native Axure RP tooling",
@@ -137,8 +136,6 @@
     "assets/mobile-primitives/shells/iphone-x-white/frame-left.png",
     "assets/mobile-primitives/shells/iphone-x-white/frame-right.png",
     "assets/mobile-primitives/shells/iphone-x-white/frame-top.png",
-    "assets/promo/README.md",
-    "assets/promo/return_rp-zhixu-cover.png",
     "assets/readme/README.md",
     "assets/readme/hero.svg",
     "assets/readme/qiyu-home.png",

@@ -11,8 +11,8 @@ Claude Code 项目记忆入口；完整用法以正文指向的 `SKILL.md` 为�
 
 ### 启动方式
 
-- MCP（stdio）：`npx -y -p return_rp@1.5.0 return_rp-mcp`
-- CLI：`npx -y -p return_rp@1.5.0 return_rp --help`
+- MCP（stdio）：`node bin/mcp.mjs`
+- CLI：`node bin/axure.mjs --help`
 - 完整命令清单：见 `references/commands-generated.md`（由注册表生成，含证据层级）
 
 ### 使用约定

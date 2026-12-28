@@ -354,7 +354,8 @@ try {
             assert.ok(at >= 0, `${path}: missing ${marker}`);
             const body = text.slice(at);
             assert.match(body, /SKILL\.md/, `${path}: does not point at SKILL.md`);
-            assert.ok(body.includes(`npx -y -p ${pkg.name}@${pkg.version} return_rp-mcp`), `${path}: MCP command out of sync with package.json version`);
+            assert.ok(body.includes('node bin/mcp.mjs'), `${path}: MCP command out of sync with local entry point`);
+            assert.ok(body.includes('node bin/axure.mjs --help'), `${path}: CLI command out of sync with local entry point`);
             assert.ok(!/!?\[[^\]]*\]\([^)]+\)/.test(text), `${path}: adapter must stay link-free to keep the release link check honest`);
             return body;
         });

@@ -2,6 +2,7 @@
 
 ## 1.5.0 (2026-12-11)
 
+- 移除站外宣传与外部发布入口：删除 GitHub Pages 文档站（`site-docs/`、`mkdocs.yml`、`.github/workflows/docs.yml`）、宣传片素材、`llms.txt`、`smithery.yaml`、`server.json`、`Dockerfile` 与 npm 安装指引；README 移除站外链接、徽章与 Star 请求，IDE 适配文件的启动命令改为本地 `node bin/...`。
 - 新增 PRD 导出：`prd-export` 从 `.rp` 直接渲染 Markdown PRD，覆盖页面结构、元件清单、交互、全局变量，以及页面与元件上的批注（批注默认不导出，加 `--with-notes` 才带）；表格单元格内的 `|` 与换行会被转义与折叠，导出只读、不改原型。
 - 新增单文件分享导出：`share-export` 把多页 `.rp` 打成单个自包含 HTML（内联样式、脚本与数据，无任何外部资源），离线可直接打开；数据岛里的 `<` 一律转义为 `\u003c`，用户文案无法逃逸 `</script>`；跨页链接从「打开页面「…」」的人话串解析成页内跳转。两者由 `test/regression` 覆盖。
 - 新增 AI 可发现性语料与索引：仓库根 `llms.txt`（仓库级索引）、文档站 `llms.txt`（canonical 索引）与 `llms-full.txt`（单文件全文，含身份、管线、输入输出、命令与 MCP 工具分组、验证模型、已知限制与 FAQ）；文档站新增 `robots.txt`，显式放行 GPTBot / OAI-SearchBot / ChatGPT-User / ClaudeBot / Claude-SearchBot / PerplexityBot / Google-Extended / Bytespider / CCBot；首页 `site-docs/index.md` 追加 JSON-LD（`SoftwareApplication` + 6 问 `FAQPage`）；`README.md` 与 `README.zh-CN.md` 顶部加「让 AI 评价这个项目」提示块；`package.json` 补 15 个 `keywords`（此前缺失）。

@@ -9,25 +9,9 @@
 
 **输入一张截图或一段需求，得到一个可编辑的原生 `.rp`。**
 
-[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
-
-[**在线体验**](https://karlmoriaty.github.io/AxureRP-return-rp/try/)　·　[观看宣传片](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)　·　[成品案例](#cases)　·　[开始使用](#quickstart)　·　[更多能力](https://karlmoriaty.github.io/AxureRP-return-rp/zh/capabilities/)　·　[English](README.md)
+[成品案例](#cases)　·　[开始使用](#quickstart)　·　[English](README.md)
 
 </div>
-
-<br>
-
-<a id="film"></a>
-
-## 宣传片 · 66 秒
-
-<p align="center">
-  <a href="https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html" title="播放 return_rp 宣传片">
-    <img src="site-docs/assets/promo/return_rp-film-poster.jpg" alt="return_rp 宣传片 —— AI 起草。你定稿。Axure 收尾。" width="100%">
-  </a>
-</p>
-
-<p align="center"><sub><b>AI 起草。你定稿。Axure 收尾。</b> —— 1080p · 30 fps · 原创配乐 · <a href="https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html">带声音播放</a></sub></p>
 
 <br>
 
@@ -35,20 +19,6 @@
 
 > **AI 负责起稿，你负责定稿，Axure 负责收尾。**<br>
 > 把一张截图或一段需求写成 RP/1 文本源码，再编译成每个元件都还能继续改的**原生 Axure `.rp`**。
-
-<br>
-
-<a id="try"></a>
-
-## 浏览器打开就能用 —— 无需安装
-
-下面这些全部在你的浏览器里运行，**文件不会上传**。
-
-| | 可以做什么 | 打开 |
-| :--- | :--- | :--- |
-| **`.rp` 透视** | 把任意 Axure RP 9 / RP 11 的 `.rp` 拖进来，直接看页面、元件、动态面板、交互、全局变量与结构问题 | [在线工作台](https://karlmoriaty.github.io/AxureRP-return-rp/try/) |
-| **成品案例 · Typewolf** | 不装 Axure，直接点开一个真实的 12 页原生 Axure 交互原型 | [打开交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
-| **成品案例 · Claude** | 打开完整可交互的视觉原型：登录 / 注册 / 找回 / 重置全流程，数据只保存在本机浏览器 | [打开可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/) |
 
 <br>
 
@@ -69,8 +39,6 @@
   <img src="assets/readme/case-claude-flow.png" alt="Claude 注册登录原型 —— 交互流程图" width="100%">
 </p>
 
-[打开可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/)　·　[从 `claude.rp` 导出的结构预览](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html)　·　[`claude.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp1)　·　[`claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp)
-
 <p><sub><b>Claude</b> 为课程作业原型，界面风格参考 claude.com，与 Anthropic 无隶属关系。</sub></p>
 
 <br>
@@ -85,8 +53,6 @@
 <p align="center">
   <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf 复刻 —— 在 Axure RP 9 中查看登录流程" width="100%">
 </p>
-
-[打开 Axure 可交互原型](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html)　·　[`typewolf.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp1)　·　[`typewolf.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp)
 
 <p><sub><b>Typewolf</b> 为以 typewolf.com 为蓝本的学习性复刻，与 Typewolf 无隶属关系。</sub></p>
 
@@ -118,7 +84,7 @@ page #notes name="Journal"
   button #back "Back" goto="home"
 ```
 
-[RP/1 语法参考](references/rp-language.md)　↗　[Agent Skill](SKILL.md)　↗　[工作流文档](https://karlmoriaty.github.io/AxureRP-return-rp/zh/workflow/)
+[RP/1 语法参考](references/rp-language.md)　↗　[Agent Skill](SKILL.md)　↗　[Studio 工作流](docs/studio-design-workflow.md)
 
 <br>
 
@@ -148,20 +114,20 @@ python -m pip install -r requirements.txt
 npm ci
 ```
 
-也可以直接从 npm 运行 CLI / MCP：
+随后在仓库根目录运行 CLI / MCP：
 
 ```sh
-npx -y -p return_rp return_rp --help
-npx -y -p return_rp return_rp-mcp
+node bin/axure.mjs --help
+node bin/mcp.mjs
 ```
 
-然后把需求交给你的 Agent，或通过 `studio_open_project` 打开 Studio 画布。Windows 细节、空白模板、MCP 客户端配置与分享包见[安装文档](https://karlmoriaty.github.io/AxureRP-return-rp/zh/installation/)。
+然后把需求交给你的 Agent，或通过 `studio_open_project` 打开 Studio 画布。Windows 细节、空白模板与 MCP 客户端配置见 [MCP 原型工作流](references/mcp-prototype.md) 与 [SKILL.md](SKILL.md)。
 
 <br>
 
 ## 更多能力
 
-门面只讲一件事：**截图 / 需求 → 可编辑原生 `.rp`**。其余能力都收在[能力页](https://karlmoriaty.github.io/AxureRP-return-rp/zh/capabilities/)：
+门面只讲一件事：**截图 / 需求 → 可编辑原生 `.rp`**。其余能力汇总在[能力参考](references/capabilities.md)：
 
 - **Axure RP 9 / RP 11 双向对齐** —— 同一套流水线覆盖两个版本
 - **Figma 导入 · Axure HTML 导出目录导入**
@@ -207,10 +173,6 @@ RP 11。在 RP/1 头部写 `target=9` 或设置 `AXURE_TARGET_VERSION=9` 可切�
 <div align="center">
 
 [**反馈与需求**](https://github.com/karlmoriaty/AxureRP-return-rp/issues)　·　[Agent Skill](SKILL.md)　·　[贡献指南](CONTRIBUTING.md)　·　[更新日志](CHANGELOG.md)　·　[发布版本](https://github.com/karlmoriaty/AxureRP-return-rp/releases)　·　[MIT 协议](LICENSE)
-
-如果这个项目帮你省下了画原型的时间，欢迎点一个 Star、分享给团队，或者提一个真实使用中遇到的问题。
-
-<img src="site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
 
 <sub>由 <a href="https://github.com/karlmoriaty">karlmoriaty</a> 开发 · 与 Axure 无隶属关系 · QQ 邮箱：3070687583@qq.com</sub>
 

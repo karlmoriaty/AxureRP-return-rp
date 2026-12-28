@@ -9,25 +9,9 @@
 
 **Screenshot or brief in. Editable native `.rp` out.**
 
-[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
-
-[**Try online**](https://karlmoriaty.github.io/AxureRP-return-rp/try/)　·　[Watch the film](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)　·　[Cases](#cases)　·　[Get started](#quickstart)　·　[More capabilities](https://karlmoriaty.github.io/AxureRP-return-rp/capabilities/)　·　[简体中文](README.zh-CN.md)
+[Cases](#cases)　·　[Get started](#quickstart)　·　[简体中文](README.zh-CN.md)
 
 </div>
-
-<br>
-
-<a id="film"></a>
-
-## Watch the film · 66s
-
-<p align="center">
-  <a href="https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html" title="Play the return_rp film">
-    <img src="site-docs/assets/promo/return_rp-film-poster.jpg" alt="return_rp film — AI 起草。你定稿。Axure 收尾。" width="100%">
-  </a>
-</p>
-
-<p align="center"><sub><b>AI drafts. You decide. Axure finishes.</b> — 1080p · 30 fps · original score · <a href="https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html">play with sound</a></sub></p>
 
 <br>
 
@@ -35,20 +19,6 @@
 
 > **AI drafts. You decide. Axure finishes the job.**
 > Turn a screenshot or a brief into an RP/1 text source, then compile it into a **native Axure `.rp`** where every widget stays editable.
-
-<br>
-
-<a id="try"></a>
-
-## Try it in your browser — no install
-
-Everything below runs entirely in your browser; **your files are never uploaded**.
-
-| | What you can do | Open |
-| :--- | :--- | :--- |
-| **`.rp` inspector** | Drag in any Axure RP 9 / RP 11 `.rp` and see pages, widgets, dynamic panels, interactions, global variables and structure problems | [Online workbench](https://karlmoriaty.github.io/AxureRP-return-rp/try/) |
-| **Live case · Typewolf** | Click through a real 12-page native Axure prototype without installing Axure | [Open prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html) |
-| **Live case · Claude** | Click through the visual, interactive prototype — 8 pages, data stays in your browser | [Open prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/) |
 
 <br>
 
@@ -69,8 +39,6 @@ Two complete multi-page prototypes, each authored in RP/1 and compiled to a nati
   <img src="assets/readme/case-claude-flow.png" alt="Claude sign-up and login prototype — interaction flow" width="100%">
 </p>
 
-[Open the interactive prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude/)　·　[Structure preview exported from `claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/claude-preview.html)　·　[`claude.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp1)　·　[`claude.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/claude.rp)
-
 <p><sub><b>Claude</b> is a course prototype styled after claude.com, unaffiliated with Anthropic.</sub></p>
 
 <br>
@@ -85,8 +53,6 @@ Two complete multi-page prototypes, each authored in RP/1 and compiled to a nati
 <p align="center">
   <img src="assets/readme/case-typewolf-axure-flow.png" alt="Typewolf replica — login flow in Axure RP 9" width="100%">
 </p>
-
-[Open the interactive Axure prototype](https://karlmoriaty.github.io/AxureRP-return-rp/try/typewolf/start.html)　·　[`typewolf.rp1`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp1)　·　[`typewolf.rp`](https://karlmoriaty.github.io/AxureRP-return-rp/try/samples/typewolf.rp)
 
 <p><sub><b>Typewolf</b> is a study replica of typewolf.com, unaffiliated with Typewolf.</sub></p>
 
@@ -118,7 +84,7 @@ page #notes name="Journal"
   button #back "Back" goto="home"
 ```
 
-[RP/1 reference](references/rp-language.md)　↗　[Agent Skill](SKILL.md)　↗　[Workflow docs](https://karlmoriaty.github.io/AxureRP-return-rp/workflow/)
+[RP/1 reference](references/rp-language.md)　↗　[Agent Skill](SKILL.md)　↗　[Studio workflow](docs/studio-design-workflow.md)
 
 <br>
 
@@ -148,20 +114,20 @@ python -m pip install -r requirements.txt
 npm ci
 ```
 
-Or run the CLI / MCP server directly from npm:
+Run the CLI / MCP server from the repository root:
 
 ```sh
-npx -y -p return_rp return_rp --help
-npx -y -p return_rp return_rp-mcp
+node bin/axure.mjs --help
+node bin/mcp.mjs
 ```
 
-Then ask your agent for a prototype, or open the Studio canvas via `studio_open_project`. Windows details, blank templates, MCP client config and the share package live in the [installation guide](https://karlmoriaty.github.io/AxureRP-return-rp/installation/).
+Then ask your agent for a prototype, or open the Studio canvas via `studio_open_project`. Windows details, blank templates and MCP client configuration live in [MCP prototype](references/mcp-prototype.md) and [SKILL.md](SKILL.md).
 
 <br>
 
 ## More capabilities
 
-The front page stays on one job: **screenshot / brief → editable native `.rp`**. Everything else lives on the [capabilities page](https://karlmoriaty.github.io/AxureRP-return-rp/capabilities/):
+The front page stays on one job: **screenshot / brief → editable native `.rp`**. Everything else is summarized in the [capabilities reference](references/capabilities.md):
 
 - **Axure RP 9 / RP 11 parity** — one pipeline for both versions
 - **Figma import · Axure HTML export import**
@@ -207,10 +173,6 @@ This project is a derivative work based on LilZeeCN/zee-rp (https://github.com/L
 <div align="center">
 
 [**Feedback & feature requests**](https://github.com/karlmoriaty/AxureRP-return-rp/issues)　·　[Agent Skill](SKILL.md)　·　[Contributing](CONTRIBUTING.md)　·　[Changelog](CHANGELOG.md)　·　[Releases](https://github.com/karlmoriaty/AxureRP-return-rp/releases)　·　[MIT License](LICENSE)
-
-If this project saves you prototype time, a Star, a share with your team, or a real-world Issue is welcome.
-
-<img src="site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
 
 <sub>Built by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · Unaffiliated with Axure · QQ email: 3070687583@qq.com</sub>
 

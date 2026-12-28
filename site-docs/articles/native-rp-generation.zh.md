@@ -205,4 +205,4 @@ return_rp gui-roundtrip out.rp --preview true
 
 ---
 
-项目：<https://github.com/karlmoriaty/AxureRP-return-rp> ｜ 中文文档：<https://karlmoriaty.github.io/AxureRP-return-rp/zh/> ｜ Gitee 镜像：<https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp>
+项目：<https://github.com/karlmoriaty/AxureRP-return-rp> ｜ 中文文档：<https://karlmoriaty.github.io/AxureRP-return-rp/zh/>

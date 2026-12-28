@@ -9,7 +9,7 @@
 
 **Screenshot or brief in. Editable native `.rp` out.**
 
-[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![npm](https://img.shields.io/npm/v/return_rp?style=flat-square&label=npm&labelColor=202825&color=637E51)](https://www.npmjs.com/package/return_rp) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
 
 [**Try online**](https://karlmoriaty.github.io/AxureRP-return-rp/try/)　·　[Watch the film](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)　·　[Cases](#cases)　·　[Get started](#quickstart)　·　[More capabilities](https://karlmoriaty.github.io/AxureRP-return-rp/capabilities/)　·　[简体中文](README.zh-CN.md)
 
@@ -193,6 +193,12 @@ Text, buttons, inputs and layouts become separate native widgets, and supported 
 RP 11. Use `target=9` in the RP/1 header or `AXURE_TARGET_VERSION=9` for RP 9. Both versions share the same CLI, MCP tools and Studio.
 
 </details>
+
+<br>
+
+## Source
+
+This project is a derivative work based on LilZeeCN/zee-rp (https://github.com/LilZeeCN/zee-rp, commit b3a67093). The core native `.rp` engine, the RP9 description language, and the Studio canvas foundation originate from zee-rp; all other extensions and maintenance are by karlmoriaty.
 
 <br>
 

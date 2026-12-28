@@ -57,7 +57,6 @@ nav:
       - Changelog: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md
       - Contributing: https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md
       - Releases: https://github.com/karlmoriaty/AxureRP-return-rp/releases
-      - npm: https://www.npmjs.com/package/return_rp
 
 markdown_extensions:
   - admonition
@@ -112,7 +111,6 @@ plugins:
             Changelog: 更新日志
             Contributing: 贡献指南
             Releases: 发布版本
-            npm: npm
 
 extra:
   alternate:
@@ -125,5 +123,3 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/karlmoriaty/AxureRP-return-rp
-    - icon: fontawesome/brands/npm
-      link: https://www.npmjs.com/package/return_rp

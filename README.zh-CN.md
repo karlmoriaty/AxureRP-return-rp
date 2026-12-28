@@ -9,7 +9,7 @@
 
 **输入一张截图或一段需求，得到一个可编辑的原生 `.rp`。**
 
-[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![npm](https://img.shields.io/npm/v/return_rp?style=flat-square&label=npm&labelColor=202825&color=637E51)](https://www.npmjs.com/package/return_rp) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp?style=flat-square&label=release&labelColor=202825&color=D5FF70)](https://github.com/karlmoriaty/AxureRP-return-rp/releases) [![Checks](https://img.shields.io/github/actions/workflow/status/karlmoriaty/AxureRP-return-rp/test.yml?branch=main&style=flat-square&label=checks&labelColor=202825&color=637E51)](https://github.com/karlmoriaty/AxureRP-return-rp/actions) [![MIT](https://img.shields.io/badge/MIT-open_source-D5FF70?style=flat-square&labelColor=202825)](LICENSE)
 
 [**在线体验**](https://karlmoriaty.github.io/AxureRP-return-rp/try/)　·　[观看宣传片](https://karlmoriaty.github.io/AxureRP-return-rp/try/film.html)　·　[成品案例](#cases)　·　[开始使用](#quickstart)　·　[更多能力](https://karlmoriaty.github.io/AxureRP-return-rp/zh/capabilities/)　·　[English](README.md)
 
@@ -193,6 +193,12 @@ npx -y -p return_rp return_rp-mcp
 RP 11。在 RP/1 头部写 `target=9` 或设置 `AXURE_TARGET_VERSION=9` 可切到 RP 9。两个版本共用同一套 CLI、MCP 工具与 Studio。
 
 </details>
+
+<br>
+
+## 来源
+
+本项目基于 LilZeeCN/zee-rp（https://github.com/LilZeeCN/zee-rp，commit b3a67093）二次开发。核心部分原生 .rp 引擎、RP9 描述语言及 Studio 画布基础架构源自 zee-rp，除此之外其他扩展与维护均由 karlmoriaty 完成。
 
 <br>
 

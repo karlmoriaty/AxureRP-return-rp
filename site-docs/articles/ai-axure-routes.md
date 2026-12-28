@@ -81,4 +81,4 @@ Metrics come from the GitHub and npm registry APIs on 2026-12-12 and will drift.
 
 ---
 
-Repository: <https://github.com/karlmoriaty/AxureRP-return-rp> · Docs: <https://karlmoriaty.github.io/AxureRP-return-rp/> · Gitee mirror: <https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp>
+Repository: <https://github.com/karlmoriaty/AxureRP-return-rp> · Docs: <https://karlmoriaty.github.io/AxureRP-return-rp/>

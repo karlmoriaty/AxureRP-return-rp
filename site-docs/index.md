@@ -10,7 +10,6 @@ prototype screenshot.
   <img src="assets/readme/readme-editorial-light.svg" alt="return_rp — AI drafts. Axure finishes. Turn a screenshot, brief, or RP/1 source into a native, editable Axure .rp." width="100%">
 </picture>
 
-[![npm](https://img.shields.io/npm/v/return_rp.svg)](https://www.npmjs.com/package/return_rp)
 [![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp.svg)](https://github.com/karlmoriaty/AxureRP-return-rp/releases)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/LICENSE)
 
@@ -117,7 +116,10 @@ Deeper references live in the repository:
 - [Changelog](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md)
 - [Contributing](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md)
 - [Releases](https://github.com/karlmoriaty/AxureRP-return-rp/releases)
-- [npm package](https://www.npmjs.com/package/return_rp)
+
+## Source
+
+This project is a derivative work based on LilZeeCN/zee-rp (https://github.com/LilZeeCN/zee-rp, commit b3a67093). The core native `.rp` engine, the RP9 description language, and the Studio canvas foundation originate from zee-rp; all other extensions and maintenance are by karlmoriaty.
 
 ---
 
@@ -141,7 +143,6 @@ Deeper references live in the repository:
       "operatingSystem": "Windows, macOS, Linux",
       "softwareVersion": "1.5.0",
       "url": "https://karlmoriaty.github.io/AxureRP-return-rp/",
-      "downloadUrl": "https://www.npmjs.com/package/return_rp",
       "codeRepository": "https://github.com/karlmoriaty/AxureRP-return-rp",
       "license": "https://opensource.org/licenses/MIT",
       "programmingLanguage": ["TypeScript", "Python"],

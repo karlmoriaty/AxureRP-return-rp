@@ -105,7 +105,6 @@ Then open, save and reopen in Axure and click through the interactions. Structur
 - GitHub: https://github.com/karlmoriaty/AxureRP-return-rp
 - Docs (EN / 中文): https://karlmoriaty.github.io/AxureRP-return-rp/
 - npm: `return_rp@1.5.0`
-- Gitee mirror: https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp
 - MCP registry: `io.github.karlmoriaty/return_rp`
 
 MIT licensed, runs locally, uploads no design data. Unaffiliated with Axure.

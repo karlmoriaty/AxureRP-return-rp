@@ -143,4 +143,4 @@ page #home name="Discover" device=iphone-17-pro
 
 ---
 
-项目地址：<https://github.com/karlmoriaty/AxureRP-return-rp> ｜ 中文文档：<https://karlmoriaty.github.io/AxureRP-return-rp/zh/> ｜ Gitee 镜像：<https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp>
+项目地址：<https://github.com/karlmoriaty/AxureRP-return-rp> ｜ 中文文档：<https://karlmoriaty.github.io/AxureRP-return-rp/zh/>

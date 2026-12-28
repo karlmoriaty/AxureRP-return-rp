@@ -215,7 +215,6 @@ npx -y -p return_rp return_rp share-export design.rp -o share.html
 - GitHub：https://github.com/karlmoriaty/AxureRP-return-rp
 - 文档站（中英）：https://karlmoriaty.github.io/AxureRP-return-rp/zh/
 - npm：`return_rp@1.5.0`
-- Gitee 镜像：https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp
 - MCP 官方 registry：`io.github.karlmoriaty/return_rp`
 
 MIT 许可，本地运行，不上传设计数据。与 Axure 官方无关联。

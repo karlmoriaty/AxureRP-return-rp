@@ -9,7 +9,6 @@
   <img src="assets/readme/readme-editorial-light.svg" alt="return_rp —— AI 起草，Axure 收尾。把截图、需求或 RP/1 源码变成可继续编辑的原生 .rp。" width="100%">
 </picture>
 
-[![npm](https://img.shields.io/npm/v/return_rp.svg)](https://www.npmjs.com/package/return_rp)
 [![Release](https://img.shields.io/github/v/release/karlmoriaty/AxureRP-return-rp.svg)](https://github.com/karlmoriaty/AxureRP-return-rp/releases)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/LICENSE)
 
@@ -124,7 +123,10 @@ npx -y -p return_rp return_rp-mcp
 - [更新日志](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CHANGELOG.md)
 - [贡献指南](https://github.com/karlmoriaty/AxureRP-return-rp/blob/main/CONTRIBUTING.md)
 - [发布版本](https://github.com/karlmoriaty/AxureRP-return-rp/releases)
-- [npm 包](https://www.npmjs.com/package/return_rp)
+
+## 来源
+
+本项目基于 LilZeeCN/zee-rp（https://github.com/LilZeeCN/zee-rp，commit b3a67093）二次开发。核心部分原生 .rp 引擎、RP9 描述语言及 Studio 画布基础架构源自 zee-rp，除此之外其他扩展与维护均由 karlmoriaty 完成。
 
 ---
 
@@ -148,7 +150,6 @@ npx -y -p return_rp return_rp-mcp
       "operatingSystem": "Windows, macOS, Linux",
       "softwareVersion": "1.5.0",
       "url": "https://karlmoriaty.github.io/AxureRP-return-rp/zh/",
-      "downloadUrl": "https://www.npmjs.com/package/return_rp",
       "codeRepository": "https://github.com/karlmoriaty/AxureRP-return-rp",
       "license": "https://opensource.org/licenses/MIT",
       "programmingLanguage": ["TypeScript", "Python"],

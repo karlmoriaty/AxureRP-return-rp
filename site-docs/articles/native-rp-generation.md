@@ -112,4 +112,4 @@ The fourth command requires a local Axure. Structure checks prove the file is we
 
 ---
 
-Repository: <https://github.com/karlmoriaty/AxureRP-return-rp> · Docs: <https://karlmoriaty.github.io/AxureRP-return-rp/> · Gitee mirror: <https://gitee.com/karlmoriaty_3a0f/AxureRP-return-rp>
+Repository: <https://github.com/karlmoriaty/AxureRP-return-rp> · Docs: <https://karlmoriaty.github.io/AxureRP-return-rp/>

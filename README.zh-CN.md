@@ -212,6 +212,6 @@ RP 11。在 RP/1 头部写 `target=9` 或设置 `AXURE_TARGET_VERSION=9` 可切�
 
 <img src="site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
 
-<sub>由 <a href="https://github.com/karlmoriaty">karlmoriaty</a> 独立开发 · 与 Axure 无隶属关系 · QQ 邮箱：3070687583@qq.com</sub>
+<sub>由 <a href="https://github.com/karlmoriaty">karlmoriaty</a> 开发 · 与 Axure 无隶属关系 · QQ 邮箱：3070687583@qq.com</sub>
 
 </div>

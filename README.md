@@ -212,6 +212,6 @@ If this project saves you prototype time, a Star, a share with your team, or a r
 
 <img src="site-docs/assets/karlmoriaty-logo-128.png" alt="karlmoriaty" width="72" height="72">
 
-<sub>Independently built by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · Unaffiliated with Axure · QQ email: 3070687583@qq.com</sub>
+<sub>Built by <a href="https://github.com/karlmoriaty">karlmoriaty</a> · Unaffiliated with Axure · QQ email: 3070687583@qq.com</sub>
 
 </div>

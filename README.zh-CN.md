@@ -164,7 +164,7 @@ RP 11。在 RP/1 头部写 `target=9` 或设置 `AXURE_TARGET_VERSION=9` 可切�
 
 ## 来源
 
-本项目基于 LilZeeCN/zee-rp（https://github.com/LilZeeCN/zee-rp，commit b3a67093）二次开发。核心部分原生 .rp 引擎、RP9 描述语言及 Studio 画布基础架构源自 zee-rp，除此之外其他扩展与维护均由 karlmoriaty 完成。
+本项目基于 LilZeeCN/zee-rp（https://github.com/LilZeeCN/zee-rp. commit b3a67093）二次开发。核心部分原生 .rp 引擎、RP9 描述语言及 Studio 画布基础架构源自 zee-rp，除此之外其他扩展与维护均由 karlmoriaty 完成。
 
 <br>
 
